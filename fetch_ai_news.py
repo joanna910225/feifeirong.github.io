@@ -287,7 +287,24 @@ def usage_metrics(result: dict, web_search_calls: int, duration_seconds: float) 
     }
 
 
-def request_bilingual_summary(
+class RetryableNewsError(RuntimeError):
+    """Transient provider failure or unusable generated response."""
+
+
+def request_bilingual_summary(window_start, window_end, generated_at):
+    # Three 13-minute attempts plus backoff fit the 45-minute CI job.
+    for attempt in range(1, 4):
+        try:
+            return _request_bilingual_summary_once(window_start, window_end, generated_at)
+        except (RetryableNewsError, subprocess.TimeoutExpired) as exc:
+            if attempt == 3:
+                raise
+            delay = 15 * attempt
+            print(f"News attempt {attempt}/3 failed ({exc}); retrying in {delay}s", flush=True)
+            time.sleep(delay)
+
+
+def _request_bilingual_summary_once(
     window_start: datetime, window_end: datetime, generated_at: datetime
 ) -> tuple[str, str, list[str], dict]:
     start_utc = utc_iso(window_start)
@@ -331,7 +348,7 @@ Replace REPORT_DATE, START_UTC, END_UTC, LOOKBACK_START_UTC, START_BJT, END_BJT,
         input=f"{SYSTEM_PROMPT}\n\n{user_prompt}",
         text=True,
         capture_output=True,
-        timeout=1800,
+        timeout=780,
         cwd=ROOT,
     )
     duration = time.monotonic() - started
@@ -344,16 +361,21 @@ Replace REPORT_DATE, START_UTC, END_UTC, LOOKBACK_START_UTC, START_BJT, END_BJT,
     result = next((frame for frame in reversed(frames) if frame.get("type") == "result"), None)
     if completed.returncode != 0 or not result or result.get("subtype") != "success":
         detail = result.get("error") if result else completed.stderr.strip() or completed.stdout[-2000:]
-        raise RuntimeError(f"Command Code failed (exit {completed.returncode}): {detail}")
+        error_type = RetryableNewsError if completed.returncode == 7 else RuntimeError
+        raise error_type(f"Command Code failed (exit {completed.returncode}): {detail}")
     text = result.get("finalText", "").strip()
     if not text:
-        raise RuntimeError("Command Code returned no text")
+        raise RetryableNewsError("Command Code returned no text")
     web_search_calls = sum(
         frame.get("event", {}).get("toolName") == "web_search"
         for frame in frames if frame.get("type") == "event"
         and frame.get("event", {}).get("type") == "tool_running"
     )
-    summary_en, summary_zh = parse_bilingual_output(text)
+    try:
+        summary_en, summary_zh = parse_bilingual_output(text)
+    except RuntimeError as exc:
+        print(f"Invalid bilingual response: {len(text)} characters", flush=True)
+        raise RetryableNewsError(str(exc)) from exc
     return summary_en, summary_zh, extract_citations(text), usage_metrics(result, web_search_calls, duration)
 
 

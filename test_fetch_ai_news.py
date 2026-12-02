@@ -32,29 +32,39 @@ class RecentBriefingContextTest(unittest.TestCase):
         self.assertIn("story 2", context)
         self.assertNotIn("story 1", context)
 
-    def test_sends_opencode_session_headers(self):
-        response = types.SimpleNamespace(
-            status_code=200,
-            json=lambda: {
-                "output": [{
-                    "type": "message",
-                    "content": [{
-                        "type": "output_text",
-                        "text": "<ENGLISH>English</ENGLISH><CHINESE>Chinese</CHINESE>",
-                    }],
-                }],
-            },
-        )
-        now = datetime(2026, 9, 7, tzinfo=timezone.utc)
+    def test_retries_server_error_and_malformed_response(self):
+        now = datetime.now(timezone.utc)
+        def response(code, payload):
+            return types.SimpleNamespace(returncode=code, stdout=json.dumps(payload), stderr="")
+        responses = [
+            response(7, {"type": "result", "subtype": "error", "error": "API server error"}),
+            response(0, {"type": "result", "subtype": "success", "finalText": "Incomplete"}),
+            response(0, {"type": "result", "subtype": "success", "finalText":
+                        "<ENGLISH>Hello</ENGLISH><CHINESE>你好</CHINESE>"}),
+        ]
+        with patch.object(fetch_ai_news.subprocess, "run", side_effect=responses) as run, patch.object(
+            fetch_ai_news.time, "sleep"
+        ) as sleep:
+            result = fetch_ai_news.request_bilingual_summary(now, now, now)
+        self.assertEqual(result[:2], ("Hello", "你好"))
+        self.assertEqual(run.call_count, 3)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [15, 30])
 
-        with patch.dict(os.environ, {"GITHUB_RUN_ID": "34089558332"}), patch.object(
-            fetch_ai_news.requests, "post", return_value=response, create=True
-        ) as post:
-            fetch_ai_news.request_bilingual_summary(now, now, now)
+    def test_stops_after_three_failures(self):
+        with patch.object(fetch_ai_news, "_request_bilingual_summary_once",
+                          side_effect=fetch_ai_news.RetryableNewsError("unavailable")) as request, patch.object(
+            fetch_ai_news.time, "sleep"
+        ):
+            with self.assertRaises(fetch_ai_news.RetryableNewsError):
+                fetch_ai_news.request_bilingual_summary(None, None, None)
+        self.assertEqual(request.call_count, 3)
 
-        headers = post.call_args.kwargs["headers"]
-        self.assertEqual(headers["x-opencode-session"], "34089558332")
-        self.assertEqual(headers["User-Agent"], "feifeirong-news/1.0")
+    def test_does_not_retry_other_errors(self):
+        with patch.object(fetch_ai_news, "_request_bilingual_summary_once",
+                          side_effect=RuntimeError("authentication")) as request:
+            with self.assertRaises(RuntimeError):
+                fetch_ai_news.request_bilingual_summary(None, None, None)
+        self.assertEqual(request.call_count, 1)
 
 
 if __name__ == "__main__":
