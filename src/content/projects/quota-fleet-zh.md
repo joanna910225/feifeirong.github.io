@@ -5,8 +5,9 @@ role: 创建者 / 维护者
 period: "2026.12 - 至今"
 stack: [TypeScript, Python, Orca Plugin, Multi-Agent Workflow]
 summary: "一个开源的 Orca 插件与跨工具编排 Skill：零 Token 实时监控多渠道订阅额度、自动发现可用模型与推理强度，并在多智能体协作中按水位线动态路由任务。"
-order: 3.8
+order: 5
 currentEmployer: false
+featured: true
 status: active
 url: https://github.com/joanna910225/quota-fleet
 ---

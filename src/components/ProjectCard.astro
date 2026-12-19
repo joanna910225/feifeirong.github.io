@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 import en from '../i18n/en.json';
 import zh from '../i18n/zh.json';
 interface Props { project: CollectionEntry<'projects'>; locale: 'en' | 'zh'; }
@@ -7,17 +7,30 @@ const { project, locale } = Astro.props;
 const ui = locale === 'zh' ? zh : en;
 const statusLabel = project.data.status === 'concept'
   ? ui.projects.concept
-  : ['active', 'in-progress'].includes(project.data.status ?? '')
-    ? ui.projects.inProgress
-    : project.data.currentEmployer
-      ? ui.projects.current
-      : ui.projects.personal;
+  : project.data.status === 'active'
+    ? ui.projects.active
+    : project.data.status === 'in-progress'
+      ? ui.projects.inProgress
+      : project.data.currentEmployer
+        ? ui.projects.current
+        : ui.projects.personal;
+const { Content } = await render(project);
 ---
 <article class="project-card">
   <div class="card-kicker"><span>{statusLabel}</span><span>{project.data.period}</span></div>
   <h3>{project.data.title}</h3>
   <p class="card-meta">{project.data.role}</p>
   <p>{project.data.summary}</p>
-  <div class="stack">{project.data.stack.slice(0, 4).map((item) => <span>{item}</span>)}</div>
-  {project.data.url && <a class="text-link project-link" href={project.data.url} target="_blank" rel="noreferrer">GitHub ↗</a>}
+  {project.body?.trim() && (
+    <details class="project-details">
+      <summary><span>{ui.projects.details}</span><span class="details-chevron" aria-hidden="true">+</span></summary>
+      <div class="project-details-body"><Content /></div>
+    </details>
+  )}
+  <div class="project-footer">
+    <div class="stack">{project.data.stack.map((item) => <span>{item}</span>)}</div>
+    {project.data.url
+      ? <a class="text-link project-link" href={project.data.url} target="_blank" rel="noreferrer">GitHub ↗</a>
+      : <span class="project-link-note" aria-hidden="true">—</span>}
+  </div>
 </article>

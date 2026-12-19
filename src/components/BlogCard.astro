@@ -1,15 +1,22 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate, localePath } from '../data/site';
+import { estimateReadingTime, formatDate, localePath } from '../data/site';
 import en from '../i18n/en.json';
 import zh from '../i18n/zh.json';
 interface Props { post: CollectionEntry<'blog'>; locale: 'en' | 'zh'; }
 const { post, locale } = Astro.props;
 const ui = locale === 'zh' ? zh : en;
+const categories = ui.blog.categories as Record<string, string>;
+const category = post.data.category ?? 'Life';
+const categoryLabel = categories[category] ?? category;
+const readingMinutes = estimateReadingTime(post.body ?? '', locale);
 ---
-<article class="blog-card">
-  <div class="card-kicker"><span>{post.data.category ?? 'Notes'}</span><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, locale)}</time></div>
+<article class="blog-card" data-category={locale === 'zh' ? categoryLabel : category}>
+  <div class="card-kicker"><span>{categoryLabel}</span><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, locale)}</time></div>
   <h3><a href={localePath(locale, `blog/${post.slug}`)}>{post.data.title}</a></h3>
   <p>{post.data.description}</p>
-  <a class="text-link" href={localePath(locale, `blog/${post.slug}`)}>{ui.blog.read} →</a>
+  <div class="blog-card-footer">
+    <a class="text-link" href={localePath(locale, `blog/${post.slug}`)}>{ui.blog.read} →</a>
+    <span class="reading-time">{readingMinutes} {ui.blog.min}</span>
+  </div>
 </article>

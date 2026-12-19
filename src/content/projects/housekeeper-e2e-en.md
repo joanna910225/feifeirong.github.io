@@ -7,6 +7,7 @@ stack: [TypeScript, ComfyUI, Playwright, GitHub Actions]
 summary: An open-source ComfyUI canvas extension that keeps large workflows readable with one-click alignment, size normalization, graph-aware flow layout, color styling, and live previews.
 order: 3
 currentEmployer: false
+featured: true
 status: active
 url: https://github.com/joanna910225/comfyui-housekeeper
 ---

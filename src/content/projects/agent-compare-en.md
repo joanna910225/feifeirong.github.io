@@ -5,7 +5,7 @@ role: Product / Engineering
 period: "2026.08 - present"
 stack: [JSON, GitHub API, GitHub Actions, Static Web]
 summary: "A Chinese-first comparison platform in progress for coding agents and AI plans, combining a machine-readable registry, agent-plan compatibility, maintenance signals, China availability, and controlled cost tests."
-order: 5
+order: 7
 currentEmployer: false
 status: in-progress
 ---

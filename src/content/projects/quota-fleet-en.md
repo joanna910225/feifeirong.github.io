@@ -5,8 +5,9 @@ role: Creator / Maintainer
 period: "2026.12 - present"
 stack: [TypeScript, Python, Orca Plugin, Multi-Agent Workflows]
 summary: "An open-source Orca plugin and cross-agent skill for zero-token live subscription quota monitoring, model and reasoning-effort discovery, and watermark-based multi-agent routing."
-order: 3.8
+order: 5
 currentEmployer: false
+featured: true
 status: active
 url: https://github.com/joanna910225/quota-fleet
 ---

@@ -7,6 +7,7 @@ stack: [TypeScript, Vue 3, Fastify, PostgreSQL, SSE, FFmpeg, Alibaba Cloud FC/OS
 summary: A node-based workflow platform for batch AI video production. I participate across the full delivery lifecycle and lead the initial workflow design.
 order: 1
 currentEmployer: true
+featured: true
 ---
 ## What I work on
 

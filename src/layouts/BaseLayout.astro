@@ -11,11 +11,18 @@ interface Props { title?: string; metaTitle?: string; description?: string; loca
 const { title, metaTitle, description, locale, path = '' } = Astro.props;
 const ui = locale === 'zh' ? zh : en;
 const nav = [
-  { key: 'home', href: localePath(locale, 'blog') },
-  { key: 'news', href: localePath(locale, 'news') },
-  { key: 'projects', href: localePath(locale, 'projects') },
-  { key: 'about', href: localePath(locale, 'about') },
+  { key: 'home', href: localePath(locale), exact: true },
+  { key: 'notes', href: localePath(locale, 'blog'), exact: false },
+  { key: 'news', href: localePath(locale, 'news'), exact: false },
+  { key: 'projects', href: localePath(locale, 'projects'), exact: false },
+  { key: 'about', href: localePath(locale, 'about'), exact: false },
 ];
+const stripSlash = (p: string) => p.replace(/\/+$/, '') || '/';
+const currentPath = stripSlash(Astro.url.pathname);
+const isNavActive = (href: string, exact: boolean) => {
+  const target = stripSlash(href);
+  return exact ? currentPath === target : (currentPath === target || currentPath.startsWith(`${target}/`));
+};
 const alternatePath = locale === 'en' ? localePath('zh', path) : localePath('en', path);
 // `title` is the page's own name and gets the site name appended; `metaTitle`
 // is a complete <title> used as-is. The homepage needs the latter: its visible
@@ -52,7 +59,8 @@ const themeLabels = locale === 'zh'
 <html lang={locale}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="description" content={metaDescription} />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <title>{pageTitle}</title>
@@ -95,13 +103,17 @@ const themeLabels = locale === 'zh'
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
+    <noscript><style>.theme-toggle { display: none !important; }</style></noscript>
   </head>
   <body>
     <div class="site-shell">
       <header class="site-header">
         <a class="brand" href={localePath(locale)} aria-label={ui.siteName}><span class="brand-mark">&gt;_</span> {ui.siteName}</a>
         <nav aria-label="Main navigation">
-          {nav.map((item) => <a href={item.href} class:list={{active: Astro.url.pathname === item.href || Astro.url.pathname === `${item.href}/` || Astro.url.pathname.startsWith(`${item.href}/`)}}>{ui.nav[item.key as keyof typeof ui.nav]}</a>)}
+          {nav.map((item) => {
+            const active = isNavActive(item.href, item.exact);
+            return <a href={item.href} class:list={{ active }} aria-current={active ? 'page' : undefined}>{ui.nav[item.key as keyof typeof ui.nav]}</a>;
+          })}
         </nav>
         <div class="header-tools">
           <LanguageSwitcher locale={locale} href={alternatePath} label={ui.language} />
@@ -120,20 +132,22 @@ const themeLabels = locale === 'zh'
         </div>
       </header>
       <main><slot /></main>
-      <footer class="site-footer"><span>© {new Date().getFullYear()} Feifei Rong · <a class="text-link" href="mailto:feifei.rong2@gmail.com">feifei.rong2@gmail.com</a></span><span>{ui.footer.built}</span></footer>
+      <footer class="site-footer"><span>© {new Date().getFullYear()} {ui.siteName} · <a class="text-link" href="mailto:feifei.rong2@gmail.com">feifei.rong2@gmail.com</a> · <a class="text-link" href="https://github.com/joanna910225" target="_blank" rel="noreferrer">GitHub ↗</a></span><span>{ui.footer.built}</span></footer>
     </div>
     <script is:inline>
       (function () {
         var root = document.documentElement;
-        var btn = document.querySelector('.theme-toggle');
-        if (!btn) return;
+        var toggle = document.querySelector('.theme-toggle');
+        if (!(toggle instanceof HTMLElement)) return;
+        /** @type {HTMLElement} */
+        var btn = toggle;
 
         function sync() {
           var isLight = root.getAttribute('data-theme') === 'light';
           var label = isLight ? btn.dataset.labelDark : btn.dataset.labelLight;
           btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
-          btn.setAttribute('aria-label', label);
-          btn.setAttribute('title', label);
+          btn.setAttribute('aria-label', label ?? '');
+          btn.setAttribute('title', label ?? '');
         }
 
         btn.addEventListener('click', function () {
@@ -147,6 +161,7 @@ const themeLabels = locale === 'zh'
         // but never override a theme the visitor picked explicitly.
         if (window.matchMedia) {
           var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          /** @param {MediaQueryListEvent} e */
           var onOsChange = function (e) {
             var chosen = null;
             try { chosen = localStorage.getItem('site-theme'); } catch (err) {}
@@ -154,8 +169,7 @@ const themeLabels = locale === 'zh'
             root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
             sync();
           };
-          if (mq.addEventListener) mq.addEventListener('change', onOsChange);
-          else if (mq.addListener) mq.addListener(onOsChange);
+          mq.addEventListener('change', onOsChange);
         }
 
         sync();

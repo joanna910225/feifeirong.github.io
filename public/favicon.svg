@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0a0f0a"/><path d="M12 16h40M12 32h28M12 48h40" stroke="#3bf24b" stroke-width="5"/><rect x="42" y="26" width="10" height="10" fill="#ffb000"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    .bg { fill: #0f1310; }
+    .chevron { stroke: #8cc79a; }
+    .underscore { stroke: #c6ad78; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #f6f6f1; }
+      .chevron { stroke: #2f7a4e; }
+      .underscore { stroke: #8a6b2e; }
+    }
+  </style>
+  <rect class="bg" width="32" height="32" rx="6"/>
+  <path class="chevron" d="M8 10l7 6-7 6" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="underscore" d="M17 22h7" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

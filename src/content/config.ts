@@ -25,7 +25,8 @@ const projects = defineCollection({
     summary: z.string(),
     order: z.number().default(0),
     currentEmployer: z.boolean().default(false),
-    status: z.string().optional(),
+    status: z.enum(['active', 'in-progress', 'concept']).optional(),
+    featured: z.boolean().default(false),
     url: z.string().url().optional(),
   }),
 });

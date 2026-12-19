@@ -7,6 +7,7 @@ stack: [TypeScript, ComfyUI, Playwright, GitHub Actions]
 summary: 一个开源的 ComfyUI 画布整理扩展，通过一键对齐、尺寸统一、按依赖关系排列、配色和实时预览，让大型工作流更容易阅读和维护。
 order: 3
 currentEmployer: false
+featured: true
 status: active
 url: https://github.com/joanna910225/comfyui-housekeeper
 ---

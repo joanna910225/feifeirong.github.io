@@ -35,6 +35,7 @@ wheels/
 .vscode/
 .idea/
 .claude/
+.commandcode/
 *.swp
 *.swo
 

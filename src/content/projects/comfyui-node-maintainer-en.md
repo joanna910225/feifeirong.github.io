@@ -3,10 +3,11 @@ title: ComfyUI Node Maintainer
 lang: en
 role: Creator / Maintainer
 period: "2026.09 - present"
-stack: [GitHub Apps, GitHub Actions, ComfyUI, AI Agents]
+stack: [GitHub Apps, GitHub Actions, ComfyUI, Agent Workflows]
 summary: An open-source AI maintainer for ComfyUI custom nodes that detects upstream compatibility risks, plans and tests adaptations, maintains issues, and opens evidence-backed draft pull requests.
-order: 3.5
+order: 4
 currentEmployer: false
+featured: true
 status: in-progress
 url: https://github.com/joanna910225/comfyui-node-maintainer
 ---

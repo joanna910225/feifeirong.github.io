@@ -5,7 +5,7 @@ role: 创建者 / 维护者
 period: "2026.08 - 至今"
 stack: [Codex, Multi-Agent Workflow, Markdown, Shell]
 summary: "一个开源的 Codex Skill：自动检查上下文健康度，按成本选择模型和 Subagent，并在长时间 AI Coding 中用可验证的 Handoff 安全轮换会话。"
-order: 4
+order: 6
 currentEmployer: false
 status: active
 url: https://github.com/joanna910225/codex-handoff-skill

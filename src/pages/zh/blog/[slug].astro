@@ -1,14 +1,36 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { formatDate, localePath } from '../../../data/site';
+import { estimateReadingTime, formatDate, localePath } from '../../../data/site';
 import zh from '../../../i18n/zh.json';
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => data.lang === 'zh' && !data.draft);
-  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+  const posts = (await getCollection('blog', ({ data }) => data.lang === 'zh' && !data.draft))
+    .sort((a, b) => (b.data.date.valueOf() - a.data.date.valueOf()) || a.data.translationKey.localeCompare(b.data.translationKey));
+  return posts.map((post, index) => ({ params: { slug: post.slug }, props: { post, newer: posts[index - 1], older: posts[index + 1] } }));
 }
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const counterpart = (await getCollection('blog', ({ data }) => data.lang === 'en' && data.translationKey === post.data.translationKey && !data.draft))[0];
 const { Content } = await render(post);
+const categories = zh.blog.categories as Record<string, string>;
+const category = post.data.category ?? 'Life';
+const categoryLabel = categories[category] ?? category;
+const readingMinutes = estimateReadingTime(post.body ?? '', 'zh');
 ---
-<BaseLayout locale="zh" path={counterpart ? `blog/${counterpart.slug}` : 'blog'} title={post.data.title} description={post.data.description}><article class="article"><header class="article-header"><a class="back-link" href={localePath('zh', 'blog')}>← {zh.blog.back}</a><h1>{post.data.title}</h1><div class="article-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, 'zh')}</time><span>{post.data.category}</span></div><div class="tags">{post.data.tags.map((tag) => <span class="tag">#{tag}</span>)}</div></header><div class="article-body"><Content /></div></article></BaseLayout>
+<BaseLayout locale="zh" path={counterpart ? `blog/${counterpart.slug}` : 'blog'} title={post.data.title} description={post.data.description}>
+  <article class="article">
+    <header class="article-header">
+      <a class="back-link" href={localePath('zh', 'blog')}>← {zh.blog.back}</a>
+      <h1>{post.data.title}</h1>
+      <div class="article-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, 'zh')}</time><span>{categoryLabel}</span><span>{readingMinutes} {zh.blog.min}</span></div>
+      <div class="tags">{post.data.tags.map((tag) => <span class="tag">#{tag}</span>)}</div>
+    </header>
+    <div class="article-body"><Content /></div>
+    <nav class="article-nav" aria-label="Post navigation">
+      <a class="back-link" href={localePath('zh', 'blog')}>← {zh.blog.back}</a>
+      <div class="article-nav-links">
+        {newer && <a class="article-nav-link" href={localePath('zh', `blog/${newer.slug}`)}><span class="article-nav-label">{zh.blog.newer}</span><span>{newer.data.title}</span></a>}
+        {older && <a class="article-nav-link" href={localePath('zh', `blog/${older.slug}`)}><span class="article-nav-label">{zh.blog.older}</span><span>{older.data.title}</span></a>}
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

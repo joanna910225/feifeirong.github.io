@@ -14,10 +14,20 @@ export default defineConfig({
   },
   redirects: {
     '/en': `${base}/`,
-    '/en/about': `${base}/about`,
-    '/en/blog': `${base}/blog`,
-    '/en/news': `${base}/news`,
-    '/en/projects': `${base}/projects`,
+    '/en/about': `${base}/about/`,
+    '/en/blog': `${base}/blog/`,
+    '/en/news': `${base}/news/`,
+    '/en/projects': `${base}/projects/`,
   },
-  integrations: [sitemap()],
+  markdown: {
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark-dimmed' },
+      defaultColor: false,
+    },
+  },
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/feifeirong.github.io/en/') && !page.includes('/news-fragments/'),
+    }),
+  ],
 });

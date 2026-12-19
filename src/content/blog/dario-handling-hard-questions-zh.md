@@ -11,7 +11,7 @@ draft: false
 
 > 💡 **一句话**：面对敌意提问，Dario 几乎从不防守反击，而是**先把问题的框架夺过来**——拒绝预设、拆解、类比、用证据而非断言，把自己稳稳放在「成熟理性的中间」，让对方的尖锐显得不成熟。这是一整套**可学的沟通工具**，不是天赋。
 
-> 这条整理的是「**怎么说**」（技巧）；上面 related 里的几条是「**说了什么**」（观点）。同一支访谈，两个维度。
+> 比起单纯记录访谈里「**说了什么**」（观点），这篇笔记专门拆解他「**怎么说的**」（沟通结构与现场反应）。
 > 下面每个技巧分三段读：**一句话** → **实例**（视频原话 + 时间戳）→ **拆解**（为什么管用 / 怎么复用）。
 
 ---
@@ -30,7 +30,7 @@ draft: false
 
 **一句话**：先大方让掉对方说对的部分，再把话题引到真正的分界线，既显公允又夺回主动。
 
-**实例**：谈离开 OpenAI (6:01)：*"there are many **valid disagreements** to be had on safety. We certainly had some... **but that alone is not sufficient to leave**."* 随后才转向「信任崩塌」这个真正的原因。（详见 [2026-06-24-信任崩塌而非分歧才是离开的理由](/feifeirong.github.io/zh/blog/trust-collapse-not-disagreement-zh/)）
+**实例**：谈离开 OpenAI (6:01)：*"there are many **valid disagreements** to be had on safety. We certainly had some... **but that alone is not sufficient to leave**."* 随后才转向「信任崩塌」这个真正的原因。（详见 [信任崩塌而非分歧，才是离开的理由](/feifeirong.github.io/zh/blog/trust-collapse-not-disagreement-zh/)）
 
 **拆解**：先认同会卸掉对方防备，也让你显得不是在狡辩。「但这还不足以……」这一转，把讨论从对方预设的理由（安全分歧）挪到你选定的理由（信任）。**承认次要、坚持核心**——让步的是枝节，守住的是要害。
 

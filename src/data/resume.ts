@@ -6,10 +6,12 @@ export const resume = {
     headline: 'AI Engineer · Python · Agent Workflows · Multimodal · Retrieval',
     contact: 'feifei.rong2@gmail.com',
     linkedin: 'https://www.linkedin.com/in/feifei-rong/',
+    github: 'https://github.com/joanna910225',
     summary: [
       'AI engineer experienced in taking features from customer and business requirements through prototyping, implementation, testing, deployment, and launch; Python is my strongest language.',
       'In my current role, I participate across the full delivery lifecycle and lead the initial design of a node-based AI video workflow while maintaining its workflow-node library and main platform application.',
       'I also design deployment architectures for media-processing services and productionize ComfyUI workflows across cloud GPU and bare-metal environments.',
+      'Outside client delivery, I build and maintain open-source workflow and developer tools — Quota Fleet (an Orca plugin for subscription quota monitoring), ComfyUI Housekeeper, the Codex Handoff Skill, and Playwright browser E2E plus GitHub Actions CI for those projects.',
       'I worked full-time in London and am comfortable with the communication style and broad ownership of small, international startup teams.'
     ],
     skills: [
@@ -17,6 +19,7 @@ export const resume = {
       ['Workflow & Service Integration', 'REST APIs · model APIs · third-party services · workflow nodes · dependency-driven orchestration (DAG) · file and media processing'],
       ['Python & Search', 'Python · Flask · vector retrieval · semantic search · crawlers · FFmpeg'],
       ['Deployment & Runtime', 'Docker / Cog · ComfyUI · Custom Nodes · RunPod · Replicate · AutoDL · AWS · Alibaba Cloud FC / OSS'],
+      ['Open-Source & Developer Tooling', 'Quota Fleet · ComfyUI Housekeeper · Codex Handoff Skill · Orca plugins · Playwright browser E2E · GitHub Actions CI · TypeScript'],
       ['Frontend Prototyping', 'Hand-coded HTML / JavaScript interfaces for semantic-search demos']
     ],
     experience: [
@@ -73,10 +76,12 @@ export const resume = {
     headline: 'AI 工程师 · Python · Agent 工作流 · 多模态 · 检索',
     contact: 'feifei.rong2@gmail.com',
     linkedin: 'https://www.linkedin.com/in/feifei-rong/',
+    github: 'https://github.com/joanna910225',
     summary: [
       '具备 AI 功能 0 到 1 交付经验，能从客户和业务需求、原型验证推进到实现、测试、部署和上线；Python 是最熟练的主语言。',
       '当前全流程参与节点式 AI 视频工作流交付，主导前期方案设计，并维护工作流节点库和平台主应用。',
       '同时负责媒体处理服务的部署架构和方案选型，以及 ComfyUI 工作流的多平台生产化。',
+      '工作之外，我持续开发和维护开源工作流与开发者工具：Quota Fleet（Orca 订阅额度监控插件）、ComfyUI Housekeeper、Codex Handoff Skill，并为这些项目编写 Playwright 浏览器 E2E 测试、配置 GitHub Actions CI。',
       '曾在伦敦全职工作，适应小型国际化创业团队的沟通方式和较宽职责边界。'
     ],
     skills: [
@@ -84,6 +89,7 @@ export const resume = {
       ['工作流与服务集成', 'REST API · 模型 API · 第三方服务 · 工作流节点 · 节点式任务编排（DAG）· 文件与媒体处理'],
       ['Python 与检索', 'Python · Flask · 向量检索 · 语义搜索 · 爬虫 · FFmpeg'],
       ['部署与运行', 'Docker / Cog · ComfyUI · Custom Nodes · RunPod · Replicate · AutoDL · AWS · 阿里云 FC / OSS'],
+      ['开源与开发者工具', 'Quota Fleet · ComfyUI Housekeeper · Codex Handoff Skill · Orca 插件 · Playwright 浏览器 E2E · GitHub Actions CI · TypeScript'],
       ['前端原型', '手写 HTML / JavaScript 语义搜索 Demo']
     ],
     experience: [

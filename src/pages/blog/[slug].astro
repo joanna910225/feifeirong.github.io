@@ -1,14 +1,36 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, localePath } from '../../data/site';
+import { estimateReadingTime, formatDate, localePath } from '../../data/site';
 import en from '../../i18n/en.json';
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft);
-  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+  const posts = (await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft))
+    .sort((a, b) => (b.data.date.valueOf() - a.data.date.valueOf()) || a.data.translationKey.localeCompare(b.data.translationKey));
+  return posts.map((post, index) => ({ params: { slug: post.slug }, props: { post, newer: posts[index - 1], older: posts[index + 1] } }));
 }
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const counterpart = (await getCollection('blog', ({ data }) => data.lang === 'zh' && data.translationKey === post.data.translationKey && !data.draft))[0];
 const { Content } = await render(post);
+const categories = en.blog.categories as Record<string, string>;
+const category = post.data.category ?? 'Life';
+const categoryLabel = categories[category] ?? category;
+const readingMinutes = estimateReadingTime(post.body ?? '', 'en');
 ---
-<BaseLayout locale="en" path={counterpart ? `blog/${counterpart.slug}` : 'blog'} title={post.data.title} description={post.data.description}><article class="article"><header class="article-header"><a class="back-link" href={localePath('en', 'blog')}>← {en.blog.back}</a><h1>{post.data.title}</h1><div class="article-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, 'en')}</time><span>{post.data.category}</span></div><div class="tags">{post.data.tags.map((tag) => <span class="tag">#{tag}</span>)}</div></header><div class="article-body"><Content /></div></article></BaseLayout>
+<BaseLayout locale="en" path={counterpart ? `blog/${counterpart.slug}` : 'blog'} title={post.data.title} description={post.data.description}>
+  <article class="article">
+    <header class="article-header">
+      <a class="back-link" href={localePath('en', 'blog')}>← {en.blog.back}</a>
+      <h1>{post.data.title}</h1>
+      <div class="article-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, 'en')}</time><span>{categoryLabel}</span><span>{readingMinutes} {en.blog.min}</span></div>
+      <div class="tags">{post.data.tags.map((tag) => <span class="tag">#{tag}</span>)}</div>
+    </header>
+    <div class="article-body"><Content /></div>
+    <nav class="article-nav" aria-label="Post navigation">
+      <a class="back-link" href={localePath('en', 'blog')}>← {en.blog.back}</a>
+      <div class="article-nav-links">
+        {newer && <a class="article-nav-link" href={localePath('en', `blog/${newer.slug}`)}><span class="article-nav-label">{en.blog.newer}</span><span>{newer.data.title}</span></a>}
+        {older && <a class="article-nav-link" href={localePath('en', `blog/${older.slug}`)}><span class="article-nav-label">{en.blog.older}</span><span>{older.data.title}</span></a>}
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

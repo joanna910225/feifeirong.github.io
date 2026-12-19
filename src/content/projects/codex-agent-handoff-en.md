@@ -5,7 +5,7 @@ role: Creator / Maintainer
 period: "2026.08 - present"
 stack: [Codex, Multi-Agent Workflows, Markdown, Shell]
 summary: "An open-source Codex skill for context-health checks, cost-aware model and subagent routing, and evidence-preserving rotation across long AI coding sessions."
-order: 4
+order: 6
 currentEmployer: false
 status: active
 url: https://github.com/joanna910225/codex-handoff-skill

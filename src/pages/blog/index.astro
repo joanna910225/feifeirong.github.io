@@ -3,6 +3,47 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import en from '../../i18n/en.json';
-const posts = (await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft)).sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = (await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft))
+  .sort((a, b) => (b.data.date.valueOf() - a.data.date.valueOf()) || a.data.translationKey.localeCompare(b.data.translationKey));
+const categories = ['all', 'Engineering', 'CS153', 'Insights', 'Life'];
+const labels = en.blog.categories as Record<string, string>;
 ---
-<BaseLayout locale="en" path="blog" title={en.blog.title} description={en.blog.intro}><div class="page-header"><div class="eyebrow">~/notes</div><h1>{en.blog.title}</h1><p>{en.blog.intro}</p></div><div class="blog-list">{posts.map((post) => <BlogCard post={post} locale="en" />)}</div></BaseLayout>
+<BaseLayout locale="en" path="blog" title={en.blog.title} description={en.blog.intro}>
+  <div class="page-header"><div class="eyebrow">~/notes</div><h1>{en.blog.title}</h1><p>{en.blog.intro}</p></div>
+  <div class="category-filter" role="group" aria-label={en.blog.filter}>
+    {categories.map((category) => (
+      <button
+        type="button"
+        class:list={['filter-tab', { active: category === 'all' }]}
+        data-filter={category}
+        aria-pressed={category === 'all' ? 'true' : 'false'}
+      >{labels[category]}</button>
+    ))}
+  </div>
+  <div class="blog-list">{posts.map((post) => <BlogCard post={post} locale="en" />)}</div>
+  <script is:inline>
+    (function () {
+      var bar = document.querySelector('.category-filter');
+      if (!(bar instanceof HTMLElement)) return;
+      /** @type {HTMLElement[]} */
+      var buttons = Array.prototype.slice.call(bar.querySelectorAll('button[data-filter]'));
+      /** @type {HTMLElement[]} */
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.blog-list .blog-card'));
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var filter = button.getAttribute('data-filter') || 'all';
+          buttons.forEach(function (item) {
+            var active = item === button;
+            item.setAttribute('aria-pressed', active ? 'true' : 'false');
+            item.classList.toggle('active', active);
+          });
+          cards.forEach(function (card) {
+            var visible = filter === 'all' || card.getAttribute('data-category') === filter;
+            if (visible) card.removeAttribute('hidden');
+            else card.setAttribute('hidden', '');
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

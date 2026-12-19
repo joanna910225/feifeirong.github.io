@@ -7,6 +7,7 @@ stack: [TypeScript, Vue 3, Fastify, PostgreSQL, SSE, FFmpeg, 阿里云 FC/OSS]
 summary: 面向批量 AI 视频生产的节点式工作流平台；我全流程参与项目交付，并主导前期工作流方案设计。
 order: 1
 currentEmployer: true
+featured: true
 ---
 ## 我的工作
 

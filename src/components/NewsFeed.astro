@@ -1,9 +1,10 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
-import { marked } from 'marked';
 import en from '../i18n/en.json';
 import zh from '../i18n/zh.json';
+import { withBase } from '../data/site';
+import { dedupeCitations, extractHeadline, renderBrief } from '../data/news';
 
 interface Props { locale: 'en' | 'zh'; }
 interface Usage {
@@ -17,22 +18,31 @@ interface Usage {
   cost_is_estimate?: boolean;
   cost_is_lower_bound?: boolean;
 }
+interface NewsData {
+  timestamp?: string;
+  summary?: string;
+  summary_en?: string;
+  summary_zh?: string;
+  citations?: string[];
+  usage?: Usage;
+}
 
 const { locale } = Astro.props;
 const ui = locale === 'zh' ? zh : en;
 const publicDir = path.join(process.cwd(), 'public');
-let feed: { files?: string[] } = {};
+let feed: { files?: string[]; last_updated?: string; total_files?: number } = {};
 try { feed = JSON.parse(fs.readFileSync(path.join(publicDir, 'index.json'), 'utf8')); } catch {}
 
 const compactTokens = (value: number) => value >= 1000 ? `${(value / 1000).toFixed(value >= 10000 ? 1 : 2)}k` : String(value);
 const formatCost = (value: number) => value < 0.01 ? value.toFixed(4) : value.toFixed(3);
-const renderBrief = (summary: string) => (marked.parse(summary) as string).replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\s*/i, '');
 
 const news = (feed.files ?? []).map((file) => {
   try {
-    const data = JSON.parse(fs.readFileSync(path.join(publicDir, 'news', file), 'utf8'));
-    const rawDate = data.timestamp?.slice(0, 10) ?? file.match(/\d{4}-\d{2}-\d{2}/)?.[0];
-    const summary = locale === 'zh' ? (data.summary_zh ?? data.summary ?? data.summary_en ?? '') : (data.summary_en ?? data.summary ?? '');
+    const data = JSON.parse(fs.readFileSync(path.join(publicDir, 'news', file), 'utf8')) as NewsData;
+    const rawDate = data.timestamp?.slice(0, 10) ?? file.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? 'undated';
+    const summary = locale === 'zh'
+      ? (data.summary_zh ?? data.summary ?? data.summary_en ?? '')
+      : (data.summary_en ?? data.summary ?? '');
     const usage: Usage = data.usage ?? {};
     const cost = Number(usage.estimated_cost_usd);
     const totalTokens = Number(usage.total_tokens);
@@ -47,28 +57,200 @@ const news = (feed.files ?? []).map((file) => {
       : '';
     return {
       file,
-      date: rawDate ? new Date(rawDate) : new Date(),
-      timestamp: data.timestamp,
+      slug: file.replace(/\.json$/i, ''),
+      rawDate,
       summary,
-      citations: data.citations ?? [],
+      headline: extractHeadline(summary),
+      citations: dedupeCitations(data.citations, locale),
       html: renderBrief(summary),
       usageLabel,
       usageTitle,
+      legacy: file.startsWith('grok_news_summary_'),
     };
   } catch { return null; }
 }).filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const modern = news.filter((item) => !item.legacy);
+const legacy = news.filter((item) => item.legacy);
+// The newest briefings are the richest (large tables + 30-40 citations each), so
+// inline only as many of the latest briefings as fit the page payload budget; the
+// rest — including all legacy entries — load their pre-rendered fragment on open.
+const MAX_INLINE = 8;
+const INLINE_BYTE_BUDGET = 58 * 1024;
+const inlineModern: typeof modern = [];
+const lazyModern: typeof modern = [];
+let inlineBytes = 0;
+for (const item of modern) {
+  const estimate = Buffer.byteLength(item.html, 'utf8') + item.citations.length * 150;
+  if (inlineModern.length < MAX_INLINE && inlineBytes + estimate <= INLINE_BYTE_BUDGET) {
+    inlineModern.push(item);
+    inlineBytes += estimate;
+  } else {
+    lazyModern.push(item);
+  }
+}
+
+const lastUpdated = feed.last_updated?.slice(0, 10) ?? modern[0]?.rawDate ?? '';
+const totalCount = feed.total_files ?? (feed.files?.length ?? news.length);
+const loadingLabel = locale === 'zh' ? '加载中…' : 'Loading briefing…';
+const errorLabel = locale === 'zh' ? '暂时无法加载这期简报，请稍后重试。' : 'Could not load this briefing. Try again when online.';
+const sourceLabel = locale === 'zh' ? '来源' : 'Sources';
+const fallbackLabel = locale === 'zh' ? '来源' : 'source';
+const moreTemplate = locale === 'zh' ? '+ 其余 {n} 个来源' : '+ {n} more sources';
+const moreLabel = (count: number) => moreTemplate.replace('{n}', String(count));
+const archiveLabel = locale === 'zh'
+  ? `早期归档（2025.09 – 2026.09 · 共 ${legacy.length} 期，以英文为主）`
+  : `Earlier archive (2025.09 – 2026.09 · ${legacy.length} briefings)`;
 ---
-<div class="news-feed">
-  {news.length === 0 ? <p class="muted">{ui.news.empty}</p> : news.map((item) =>
-    <details class="news-entry">
-      <summary>
-        <span class="news-date">{item.timestamp ?? item.date.toISOString().slice(0, 10)}</span>
-        <span class="news-summary-title">{item.summary.split('\n')[0].replace(/[*#]/g, '').slice(0, 90)}</span>
-        {item.usageLabel && <span class="news-usage" title={item.usageTitle}>{item.usageLabel}</span>}
-        <span class="chevron">+</span>
-      </summary>
-      <div class="news-content" set:html={item.html}></div>
-      {item.citations.length > 0 && <div class="citations">{item.citations.map((url: string) => <a href={url} target="_blank" rel="noreferrer">source ↗</a>)}</div>}
-    </details>
+<div class="news-desk">
+  {lastUpdated && (
+    <div class="news-status">
+      {ui.news.updated} · <time datetime={lastUpdated}>{lastUpdated}</time> · {locale === 'zh' ? `共 ${totalCount} 期` : `${totalCount} briefings`}
+    </div>
   )}
+  <div
+    class="news-feed"
+    data-source-label={sourceLabel}
+    data-fallback-label={fallbackLabel}
+    data-more-template={moreTemplate}
+    data-error-label={errorLabel}
+  >
+    {news.length === 0 ? <p class="muted">{ui.news.empty}</p> : (
+      <>
+        {inlineModern.map((item) => (
+          <details class="news-entry">
+            <summary>
+              <time class="news-date" datetime={item.rawDate}>{item.rawDate}</time>
+              <span class="news-summary-title">{item.headline}</span>
+              {item.usageLabel && <span class="news-usage" title={item.usageTitle}>{item.usageLabel}</span>}
+              <span class="chevron">+</span>
+            </summary>
+            <div class="news-content" set:html={item.html}></div>
+            {item.citations.length > 0 && (
+              <div class="citations" aria-label={sourceLabel}>
+                {item.citations.slice(0, 12).map((citation) => (
+                  <a href={citation.url} target="_blank" rel="noreferrer">{citation.label} ↗</a>
+                ))}
+                {item.citations.length > 12 && (
+                  <details class="citations-toggle">
+                    <summary>{moreLabel(item.citations.length - 12)}</summary>
+                    <div class="citations citations-more">
+                      {item.citations.slice(12).map((citation) => (
+                        <a href={citation.url} target="_blank" rel="noreferrer">{citation.label} ↗</a>
+                      ))}
+                    </div>
+                  </details>
+                )}
+              </div>
+            )}
+          </details>
+        ))}
+        {lazyModern.map((item) => (
+          <details class="news-entry" data-fragment={withBase(`news-fragments/${locale}/${item.slug}.json`)}><summary><time class="news-date" datetime={item.rawDate}>{item.rawDate}</time><span class="news-summary-title">{item.headline}</span>{item.usageLabel && <span class="news-usage">{item.usageLabel}</span>}<span class="chevron">+</span></summary><div class="news-lazy-body"><p class="muted">{loadingLabel}</p></div></details>
+        ))}
+        {legacy.length > 0 && (
+          <details class="news-archive-group">
+            <summary>{archiveLabel}</summary>
+            <div class="news-archive-list">
+              {legacy.map((item) => (
+                <details class="news-entry" data-fragment={withBase(`news-fragments/${locale}/${item.slug}.json`)}><summary><time class="news-date" datetime={item.rawDate}>{item.rawDate}</time><span class="news-summary-title">{item.headline}</span>{item.usageLabel && <span class="news-usage">{item.usageLabel}</span>}<span class="chevron">+</span></summary><div class="news-lazy-body"><p class="muted">{loadingLabel}</p></div></details>
+              ))}
+            </div>
+          </details>
+        )}
+      </>
+    )}
+  </div>
 </div>
+
+<script is:inline>
+  (function () {
+    /**
+     * @param {HTMLElement | null} feed
+     * @param {{ url: string, label?: string }} citation
+     */
+    var makeLink = function (feed, citation) {
+      var link = document.createElement('a');
+      link.href = citation.url;
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      var label = citation.label || (feed && feed.dataset.fallbackLabel) || 'source';
+      link.textContent = label + ' ↗';
+      return link;
+    };
+
+    /**
+     * @param {HTMLElement | null} feed
+     * @param {Array<{ url: string, label?: string }>} citations
+     */
+    var buildCitations = function (feed, citations) {
+      var wrap = document.createElement('div');
+      wrap.className = 'citations';
+      if (feed && feed.dataset.sourceLabel) wrap.setAttribute('aria-label', feed.dataset.sourceLabel);
+      var first = citations.slice(0, 12);
+      var rest = citations.slice(12);
+      first.forEach(function (citation) {
+        wrap.appendChild(makeLink(feed, citation));
+      });
+      if (rest.length > 0) {
+        var toggle = document.createElement('details');
+        toggle.className = 'citations-toggle';
+        var summary = document.createElement('summary');
+        var template = (feed && feed.dataset.moreTemplate) || '+ {n} more sources';
+        summary.textContent = template.replace('{n}', String(rest.length));
+        toggle.appendChild(summary);
+        var more = document.createElement('div');
+        more.className = 'citations citations-more';
+        rest.forEach(function (citation) {
+          more.appendChild(makeLink(feed, citation));
+        });
+        toggle.appendChild(more);
+        wrap.appendChild(toggle);
+      }
+      return wrap;
+    };
+
+    /**
+     * @param {HTMLDetailsElement} details
+     */
+    var loadDetails = async function (details) {
+      if (!details || details.dataset.loaded === 'true' || details.dataset.loading === 'true') return;
+      var body = details.querySelector('.news-lazy-body');
+      var feed = /** @type {HTMLElement | null} */ (details.closest('.news-feed'));
+      if (!body || !details.dataset.fragment) return;
+      details.dataset.loading = 'true';
+      try {
+        var response = await fetch(details.dataset.fragment, { headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        var data = await response.json();
+        var content = document.createElement('div');
+        content.className = 'news-content';
+        content.innerHTML = typeof data.html === 'string' ? data.html : '';
+        body.replaceChildren(content);
+        if (Array.isArray(data.citations) && data.citations.length > 0) {
+          body.appendChild(buildCitations(feed, data.citations));
+        }
+        details.dataset.loaded = 'true';
+      } catch (error) {
+        var message = document.createElement('p');
+        message.className = 'muted news-lazy-error';
+        message.textContent = (feed && feed.dataset.errorLabel) || 'Could not load this briefing.';
+        body.replaceChildren(message);
+      } finally {
+        delete details.dataset.loading;
+      }
+    };
+
+    document.addEventListener('toggle', function (event) {
+      var details = event.target;
+      if (!(details instanceof HTMLDetailsElement)) return;
+      if (!details.matches('.news-entry[data-fragment]')) return;
+      if (!details.open || details.dataset.loaded === 'true' || details.dataset.loading === 'true') return;
+      loadDetails(details);
+    }, true);
+
+    document.querySelectorAll('.news-entry[data-fragment][open]').forEach(function (details) {
+      loadDetails(/** @type {HTMLDetailsElement} */ (details));
+    });
+  })();
+</script>
