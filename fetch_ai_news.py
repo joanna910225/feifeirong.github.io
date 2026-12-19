@@ -11,10 +11,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 API_KEY = os.getenv("COMMAND_CODE_API_KEY")
-DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-fast"
+DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash"
 DEFAULT_FALLBACK_MODELS = (
-    "deepseek/deepseek-v4.1-flash-fast,"
-    "deepseek/deepseek-v4-flash-fast"
+    "deepseek/deepseek-v4.1-flash,"
+    "qwen/qwen3.8-flash"
 )
 MODEL = os.getenv("COMMAND_CODE_MODEL", DEFAULT_MODEL)
 ROOT = Path(__file__).resolve().parent
@@ -257,6 +257,11 @@ def extract_citations(text: str) -> list[str]:
 def parse_bilingual_output(text: str) -> tuple[str, str]:
     English = re.search(r"<ENGLISH>\s*(.*?)\s*</ENGLISH>", text, flags=re.IGNORECASE | re.DOTALL)
     Chinese = re.search(r"<CHINESE>\s*(.*?)\s*</CHINESE>", text, flags=re.IGNORECASE | re.DOTALL)
+    if English and not Chinese:
+        # Salvage complete Chinese edition when only the final closing tag at EOF was omitted.
+        unclosed_zh = re.search(r"<CHINESE>\s*(#+\s*AI.*\S)\s*$", text, flags=re.IGNORECASE | re.DOTALL)
+        if unclosed_zh and ("## 信息说明" in unclosed_zh.group(1) or "## Editorial" in unclosed_zh.group(1)):
+            Chinese = unclosed_zh
     if not English or not Chinese:
         raise RuntimeError("API output did not contain complete <ENGLISH> and <CHINESE> sections")
     summary_en = English.group(1).strip()
@@ -305,9 +310,9 @@ class RetryableNewsError(RuntimeError):
 
 
 ATTEMPT_PROFILES = {
-    1: {"max_turns": 48, "timeout": 1020, "compact": False},
-    2: {"max_turns": 44, "timeout": 960, "compact": False},
-    3: {"max_turns": 40, "timeout": 900, "compact": True},
+    1: {"max_turns": 45, "timeout": 1500, "compact": False, "effort": "low"},
+    2: {"max_turns": 40, "timeout": 1380, "compact": False, "effort": None},
+    3: {"max_turns": 38, "timeout": 900, "compact": True, "effort": None},
 }
 
 
@@ -506,6 +511,7 @@ def request_bilingual_summary(window_start, window_end, generated_at):
                 max_turns=profile["max_turns"],
                 timeout=profile["timeout"],
                 compact=profile["compact"],
+                effort=profile.get("effort"),
             )
         except (RetryableNewsError, subprocess.TimeoutExpired) as exc:
             if attempt == 3:
@@ -521,9 +527,10 @@ def _request_bilingual_summary_once(
     generated_at: datetime,
     attempt: int = 1,
     model: str | None = None,
-    max_turns: int = 42,
-    timeout: int = 840,
+    max_turns: int = 45,
+    timeout: int = 1500,
     compact: bool = False,
+    effort: str | None = None,
 ) -> tuple[str, str, list[str], dict]:
     model = model or MODEL
     start_utc = utc_iso(window_start)
@@ -574,16 +581,19 @@ Investigate these editor-supplied leads during the breaking-news sweep. They are
 
 Replace REPORT_DATE, START_UTC, END_UTC, LOOKBACK_START_UTC, START_BJT, END_BJT, and GENERATED_AT_UTC with the exact values above."""
     started = time.monotonic()
+    cmd_args = [
+        "cmd", "-p", "--skip-onboarding", "--trust", "--no-session",
+        "--no-auto-update", "--no-skills", "--no-plugins",
+        "--permission-mode", "dont-ask",
+        "--model", model,
+    ]
+    if effort:
+        cmd_args.extend(["--effort", effort])
+    cmd_args.extend(["--max-turns", str(max_turns), "--output-format", "json"])
     with tempfile.TemporaryDirectory() as temp_dir:
         try:
             completed = subprocess.run(
-                [
-                    "cmd", "-p", "--skip-onboarding", "--trust", "--no-session",
-                    "--no-auto-update", "--no-skills", "--no-plugins",
-                    "--permission-mode", "dont-ask",
-                    "--model", model,
-                    "--max-turns", str(max_turns), "--output-format", "json",
-                ],
+                cmd_args,
                 input=f"{SYSTEM_PROMPT}\n\n{user_prompt}",
                 text=True,
                 capture_output=True,
@@ -611,7 +621,8 @@ Replace REPORT_DATE, START_UTC, END_UTC, LOOKBACK_START_UTC, START_BJT, END_BJT,
     try:
         summary_en, summary_zh = parse_bilingual_output(text)
     except RuntimeError as exc:
-        print(f"Invalid bilingual response: {len(text)} characters", flush=True)
+        preview = f"head={text[:200]!r} tail={text[-200:]!r}"
+        print(f"Invalid bilingual response: {len(text)} characters ({preview})", flush=True)
         raise RetryableNewsError(str(exc)) from exc
     return (
         summary_en,

@@ -117,7 +117,7 @@ class RecentBriefingContextTest(unittest.TestCase):
         ]).encode("utf-8")
         timeouts = [
             subprocess.TimeoutExpired(["cmd"], timeout, output=partial, stderr=b"stderr tail")
-            for timeout in (1020, 960, 900)
+            for timeout in (1500, 1380, 900)
         ]
         with patch.object(fetch_ai_news.subprocess, "run", side_effect=timeouts) as run, patch.object(
             fetch_ai_news.time, "sleep"
@@ -181,10 +181,12 @@ class RecentBriefingContextTest(unittest.TestCase):
         self.assertIn("--no-plugins", call_args[0])
         self.assertIn("--permission-mode", call_args[0])
         self.assertIn("dont-ask", call_args[0])
-        self.assertEqual(call_args[0][call_args[0].index("--max-turns") + 1], "48")
-        self.assertEqual(call_args[1][call_args[1].index("--max-turns") + 1], "44")
-        self.assertEqual(call_args[2][call_args[2].index("--max-turns") + 1], "40")
-        self.assertEqual([call.kwargs["timeout"] for call in run.call_args_list], [1020, 960, 900])
+        self.assertEqual(call_args[0][call_args[0].index("--max-turns") + 1], "45")
+        self.assertEqual(call_args[1][call_args[1].index("--max-turns") + 1], "40")
+        self.assertEqual(call_args[2][call_args[2].index("--max-turns") + 1], "38")
+        self.assertIn("--effort", call_args[0])
+        self.assertEqual(call_args[0][call_args[0].index("--effort") + 1], "low")
+        self.assertEqual([call.kwargs["timeout"] for call in run.call_args_list], [1500, 1380, 900])
         for call in run.call_args_list:
             self.assertNotEqual(Path(call.kwargs["cwd"]).resolve(), fetch_ai_news.ROOT)
             self.assertFalse(Path(call.kwargs["cwd"]).exists())
