@@ -13,9 +13,8 @@ from pathlib import Path
 API_KEY = os.getenv("COMMAND_CODE_API_KEY")
 DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-fast"
 DEFAULT_FALLBACK_MODELS = (
-    "deepseek/deepseek-v4.1-flash,"
-    "deepseek/deepseek-v4-flash-fast,"
-    "deepseek/deepseek-v4-flash"
+    "deepseek/deepseek-v4.1-flash-fast,"
+    "deepseek/deepseek-v4-flash-fast"
 )
 MODEL = os.getenv("COMMAND_CODE_MODEL", DEFAULT_MODEL)
 ROOT = Path(__file__).resolve().parent
@@ -306,9 +305,9 @@ class RetryableNewsError(RuntimeError):
 
 
 ATTEMPT_PROFILES = {
-    1: {"max_turns": 42, "timeout": 840, "compact": False},
-    2: {"max_turns": 30, "timeout": 780, "compact": False},
-    3: {"max_turns": 22, "timeout": 720, "compact": True},
+    1: {"max_turns": 48, "timeout": 1020, "compact": False},
+    2: {"max_turns": 44, "timeout": 960, "compact": False},
+    3: {"max_turns": 40, "timeout": 900, "compact": True},
 }
 
 
@@ -319,11 +318,14 @@ def _fallback_models() -> list[str]:
 
 def attempt_profile(attempt: int) -> dict:
     profile = dict(ATTEMPT_PROFILES[min(max(attempt, 1), 3)])
-    if attempt <= 1:
+    fallbacks = _fallback_models()
+    if attempt <= 1 or not fallbacks:
         model = MODEL
+    elif attempt == 2:
+        model = fallbacks[0]
     else:
-        fallbacks = [candidate for candidate in _fallback_models() if candidate != MODEL]
-        model = fallbacks[min(attempt - 2, len(fallbacks) - 1)] if fallbacks else MODEL
+        distinct = [candidate for candidate in fallbacks if candidate != MODEL]
+        model = distinct[0] if distinct else fallbacks[-1]
     profile["model"] = model
     return profile
 
