@@ -6,12 +6,13 @@ import zh from '../../i18n/zh.json';
 const projects = (await getCollection('projects', ({ data }) => data.lang === 'zh')).sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout locale="zh" path="projects" title={zh.projects.title} description={zh.projects.intro}>
-  <div class="page-intro">
-    <div class="page-header">
+  <header class="about-banner projects-banner">
+    <div class="projects-banner__top">
       <h1>{zh.projects.title}</h1>
-      <p>{zh.projects.intro}</p>
+      <span class="projects-banner__count">{projects.length} {zh.projects.countHint}</span>
     </div>
-  </div>
+    <p>{zh.projects.intro}</p>
+  </header>
   <section class="ledger" aria-label={zh.projects.title}>
     <div class="ledger__head" aria-hidden="true">
       <span>{zh.projects.ledger.index}</span>
@@ -22,7 +23,7 @@ const projects = (await getCollection('projects', ({ data }) => data.lang === 'z
       <span></span>
     </div>
     <div class="ledger__body project-list">
-      {projects.map((project, i) => <ProjectCard project={project} locale="zh" index={i} />)}
+      {projects.map((project, i) => <ProjectCard project={project} locale="zh" index={i} defaultOpen={i === 0} />)}
     </div>
   </section>
 </BaseLayout>

@@ -51,7 +51,8 @@
   },
   "projects": {
     "title": "项目",
-    "intro": "一张简短的地图：我参与过、正在做、或想让它变得具体的系统与实验。",
+    "intro": "参与交付的生产系统、开源工作流工具与早期实验。点击任意一行可展开具体实现记录与代码仓库。",
+    "countHint": "个项目 · 点击行展开详情",
     "current": "当前工作",
     "personal": "个人项目",
     "concept": "概念 / 设计",
@@ -60,8 +61,9 @@
     "details": "查看实现细节",
     "implementation": "实现记录",
     "role": "角色",
-    "repository": "仓库",
-    "internal": "内部系统",
+    "repository": "代码仓库",
+    "internal": "内部生产系统",
+    "privateDraft": "开发中 · 暂未公开",
     "back": "返回项目",
     "ledger": {"index": "序号", "system": "项目", "status": "状态", "stack": "技术栈", "period": "周期"}
   },

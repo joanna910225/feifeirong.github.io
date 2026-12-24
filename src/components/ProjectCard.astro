@@ -28,6 +28,9 @@ const statusClass = project.data.status === 'active'
       : 'status-tag--active';
 const position = index ?? (project.data.order ? project.data.order - 1 : 0);
 const number = String(position + 1).padStart(2, '0');
+const repoSlug = project.data.url
+  ? project.data.url.replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '')
+  : null;
 const { Content } = await render(project);
 ---
 <article class="project-item">
@@ -48,23 +51,26 @@ const { Content } = await render(project);
     </summary>
     <div class="project-drawer">
       <div class="project-drawer__inner">
-        <p class="drawer-label">{ui.projects.implementation}</p>
-        <div class="project-drawer__notes">
-          {project.body?.trim() ? <Content /> : <p>{project.data.summary}</p>}
+        <span class="project-drawer__spacer" aria-hidden="true"></span>
+        <div class="project-drawer__main">
+          <p class="drawer-label">{ui.projects.implementation}</p>
+          <div class="project-drawer__notes">
+            {project.body?.trim() ? <Content /> : <p>{project.data.summary}</p>}
+          </div>
         </div>
         <div class="drawer-aside">
           <dl class="spec-meta">
             <div class="spec-meta__row">
-              <dt>{ui.projects.role}</dt>
-              <dd>{project.data.role}</dd>
-            </div>
-            <div class="spec-meta__row">
               <dt>{ui.projects.repository}</dt>
               <dd>
                 {project.data.url
-                  ? <a class="repo-link" href={project.data.url} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                  : <span class="repo-note">{project.data.currentEmployer ? ui.projects.internal : '—'}</span>}
+                  ? <a class="repo-link" href={project.data.url} target="_blank" rel="noopener noreferrer">{repoSlug ?? 'GitHub'} ↗</a>
+                  : <span class="repo-note">{project.data.currentEmployer ? ui.projects.internal : ui.projects.privateDraft}</span>}
               </dd>
+            </div>
+            <div class="spec-meta__row">
+              <dt>{ui.projects.ledger.period}</dt>
+              <dd class="spec-meta__mono">{project.data.period}</dd>
             </div>
           </dl>
         </div>

@@ -6,12 +6,13 @@ import en from '../i18n/en.json';
 const projects = (await getCollection('projects', ({ data }) => data.lang === 'en')).sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout locale="en" path="projects" title={en.projects.title} description={en.projects.intro}>
-  <div class="page-intro">
-    <div class="page-header">
+  <header class="about-banner projects-banner">
+    <div class="projects-banner__top">
       <h1>{en.projects.title}</h1>
-      <p>{en.projects.intro}</p>
+      <span class="projects-banner__count">{projects.length} {en.projects.countHint}</span>
     </div>
-  </div>
+    <p>{en.projects.intro}</p>
+  </header>
   <section class="ledger" aria-label={en.projects.title}>
     <div class="ledger__head" aria-hidden="true">
       <span>{en.projects.ledger.index}</span>
@@ -22,7 +23,7 @@ const projects = (await getCollection('projects', ({ data }) => data.lang === 'e
       <span></span>
     </div>
     <div class="ledger__body project-list">
-      {projects.map((project, i) => <ProjectCard project={project} locale="en" index={i} />)}
+      {projects.map((project, i) => <ProjectCard project={project} locale="en" index={i} defaultOpen={i === 0} />)}
     </div>
   </section>
 </BaseLayout>
