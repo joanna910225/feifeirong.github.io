@@ -1089,143 +1089,176 @@ a.wire__story:focus-visible { outline-offset: -3px; }
 .news-archive-list { border-top: 1px solid var(--line); }
 
 /* ==========================================================================
-   About / resume
+   About — Swiss architectural two-column frame & career roadmap
    ========================================================================== */
 
-.resume-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 48px; align-items: start; }
-.resume-sections { min-width: 0; }
-.resume-aside {
+.about-banner {
+  padding: 36px 40px 28px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.about-banner h1 {
+  margin: 0 0 10px;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.about-banner p {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--text-muted);
+  font-size: var(--text-16);
+  line-height: 1.65;
+}
+
+.about-frame {
+  display: grid;
+  grid-template-columns: 312px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.about-rail {
+  min-width: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.about-profile {
   position: sticky;
-  top: 88px;
-  align-self: start;
+  top: var(--masthead-h);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  padding: 20px;
+  gap: 18px;
+  padding: 28px;
+}
+.about-figure {
+  margin: 0;
+  width: 100%;
+  padding: 4px;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
+}
+.about-figure picture {
+  display: block;
+  width: 100%;
 }
 .about-portrait {
   display: block;
   width: 100%;
-  max-width: 100%;
+  aspect-ratio: 4 / 5;
   height: auto;
-  margin: 0 0 18px;
-  padding: 4px;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  filter: var(--portrait-filter);
   object-fit: cover;
+  object-position: 50% 22%;
+  filter: var(--portrait-filter);
 }
-.resume-aside h2 { margin: 0 0 4px; font-size: var(--text-20); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
-.resume-aside h3 { margin: 20px 0 8px; color: var(--text-muted); font-family: var(--font-mono); font-size: var(--text-12); font-weight: 600; }
-.resume-aside p { font-size: var(--text-13); line-height: 1.65; }
-.resume-aside p + p { margin-top: 6px; }
-.resume-headline { color: var(--text-muted); }
-.resume-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 18px; }
-.resume-contact a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
+
+.about-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.about-identity h2 {
+  margin: 0;
+  font-size: var(--text-20);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.about-identity .about-role-line {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-13);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.about-identity .about-tags-line {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  line-height: 1.5;
+}
+
+.about-contact {
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.about-contact__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.about-contact__row:last-child { border-bottom: 0; }
+.about-contact dt {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  line-height: 1.4;
+}
+.about-contact dd {
+  margin: 0;
+  min-width: 0;
+  text-align: right;
+}
+.about-contact a {
   color: var(--text);
   font-family: var(--font-mono);
   font-size: var(--text-12);
+  line-height: 1.4;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
   overflow-wrap: anywhere;
   transition: color var(--dur-fast) var(--ease-out);
 }
-.resume-contact a:hover { color: var(--accent-strong); }
-.resume-aside .button { width: 100%; margin-top: 16px; }
-.resume-section { border-top: 1px solid var(--line-strong); padding: 22px 0 8px; }
-.resume-section + .resume-section { margin-top: 36px; }
-.resume-section h2 {
-  margin: 0 0 16px;
+.about-contact a:hover { color: var(--accent-strong); }
+.about-download { width: 100%; justify-content: center; }
+
+.about-main { min-width: 0; }
+.about-chapter {
+  padding: 32px 40px 36px;
+  border-bottom: 1px solid var(--line);
+}
+.about-chapter:last-child { border-bottom: 0; }
+.about-chapter h2 {
+  margin: 0 0 20px;
   color: var(--text);
   font-size: var(--text-17);
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
-.resume-section p,
-.resume-section li { font-size: var(--text-14); line-height: 1.7; color: var(--prose-text); }
-.resume-section p + p { margin-top: 12px; }
-.resume-section strong { color: var(--text); font-weight: 600; }
 
-/* Narrative self-intro + 3-column Swiss focus strip */
-.about-lead {
-  max-width: 66ch;
-  font-size: var(--text-15);
-  line-height: 1.78;
+.about-prose { max-width: 68ch; }
+.about-prose p {
+  margin: 0;
   color: var(--prose-text);
+  font-size: var(--text-15);
+  line-height: 1.8;
 }
-.focus-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 20px;
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-  background: var(--surface);
-}
-.focus-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  padding: 16px 18px 18px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.focus-card__idx {
-  color: var(--accent-strong);
-  font-family: var(--font-mono);
-  font-size: var(--text-12);
-  font-weight: 600;
-  line-height: 1.2;
-}
-.focus-card__title {
-  margin: 0;
-  color: var(--text);
-  font-size: var(--text-14);
-  font-weight: 700;
-  line-height: 1.38;
-}
-.focus-card .focus-card__body {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: var(--text-13);
-  line-height: 1.62;
-}
+.about-prose p + p { margin-top: 14px; }
 
-/* Career roadmap vertical timeline */
+/* Flush-left Swiss career roadmap (content column aligns at +208px) */
 .career-roadmap {
-  margin: 4px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 .roadmap-item {
   display: grid;
-  grid-template-columns: 88px 24px minmax(0, 1fr);
-  column-gap: 14px;
+  grid-template-columns: 20px 156px minmax(0, 1fr);
+  column-gap: 16px;
   align-items: start;
-  padding-bottom: 28px;
+  padding-bottom: 32px;
 }
 .roadmap-item:last-child { padding-bottom: 0; }
-.roadmap-when {
-  padding-top: 1px;
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: var(--text-12);
-  line-height: 1.45;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-.roadmap-when > span { display: block; }
-.roadmap-to { margin-top: 3px; color: var(--text-faint); }
-.roadmap-item--current .roadmap-from { color: var(--text); font-weight: 600; }
-.roadmap-item--current .roadmap-to { color: var(--accent-strong); font-weight: 600; }
 
 .roadmap-rail {
   position: relative;
@@ -1234,9 +1267,9 @@ a.wire__story:focus-visible { outline-offset: -3px; }
 .roadmap-rail::before {
   content: '';
   position: absolute;
-  top: 8px;
-  bottom: -28px;
-  left: 11px;
+  top: 10px;
+  bottom: -32px;
+  left: 4px;
   width: 1px;
   background: var(--line-strong);
 }
@@ -1247,8 +1280,8 @@ a.wire__story:focus-visible { outline-offset: -3px; }
 .roadmap-rail::after {
   content: '';
   position: absolute;
-  top: 5px;
-  left: 7px;
+  top: 6px;
+  left: 0;
   width: 9px;
   height: 9px;
   background: var(--bg);
@@ -1259,24 +1292,31 @@ a.wire__story:focus-visible { outline-offset: -3px; }
   border-color: var(--accent);
 }
 
-.roadmap-body { min-width: 0; }
-.roadmap-body .roadmap-place {
-  margin: 0;
-  color: var(--accent-strong);
+.roadmap-when {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding-top: 2px;
   font-family: var(--font-mono);
   font-size: var(--text-12);
-  font-weight: 600;
-  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
 }
+.roadmap-period { color: var(--text-muted); }
+.roadmap-place { color: var(--accent-strong); font-weight: 600; }
+.roadmap-item--current .roadmap-period { color: var(--text); font-weight: 600; }
+
+.roadmap-body { min-width: 0; }
 .roadmap-org {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--text);
   font-size: var(--text-16);
   font-weight: 700;
   line-height: 1.35;
 }
 .roadmap-body .roadmap-role {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-12);
@@ -1287,7 +1327,7 @@ a.wire__story:focus-visible { outline-offset: -3px; }
   max-width: 64ch;
   color: var(--prose-text);
   font-size: var(--text-14);
-  line-height: 1.68;
+  line-height: 1.72;
 }
 .roadmap-bullets {
   margin: 10px 0 0;
@@ -1295,35 +1335,42 @@ a.wire__story:focus-visible { outline-offset: -3px; }
   max-width: 66ch;
   list-style-type: square;
 }
-.roadmap-bullets li { margin: 6px 0; }
+.roadmap-bullets li {
+  margin: 6px 0;
+  color: var(--prose-text);
+  font-size: var(--text-14);
+  line-height: 1.72;
+}
 .roadmap-bullets li::marker { color: var(--accent); }
 
-/* 2-column Swiss ruled skills matrix */
-.skills-grid {
+/* Core stack ledger (detail column shares exact +208px plumb line) */
+.stack-ledger { margin: 0; }
+.stack-ledger__row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 192px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
   border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-  background: var(--surface);
 }
-.skill-cell {
-  min-width: 0;
-  padding: 14px 18px 16px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+.stack-ledger__row:first-child {
+  padding-top: 2px;
+  border-top: 0;
 }
-.skill-cell__title {
-  margin: 0 0 6px;
+.stack-ledger__row:last-child { padding-bottom: 0; }
+.stack-ledger dt {
   color: var(--text);
   font-size: var(--text-14);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.45;
 }
-.skill-cell .skill-cell__detail {
+.stack-ledger dd {
   margin: 0;
-  color: var(--text-muted);
-  font-size: var(--text-13);
-  line-height: 1.62;
+  min-width: 0;
+  max-width: 66ch;
+  color: var(--prose-text);
+  font-size: var(--text-14);
+  line-height: 1.7;
 }
 .inline-link { overflow-wrap: anywhere; }
 
@@ -1348,7 +1395,6 @@ a.wire__story:focus-visible { outline-offset: -3px; }
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero__copy { padding: 40px; gap: 24px; }
   .hero__stage { align-items: stretch; padding: 24px 40px 32px; border-left: 0; border-top: 1px solid var(--line); }
-  .focus-strip { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ==========================================================================
@@ -1360,9 +1406,28 @@ a.wire__story:focus-visible { outline-offset: -3px; }
   .split__col { padding: 32px 24px; }
   .split__col.notes { padding-right: 24px; }
   .split__col.news { padding-left: 24px; border-left: 0; border-top: 1px solid var(--line); }
-  .resume-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .resume-aside { position: static; }
-  .about-portrait { max-width: 240px; }
+
+  .about-banner { padding: 28px 24px 24px; }
+  .about-frame { grid-template-columns: minmax(0, 1fr); }
+  .about-rail { border-right: 0; border-bottom: 1px solid var(--line-strong); }
+  .about-profile {
+    position: static;
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    grid-template-areas:
+      'figure identity'
+      'figure contact'
+      'figure download';
+    column-gap: 24px;
+    row-gap: 14px;
+    align-items: start;
+    padding: 24px;
+  }
+  .about-figure { grid-area: figure; }
+  .about-identity { grid-area: identity; }
+  .about-contact { grid-area: contact; }
+  .about-download { grid-area: download; width: auto; justify-self: start; }
+  .about-chapter { padding: 28px 24px 32px; }
 }
 
 /* ==========================================================================
@@ -1519,31 +1584,42 @@ a.wire__story:focus-visible { outline-offset: -3px; }
   .news-content, .citations { margin-left: 0; }
   .news-content table { min-width: 620px; }
 
-  .resume-grid { gap: 24px; }
-  .resume-aside { padding: 16px; }
-  .resume-section h2 { font-size: var(--text-16); }
-  .skills-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-banner { padding: 24px 20px 20px; }
+  .about-profile {
+    grid-template-columns: 108px minmax(0, 1fr);
+    grid-template-areas:
+      'figure identity'
+      'contact contact'
+      'download download';
+    column-gap: 16px;
+    row-gap: 16px;
+    padding: 20px;
+  }
+  .about-download { width: 100%; justify-self: stretch; }
+  .about-chapter { padding: 24px 20px 28px; }
+  .about-chapter h2 { font-size: var(--text-16); margin-bottom: 16px; }
   .roadmap-item {
-    grid-template-columns: 20px minmax(0, 1fr);
+    grid-template-columns: 18px minmax(0, 1fr);
     column-gap: 12px;
     padding-bottom: 24px;
   }
+  .roadmap-rail { grid-column: 1; grid-row: 1 / span 2; }
+  .roadmap-rail::before { bottom: -24px; }
   .roadmap-when {
     grid-column: 2;
     grid-row: 1;
-    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    text-align: left;
-    margin-bottom: 2px;
+    gap: 4px 10px;
+    margin-bottom: 4px;
   }
-  .roadmap-when > span { display: inline; }
-  .roadmap-to { margin-top: 0; }
-  .roadmap-to::before { content: '— '; }
-  .roadmap-rail { grid-column: 1; grid-row: 1 / span 2; }
-  .roadmap-rail::before { left: 9px; bottom: -24px; }
-  .roadmap-rail::after { left: 5px; }
   .roadmap-body { grid-column: 2; grid-row: 2; }
+  .stack-ledger__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+    padding: 12px 0;
+  }
 }
 
 /* ==========================================================================

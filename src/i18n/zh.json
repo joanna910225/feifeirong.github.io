@@ -67,10 +67,10 @@
   },
   "about": {
     "title": "关于",
-    "intro": "从嵌入式与测试出发，经由布里斯托与伦敦的视觉检索，走向上海的多模态与 Agent 工作流生产交付。",
-    "contact": "联系",
+    "intro": "常驻上海的 AI 工程师，把 Agent 工作流、多模态管线与检索系统从需求与前期方案推进到部署上线。",
+    "contact": "联系方式",
     "resume": "简历",
-    "download": "下载 PDF",
+    "download": "下载简历 PDF",
     "summary": "自我介绍",
     "roadmap": "履历路线图",
     "skills": "核心技术栈",

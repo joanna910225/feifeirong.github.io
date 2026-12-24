@@ -1,8 +1,7 @@
 export type ResumeLocale = 'en' | 'zh';
 
 export interface RoadmapStop {
-  from: string;
-  to: string;
+  period: string;
   current?: boolean;
   place: string;
   org: string;
@@ -14,32 +13,18 @@ export interface RoadmapStop {
 export const resume = {
   en: {
     name: 'Feifei Rong',
-    headline: 'AI Engineer · Python · Agent Workflows · Multimodal · Retrieval',
+    roleLine: 'AI Engineer · Shanghai',
+    headline: 'Python · Agent Workflows · Multimodal · Retrieval',
     contact: 'feifei.rong2@gmail.com',
     linkedin: 'https://www.linkedin.com/in/feifei-rong/',
     github: 'https://github.com/joanna910225',
-    lead: 'An engineering path from embedded software and testing, through Robotics in Bristol and visual retrieval in London, to multimodal and Agent workflow delivery in Shanghai. Python is my strongest language, and I am comfortable owning features end-to-end in small international teams — from early requirements and architecture through implementation, testing, deployment, and launch.',
-    focus: [
-      {
-        index: '01',
-        title: 'Node-Based AI Video',
-        body: 'Lead early workflow design across scripting, TTS, avatars, B-roll, captions, and composition while shipping the node library and main platform app.'
-      },
-      {
-        index: '02',
-        title: 'Cross-Cloud Runtime & Retrieval',
-        body: 'Design media-service deployment architectures and run Python retrieval services plus ComfyUI pipelines across RunPod, Replicate, AutoDL, bare metal, AWS, and Alibaba Cloud FC.'
-      },
-      {
-        index: '03',
-        title: 'Open-Source Workflow Tooling',
-        body: 'Build and maintain Quota Fleet, ComfyUI Housekeeper, and Codex Handoff Skill with Playwright browser E2E tests and GitHub Actions CI.'
-      }
+    paragraphs: [
+      'My engineering path started in embedded software and systems testing, moved through an MSc in Robotics at the University of Bristol, and spent nearly four years in London building computer-vision and visual-search systems in Python. After continuing as a remote cross-timezone AI consultant, I now work in Shanghai leading early workflow design and full-lifecycle delivery for node-based AI video production.',
+      'Python is my strongest language, paired with TypeScript, Claude Code, and Codex for cross-stack implementation, review, testing, and release validation — including productionizing ComfyUI and media services across RunPod, Replicate, AutoDL, bare metal, AWS, and Alibaba Cloud FC. Outside client delivery, I build and maintain open-source developer tools: Quota Fleet, ComfyUI Housekeeper, and Codex Handoff Skill.'
     ],
     roadmap: [
       {
-        from: '2024.12',
-        to: 'Present',
+        period: '2024.12 — Present',
         current: true,
         place: 'Shanghai',
         org: 'Dynampix · 河出图（上海）智能科技',
@@ -51,8 +36,7 @@ export const resume = {
         ]
       },
       {
-        from: '2021.11',
-        to: '2025.01',
+        period: '2021.11 — 2025.01',
         place: 'Remote',
         org: 'FADEL',
         role: 'AI Consultant · Part-time / Remote',
@@ -62,8 +46,7 @@ export const resume = {
         ]
       },
       {
-        from: '2018.01',
-        to: '2021.10',
+        period: '2018.01 — 2021.10',
         place: 'London, UK',
         org: 'Image Data Systems (UK) Ltd',
         role: 'AI Engineer',
@@ -73,65 +56,47 @@ export const resume = {
         ]
       },
       {
-        from: '2016',
-        to: '2017',
+        period: '2016 — 2017',
         place: 'Bristol, UK',
         org: 'University of Bristol',
         role: 'MSc, Robotics',
-        summary: 'Graduate study in robotics, perception, and intelligent systems — bridging earlier embedded hardware work with visual retrieval engineering in London.'
+        summary: 'Graduate study in robotics, perception, and intelligent systems — connecting earlier embedded hardware experience with visual retrieval engineering in London.'
       },
       {
-        from: '2009',
-        to: '2016',
+        period: '2009 — 2016',
         place: 'Earlier Foundation',
-        org: 'Embedded Software · Systems Testing · Engineering Degrees',
-        role: 'Early Career & Undergraduate / Postgraduate Study',
+        org: 'Early Engineering Roles & Degrees',
+        role: 'Systems Testing · Embedded Software · BEng & PGDip',
         bullets: [
           'ChinaSoft International · Software Test Engineer — IoT / networking performance testing and Linux troubleshooting',
           'Zhejiang Yizhou Electronic Technology · Embedded Software Engineer — educational robotics prototyping',
-          'University of Southampton · Postgraduate Diploma, Computer Software Engineering (2013 - 2014)',
-          'Institute of Technology, Tallaght · BEng, Electrical & Electronics Engineering (2012 - 2013)',
-          'Nanjing University of Technology · BEng, Electronic Information Engineering (2009 - 2013)'
+          'University of Southampton · Postgraduate Diploma, Computer Software Engineering (2013 – 2014)',
+          'Institute of Technology, Tallaght · BEng, Electrical & Electronics Engineering (2012 – 2013) · Nanjing University of Technology · BEng, Electronic Information Engineering (2009 – 2013)'
         ]
       }
     ] as readonly RoadmapStop[],
     skills: [
-      ['AI Coding & Cross-Stack Delivery', 'Claude Code · Codex · task breakdown · context organization · review · debugging · testing · integration · release validation'],
-      ['Workflow & Service Integration', 'REST APIs · model APIs · third-party services · workflow nodes · dependency-driven orchestration (DAG) · file and media processing'],
-      ['Python & Search', 'Python · Flask · vector retrieval · semantic search · crawlers · FFmpeg'],
-      ['Deployment & Runtime', 'Docker / Cog · ComfyUI · Custom Nodes · RunPod · Replicate · AutoDL · AWS · Alibaba Cloud FC / OSS'],
-      ['Open-Source & Developer Tooling', 'Quota Fleet · ComfyUI Housekeeper · Codex Handoff Skill · Orca plugins · Playwright browser E2E · GitHub Actions CI · TypeScript'],
-      ['Frontend Prototyping', 'Hand-coded HTML / JavaScript interfaces for semantic-search demos']
+      ['AI Coding & Delivery', 'Claude Code · Codex · task breakdown · context organization · code review · debugging · testing · integration · release validation'],
+      ['Workflow & Integration', 'REST APIs · model APIs · third-party services · workflow nodes · dependency-driven orchestration (DAG) · file and media processing'],
+      ['Python, Search & UI', 'Python · Flask · vector retrieval · semantic search · crawlers · FFmpeg · hand-coded HTML / JavaScript search demos'],
+      ['Cloud & GPU Runtime', 'Docker / Cog · ComfyUI · Custom Nodes · RunPod · Replicate · AutoDL · AWS · Alibaba Cloud FC / OSS'],
+      ['Open-Source Tooling', 'Quota Fleet · ComfyUI Housekeeper · Codex Handoff Skill · Orca plugins · Playwright browser E2E · GitHub Actions CI · TypeScript']
     ]
   },
   zh: {
     name: '戎菲菲',
-    headline: 'AI 工程师 · Python · Agent 工作流 · 多模态 · 检索',
+    roleLine: 'AI 工程师 · 上海',
+    headline: 'Python · Agent 工作流 · 多模态 · 检索',
     contact: 'feifei.rong2@gmail.com',
     linkedin: 'https://www.linkedin.com/in/feifei-rong/',
     github: 'https://github.com/joanna910225',
-    lead: '一条从嵌入式与软件测试出发，经过布里斯托机器人学与伦敦视觉检索，到上海多模态与 Agent 工作流交付的工程路径。Python 是我最熟练的主语言；习惯在职责边界较宽的小型国际化团队里，从业务需求与前期方案设计一路推进到实现、测试、部署和上线。',
-    focus: [
-      {
-        index: '01',
-        title: '节点式 AI 视频管线',
-        body: '主导前期工作流拆解（文案、TTS、数字人、B-roll、字幕与合成），全流程参与平台主应用与节点库交付。'
-      },
-      {
-        index: '02',
-        title: '跨云运行时与视觉检索',
-        body: '负责媒体处理服务部署架构选型，把 Python 向量检索与 ComfyUI 工作流稳定运行在 RunPod、Replicate、AutoDL、裸机、AWS 与阿里云 FC。'
-      },
-      {
-        index: '03',
-        title: '开源工作流与开发者工具',
-        body: '持续开发维护 Quota Fleet、ComfyUI Housekeeper 与 Codex Handoff Skill，配套 Playwright 浏览器 E2E 测试与 GitHub Actions CI。'
-      }
+    paragraphs: [
+      '我的工程经历从嵌入式软件与系统测试起步，在布里斯托大学完成机器人学硕士（MSc Robotics）后，留在伦敦全职从事计算机视觉与检索平台的工程落地；其后跨时区担任远程 AI 顾问，目前在上海全流程参与节点式 AI 视频工作流交付，并主导前期工作流方案设计。',
+      'Python 是我最熟练的主语言，日常结合 TypeScript、Claude Code 与 Codex 推进跨栈交付，负责任务拆解、审查调试、测试验证，以及将媒体服务和 ComfyUI 工作流稳定部署到 RunPod、Replicate、AutoDL、裸机、AWS 与阿里云 FC。业务之外，我持续开发并维护 Quota Fleet、ComfyUI Housekeeper 与 Codex Handoff Skill 等开源工具（配套 Playwright E2E 与 GitHub Actions CI）。'
     ],
     roadmap: [
       {
-        from: '2024.12',
-        to: '至今',
+        period: '2024.12 — 至今',
         current: true,
         place: '上海',
         org: '河出图（上海）智能科技有限公司（Dynampix）',
@@ -143,8 +108,7 @@ export const resume = {
         ]
       },
       {
-        from: '2021.11',
-        to: '2025.01',
+        period: '2021.11 — 2025.01',
         place: '远程 · 跨时区',
         org: 'FADEL',
         role: 'AI 项目顾问 · 兼职 / 远程',
@@ -154,8 +118,7 @@ export const resume = {
         ]
       },
       {
-        from: '2018.01',
-        to: '2021.10',
+        period: '2018.01 — 2021.10',
         place: '伦敦',
         org: 'Image Data Systems (UK) Ltd',
         role: 'AI 工程师',
@@ -165,35 +128,31 @@ export const resume = {
         ]
       },
       {
-        from: '2016',
-        to: '2017',
+        period: '2016 — 2017',
         place: '布里斯托',
         org: '布里斯托大学（University of Bristol）',
         role: 'MSc Robotics · 机器人学硕士',
-        summary: '系统学习机器人学、感知与智能系统，把早期嵌入式硬件背景连接到此后在伦敦的计算机视觉与检索工程实践。'
+        summary: '系统学习机器人学、感知与智能系统，把早期嵌入式硬件背景衔接至此后在伦敦的计算机视觉与检索工程实践。'
       },
       {
-        from: '2009',
-        to: '2016',
+        period: '2009 — 2016',
         place: '早期起点与学历',
-        org: '嵌入式开发 · 系统测试 · 工程学位',
-        role: '早期工作与本科 / 研究生文凭阶段',
+        org: '早期工程经历与学位',
+        role: '软件测试 · 嵌入式开发 · 本科及研究生文凭',
         bullets: [
           '中软国际 · 软件测试工程师（IoT / 网络产品性能测试与 Linux 问题定位）',
           '浙江一舟电子科技 · 嵌入式软件工程师（教育机器人原型开发）',
-          '南安普顿大学 · Postgraduate Diploma, Computer Software Engineering（2013 - 2014）',
-          '塔拉赫理工学院 · BEng Electrical & Electronics Engineering（2012 - 2013）',
-          '南京工业大学 · BEng Electronic Information Engineering（2009 - 2013）'
+          '南安普顿大学 · Postgraduate Diploma, Computer Software Engineering（2013 – 2014）',
+          '塔拉赫理工学院 · BEng Electrical & Electronics Engineering（2012 – 2013）｜南京工业大学 · BEng Electronic Information Engineering（2009 – 2013）'
         ]
       }
     ] as readonly RoadmapStop[],
     skills: [
       ['AI Coding 与跨栈交付', 'Claude Code · Codex · 任务拆解 · 上下文组织 · 改动审查 · 调试 · 测试 · 集成与上线验证'],
       ['工作流与服务集成', 'REST API · 模型 API · 第三方服务 · 工作流节点 · 节点式任务编排（DAG）· 文件与媒体处理'],
-      ['Python 与检索', 'Python · Flask · 向量检索 · 语义搜索 · 爬虫 · FFmpeg'],
-      ['部署与运行', 'Docker / Cog · ComfyUI · Custom Nodes · RunPod · Replicate · AutoDL · AWS · 阿里云 FC / OSS'],
-      ['开源与开发者工具', 'Quota Fleet · ComfyUI Housekeeper · Codex Handoff Skill · Orca 插件 · Playwright 浏览器 E2E · GitHub Actions CI · TypeScript'],
-      ['前端原型', '手写 HTML / JavaScript 语义搜索 Demo']
+      ['Python、检索与原型', 'Python · Flask · 向量检索 · 语义搜索 · 爬虫 · FFmpeg · 手写 HTML / JavaScript 语义搜索 Demo'],
+      ['多云部署与运行时', 'Docker / Cog · ComfyUI · Custom Nodes · RunPod · Replicate · AutoDL · AWS · 阿里云 FC / OSS'],
+      ['开源与开发者工具', 'Quota Fleet · ComfyUI Housekeeper · Codex Handoff Skill · Orca 插件 · Playwright 浏览器 E2E · GitHub Actions CI · TypeScript']
     ]
   }
 } as const;

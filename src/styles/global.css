@@ -495,14 +495,16 @@ h1, h2, h3 { margin: 0; color: var(--text); font-weight: 700; line-height: 1.2; 
   padding: 12px 20px;
 }
 .article-body a,
-.resume-section a {
+.resume-section a,
+.about-chapter a {
   color: var(--accent-strong);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 .article-body a:hover,
-.resume-section a:hover { color: var(--text); }
+.resume-section a:hover,
+.about-chapter a:hover { color: var(--text); }
 .article-body :not(pre) > code {
   background: var(--code-inline-bg);
   color: var(--accent-strong);

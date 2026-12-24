@@ -8,86 +8,92 @@ import portrait from '../../assets/portrait.jpg';
 const data = resume.zh;
 ---
 <BaseLayout locale="zh" path="about" title={zh.about.title} description={zh.about.intro}>
-  <div class="page">
-    <div class="page-header">
-      <h1>{zh.about.title}</h1>
-      <p>{zh.about.intro}</p>
-    </div>
-    <div class="resume-grid">
-      <aside class="resume-aside" aria-label={zh.about.title}>
-        <Picture
-          class="about-portrait"
-          src={portrait}
-          formats={['avif', 'webp']}
-          alt="戎菲菲肖像"
-          widths={[250, 375, 500]}
-          sizes="(max-width: 920px) 240px, 320px"
-          loading="eager"
-        />
-        <h2>{data.name}</h2>
-        <p class="resume-headline">{data.headline}</p>
-        <h3>{zh.about.contact}</h3>
-        <div class="resume-contact">
-          <a href={`mailto:${data.contact}`}>{data.contact}</a>
-          <a href={data.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href={data.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+  <header class="about-banner">
+    <h1>{zh.about.title}</h1>
+    <p>{zh.about.intro}</p>
+  </header>
+
+  <div class="about-frame">
+    <aside class="about-rail" aria-label={zh.about.title}>
+      <div class="about-profile">
+        <figure class="about-figure">
+          <Picture
+            class="about-portrait"
+            src={portrait}
+            formats={['avif', 'webp']}
+            alt="戎菲菲肖像"
+            widths={[280, 420, 560]}
+            sizes="(max-width: 920px) 200px, 260px"
+            loading="eager"
+          />
+        </figure>
+        <div class="about-identity">
+          <h2>{data.name}</h2>
+          <p class="about-role-line">{data.roleLine}</p>
+          <p class="about-tags-line">{data.headline}</p>
         </div>
-        <a class="button primary" href={withBase('resume/戎菲菲-个人简历-中文.pdf')} download>{zh.about.download} <span aria-hidden="true">↗</span></a>
-      </aside>
-
-      <div class="resume-sections">
-        <section class="resume-section" aria-labelledby="about-summary">
-          <h2 id="about-summary">{zh.about.summary}</h2>
-          <p class="about-lead">{data.lead}</p>
-          <div class="focus-strip">
-            {data.focus.map((item) => (
-              <div class="focus-card">
-                <span class="focus-card__idx" aria-hidden="true">{item.index}</span>
-                <h3 class="focus-card__title">{item.title}</h3>
-                <p class="focus-card__body">{item.body}</p>
-              </div>
-            ))}
+        <dl class="about-contact" aria-label={zh.about.contact}>
+          <div class="about-contact__row">
+            <dt>{zh.about.email}</dt>
+            <dd><a href={`mailto:${data.contact}`}>{data.contact}</a></dd>
           </div>
-        </section>
-
-        <section class="resume-section" aria-labelledby="about-roadmap">
-          <h2 id="about-roadmap">{zh.about.roadmap}</h2>
-          <ol class="career-roadmap">
-            {data.roadmap.map((stop) => (
-              <li class={`roadmap-item${stop.current ? ' roadmap-item--current' : ''}`}>
-                <div class="roadmap-when">
-                  <span class="roadmap-from">{stop.from}</span>
-                  <span class="roadmap-to">{stop.to}</span>
-                </div>
-                <div class="roadmap-rail" aria-hidden="true"></div>
-                <div class="roadmap-body">
-                  <p class="roadmap-place">{stop.place}</p>
-                  <h3 class="roadmap-org">{stop.org}</h3>
-                  <p class="roadmap-role">{stop.role}</p>
-                  {stop.summary && <p class="roadmap-summary">{stop.summary}</p>}
-                  {stop.bullets && (
-                    <ul class="roadmap-bullets">
-                      {stop.bullets.map((bullet) => <li>{bullet}</li>)}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section class="resume-section" aria-labelledby="about-skills">
-          <h2 id="about-skills">{zh.about.skills}</h2>
-          <div class="skills-grid">
-            {data.skills.map(([label, detail]) => (
-              <div class="skill-cell">
-                <h3 class="skill-cell__title">{label}</h3>
-                <p class="skill-cell__detail">{detail}</p>
-              </div>
-            ))}
+          <div class="about-contact__row">
+            <dt>GitHub</dt>
+            <dd><a href={data.github} target="_blank" rel="noopener noreferrer">joanna910225 ↗</a></dd>
           </div>
-        </section>
+          <div class="about-contact__row">
+            <dt>LinkedIn</dt>
+            <dd><a href={data.linkedin} target="_blank" rel="noopener noreferrer">feifei-rong ↗</a></dd>
+          </div>
+        </dl>
+        <a class="button primary about-download" href={withBase('resume/戎菲菲-个人简历-中文.pdf')} download>{zh.about.download} <span aria-hidden="true">↗</span></a>
       </div>
+    </aside>
+
+    <div class="about-main">
+      <section class="about-chapter" aria-labelledby="about-summary">
+        <h2 id="about-summary">{zh.about.summary}</h2>
+        <div class="about-prose">
+          {data.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+
+      <section class="about-chapter" aria-labelledby="about-roadmap">
+        <h2 id="about-roadmap">{zh.about.roadmap}</h2>
+        <ol class="career-roadmap">
+          {data.roadmap.map((stop) => (
+            <li class={`roadmap-item${stop.current ? ' roadmap-item--current' : ''}`}>
+              <div class="roadmap-rail" aria-hidden="true"></div>
+              <div class="roadmap-when">
+                <span class="roadmap-period">{stop.period}</span>
+                <span class="roadmap-place">{stop.place}</span>
+              </div>
+              <div class="roadmap-body">
+                <h3 class="roadmap-org">{stop.org}</h3>
+                <p class="roadmap-role">{stop.role}</p>
+                {stop.summary && <p class="roadmap-summary">{stop.summary}</p>}
+                {stop.bullets && (
+                  <ul class="roadmap-bullets">
+                    {stop.bullets.map((bullet) => <li>{bullet}</li>)}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="about-chapter" aria-labelledby="about-skills">
+        <h2 id="about-skills">{zh.about.skills}</h2>
+        <dl class="stack-ledger">
+          {data.skills.map(([label, detail]) => (
+            <div class="stack-ledger__row">
+              <dt>{label}</dt>
+              <dd>{detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </div>
   </div>
 </BaseLayout>
