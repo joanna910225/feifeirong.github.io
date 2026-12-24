@@ -30,7 +30,7 @@ draft: false
 
 **一句话**：先大方让掉对方说对的部分，再把话题引到真正的分界线，既显公允又夺回主动。
 
-**实例**：谈离开 OpenAI (6:01)：*"there are many **valid disagreements** to be had on safety. We certainly had some... **but that alone is not sufficient to leave**."* 随后才转向「信任崩塌」这个真正的原因。（详见 [信任崩塌而非分歧，才是离开的理由](/feifeirong.github.io/zh/blog/trust-collapse-not-disagreement-zh/)）
+**实例**：谈离开 OpenAI (6:01)：*"there are many **valid disagreements** to be had on safety. We certainly had some... **but that alone is not sufficient to leave**."* 随后才转向「信任崩塌」这个真正的原因。（详见 [信任崩塌而非分歧，才是离开的理由](/zh/blog/trust-collapse-not-disagreement-zh/)）
 
 **拆解**：先认同会卸掉对方防备，也让你显得不是在狡辩。「但这还不足以……」这一转，把讨论从对方预设的理由（安全分歧）挪到你选定的理由（信任）。**承认次要、坚持核心**——让步的是枝节，守住的是要害。
 

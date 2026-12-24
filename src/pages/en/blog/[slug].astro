@@ -6,5 +6,5 @@ export async function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.slug } }));
 }
 
-return Astro.redirect(`${import.meta.env.BASE_URL}blog/${Astro.params.slug}/`);
+return Astro.redirect(`/blog/${Astro.params.slug}/`);
 ---

@@ -19,7 +19,7 @@ draft: false
 - **三秒文化 = 硅谷的病**：「It's part of the disease of Silicon Valley. It's been caught up in this **social media world of three seconds**. And so people only respond to it, or they think they only have to respond to it.」——平台训练出「只对三秒片段反应」的习惯，于是**严肃、需要持续注意力的内容根本进不来**。
 - **代价是「成熟对话」的消失**：「I think it's very dangerous and **we failed to have a mature conversation**.」人们「lazily see this three second clip」就下「so stupid, so unserious」的判断。
 - **他的个人启发式（值得抄）**：「**whenever someone says something like that, I take them less seriously**.」——谁用三秒片段式的轻蔑去打发一个复杂问题，谁就暴露了自己没认真投入；那种人，反而该被少当回事。
-- **和「以人为本」接上**：[以人为本才是关键](/feifeirong.github.io/zh/blog/human-centered-is-key-zh/) 说 AI 时代最该升值的是人本的深度判断；**而三秒文化恰恰在系统性地磨掉「认真投入一个严肃问题」的能力**——最该守的东西，正被自己人廉价化。
+- **和「以人为本」接上**：[以人为本才是关键](/zh/blog/human-centered-is-key-zh/) 说 AI 时代最该升值的是人本的深度判断；**而三秒文化恰恰在系统性地磨掉「认真投入一个严肃问题」的能力**——最该守的东西，正被自己人廉价化。
 - **迁移到自己身上**：
     - 遇到复杂议题，先**读完原文 / 想清楚**再开口，别只对剪辑/标题做反应。
     - 警惕用「一句轻蔑的标签」代替真正的反驳——那通常是逃避，不是洞见。

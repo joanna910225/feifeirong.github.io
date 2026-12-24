@@ -213,5 +213,5 @@ Amit 认为版权与能力问题相互独立：生成系统降低了侵权门槛
 ## 关联
 
 - 本文属于 [CS153: Frontier Systems](https://cs153.stanford.edu/) 课程笔记。
-- 上一讲：[CS153 第 3 讲：前沿视觉智能系统](/feifeirong.github.io/zh/blog/cs153-lecture-3-frontier-visual-intelligence-systems-zh/)
-- 语音侧的架构取舍：[CS153 第 2 讲：语音系统的未来](/feifeirong.github.io/zh/blog/cs153-lecture-2-the-future-of-voice-systems-zh/)
+- 上一讲：[CS153 第 3 讲：前沿视觉智能系统](/zh/blog/cs153-lecture-3-frontier-visual-intelligence-systems-zh/)
+- 语音侧的架构取舍：[CS153 第 2 讲：语音系统的未来](/zh/blog/cs153-lecture-2-the-future-of-voice-systems-zh/)

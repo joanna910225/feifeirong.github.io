@@ -29,15 +29,39 @@ Procedural Graph 由节点和有向边组成：
 
 例如，一个搜索 Agent 的流程可以写成：
 
-```text
-Search → Read → Extract Evidence → Check Answer → Output
-```
+<figure class="editorial-diagram">
+<svg viewBox="0 0 760 140" role="img" aria-label="搜索流程：搜索、阅读、提取证据、检查答案、输出，其中检查答案被标记为从提取证据之后浮现的下一步">
+<title>搜索 Agent 流程</title>
+<defs>
+<marker id="pg1-zh-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L8 4L0 8Z" fill="var(--text-muted)"></path>
+</marker>
+</defs>
+<rect x="22" y="28" width="124" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="84" y="66" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">搜索</text>
+<rect x="170" y="28" width="124" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="232" y="66" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">阅读</text>
+<rect x="318" y="28" width="124" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="380" y="66" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">提取证据</text>
+<rect x="466" y="28" width="124" height="64" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<text x="528" y="66" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">检查答案</text>
+<rect x="614" y="28" width="124" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="676" y="66" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">输出</text>
+<path d="M146 60H166" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg1-zh-arrow)"></path>
+<path d="M294 60H314" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg1-zh-arrow)"></path>
+<path d="M442 60H462" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg1-zh-arrow)"></path>
+<path d="M590 60H610" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg1-zh-arrow)"></path>
+<path d="M528 92V102" fill="none" stroke="var(--accent)" stroke-width="1.2"></path>
+<text x="528" y="122" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">条件与注意事项</text>
+</svg>
+<figcaption>搜索 Agent 的路径：每条边都带有 condition、guidance 和 pitfalls；当前节点是“提取证据”时，下一步会提示“检查答案”。</figcaption>
+</figure>
 
 如果当前节点是 `Extract Evidence`，系统会把 `Check Answer` 及其条件和注意事项交给 Agent，避免它跳过检查直接输出。
 
 这和普通文本记忆的区别在于：步骤之间的依赖关系已经写进图里，Agent 不必每次从一堆历史经验中重新拼出顺序。
 
-![知识图谱与 Procedural Graph 的对比](/feifeirong.github.io/blog/procedural-graphs/figure-1.png)
+![知识图谱与 Procedural Graph 的对比](/blog/procedural-graphs/figure-1.png)
 
 *论文 Figure 1：知识图谱组织“是什么”，Procedural Graph 组织“下一步做什么”。来源：Lu 等，[论文原文](https://arxiv.org/pdf/2609.09153)。*
 
@@ -45,23 +69,42 @@ Search → Read → Extract Evidence → Check Answer → Output
 
 论文中的在线执行流程很短：
 
-```text
-当前任务 + 最近轨迹
-        ↓
-定位当前节点
-        ↓
-读取两跳以内的局部子图
-        ↓
-指导模型生成当前步骤提示
-        ↓
-执行模型选择动作并调用工具
-```
+<figure class="editorial-diagram">
+<svg viewBox="0 0 760 348" role="img" aria-label="在线执行流程：当前任务与最近轨迹、定位当前节点、读取两跳以内的局部子图、生成当前步骤提示，最后由执行模型选择动作并调用工具">
+<title>在线执行流程</title>
+<defs>
+<marker id="pg2-zh-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L8 4L0 8Z" fill="var(--text-muted)"></path>
+</marker>
+</defs>
+<rect x="140" y="12" width="480" height="48" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="160" y="41" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">01</text>
+<text x="200" y="41" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">当前任务 + 最近轨迹</text>
+<rect x="140" y="84" width="480" height="48" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="160" y="113" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">02</text>
+<text x="200" y="113" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">定位当前节点</text>
+<rect x="140" y="156" width="480" height="48" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<text x="160" y="185" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">03</text>
+<text x="200" y="185" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">读取两跳以内的局部子图</text>
+<rect x="140" y="228" width="480" height="48" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="160" y="257" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">04</text>
+<text x="200" y="257" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">指导模型生成当前步骤提示</text>
+<rect x="140" y="300" width="480" height="48" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="160" y="329" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">05</text>
+<text x="200" y="329" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">执行模型选择动作并调用工具</text>
+<path d="M380 64V80" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg2-zh-arrow)"></path>
+<path d="M380 136V152" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg2-zh-arrow)"></path>
+<path d="M380 208V224" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg2-zh-arrow)"></path>
+<path d="M380 280V296" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg2-zh-arrow)"></path>
+</svg>
+<figcaption>在线执行：先匹配当前节点，只读取两跳以内的局部子图，再由指导模型生成提示、执行模型选择动作。</figcaption>
+</figure>
 
 当前节点根据 Agent 最近执行的动作匹配。默认只取两跳以内的局部子图，再结合最近三步轨迹生成提示。匹配失败时，系统才退回读取完整图。
 
 指导模型（Guidance LLM）只负责把图中的静态规则改写成当前情境下的提示。执行模型（Solver）仍然可以自行推理和选择动作，所以 PG 是软指导，不是权限控制或确定性状态机。
 
-![Procedural Graph 系统架构](/feifeirong.github.io/blog/procedural-graphs/figure-2.png)
+![Procedural Graph 系统架构](/blog/procedural-graphs/figure-2.png)
 
 *论文 Figure 2：左边是流程图，中间是在线局部指导，右边是离线修改、验证和回滚。来源：Lu 等，[论文原文](https://arxiv.org/pdf/2609.09153)。*
 
@@ -86,7 +129,7 @@ EnterpriseArena 测试的是长周期经营决策：Agent 在企业财务模拟�
 
 PG 主要改变的是工具调用的时机，而不是单纯增加调用次数。例如 Gemini 3.1 Pro 的完整周期生存率从 6% 提升到 34%，Claude Sonnet 4.6 从 44% 提升到 58%（§5.2）。
 
-![四种 LLM 在 EnterpriseArena 中的生存率和现金变化](/feifeirong.github.io/blog/procedural-graphs/figure-3.png)
+![四种 LLM 在 EnterpriseArena 中的生存率和现金变化](/blog/procedural-graphs/figure-3.png)
 
 *论文 Figure 3：四种 LLM 在三次危机中的生存率和现金变化。蓝线是 Procedural Graph，红线是无图 baseline。来源：Lu 等，[论文原文](https://arxiv.org/pdf/2609.09153)。*
 
@@ -97,7 +140,7 @@ PG 主要改变的是工具调用的时机，而不是单纯增加调用次数�
 
 验证门和回滚不能省。LLM 生成的新流程不一定更好，不能直接覆盖当前版本。
 
-![十轮 Procedural Graph 自我演化结果](/feifeirong.github.io/blog/procedural-graphs/figure-4.png)
+![十轮 Procedural Graph 自我演化结果](/blog/procedural-graphs/figure-4.png)
 
 *论文 Figure 4：十轮自我演化中的平均生存月份和融资额。灰线是训练结果，红线是验证结果，绿点是被接受版本的测试结果。来源：Lu 等，[论文原文](https://arxiv.org/pdf/2609.09153)。*
 
@@ -113,16 +156,42 @@ PG 主要改变的是工具调用的时机，而不是单纯增加调用次数�
 
 工程上可以先把一条长任务拆成少量状态和转换。例如兼容性维护 Agent：
 
-```text
-检测上游版本
-→ 复现问题
-→ 判断问题位置
-→ 生成修改方案
-→ 修改
-→ 回归测试
-→ 人工批准
-→ 发布
-```
+<figure class="editorial-diagram">
+<svg viewBox="0 0 760 276" role="img" aria-label="兼容性维护流程：检测上游版本、复现问题、判断问题位置、生成修改方案、修改、回归测试、人工批准、发布；测试不通过时回到问题定位">
+<title>兼容性维护流程</title>
+<defs>
+<marker id="pg3-zh-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L8 4L0 8Z" fill="var(--text-muted)"></path>
+</marker>
+</defs>
+<rect x="22" y="24" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="104" y="62" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">检测上游版本</text>
+<rect x="206" y="24" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="288" y="62" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">复现问题</text>
+<rect x="390" y="24" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="472" y="62" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">判断问题位置</text>
+<rect x="574" y="24" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="656" y="62" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">生成修改方案</text>
+<rect x="574" y="190" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="656" y="228" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">修改</text>
+<rect x="390" y="190" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="472" y="228" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">回归测试</text>
+<rect x="206" y="190" width="164" height="64" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<text x="288" y="228" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">人工批准</text>
+<rect x="22" y="190" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="104" y="228" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">发布</text>
+<path d="M186 56H202" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-zh-arrow)"></path>
+<path d="M370 56H386" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-zh-arrow)"></path>
+<path d="M554 56H570" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-zh-arrow)"></path>
+<path d="M656 92V186" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-zh-arrow)"></path>
+<path d="M574 222H558" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-zh-arrow)"></path>
+<path d="M390 222H374" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-zh-arrow)"></path>
+<path d="M206 222H190" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-zh-arrow)"></path>
+<path d="M472 186V92" fill="none" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#pg3-zh-arrow)"></path>
+<text x="486" y="144" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">测试不通过</text>
+</svg>
+<figcaption>兼容性维护流程：回归测试不通过会回到问题定位，发布前必须经过人工批准。</figcaption>
+</figure>
 
 图中的边可以写明：复现成功后再进入修改、测试不通过时返回问题定位、发布前请求人工批准。这些内容只会提示执行模型如何行动，不会强制阻止状态转换。
 

@@ -12,9 +12,9 @@ const { title, metaTitle, description, locale, path = '' } = Astro.props;
 const ui = locale === 'zh' ? zh : en;
 const nav = [
   { key: 'home', href: localePath(locale), exact: true },
+  { key: 'projects', href: localePath(locale, 'projects'), exact: false },
   { key: 'notes', href: localePath(locale, 'blog'), exact: false },
   { key: 'news', href: localePath(locale, 'news'), exact: false },
-  { key: 'projects', href: localePath(locale, 'projects'), exact: false },
   { key: 'about', href: localePath(locale, 'about'), exact: false },
 ];
 const stripSlash = (p: string) => p.replace(/\/+$/, '') || '/';
@@ -34,10 +34,9 @@ const pageTitle = metaTitle ?? (title ? `${title} — ${ui.siteName}` : ui.siteN
 // NOTE: `path` is the *counterpart* path (it is what the language switcher
 // links to), so it must not be used to build this page's own canonical URL.
 // `Astro.url.pathname` is the only reliable source for the current page.
-const origin = Astro.site ?? new URL('https://joanna910225.github.io');
-// Astro reports the site root as ".../feifeirong.github.io" without a trailing
-// slash while every other route keeps one; normalise so canonicals match the
-// hreflang URLs (and how the pages are actually served as directory indexes).
+const origin = Astro.site ?? new URL('https://feifeirong.com');
+// Normalise trailing slashes so canonicals match the hreflang URLs
+// (and how the pages are served as directory indexes).
 const rawPath = Astro.url.pathname;
 const canonicalPath = rawPath.endsWith('/') ? rawPath : rawPath + '/';
 const canonicalUrl = new URL(canonicalPath, origin).href;
@@ -54,13 +53,15 @@ const ogLocale = locale === 'zh' ? 'zh_CN' : 'en_US';
 const themeLabels = locale === 'zh'
   ? { toLight: '切换到浅色主题', toDark: '切换到深色主题' }
   : { toLight: 'Switch to light theme', toDark: 'Switch to dark theme' };
+const skipLabel = locale === 'zh' ? '跳到主要内容' : 'Skip to content';
+const year = new Date().getFullYear();
 ---
 <!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="description" content={metaDescription} />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <title>{pageTitle}</title>
@@ -106,33 +107,50 @@ const themeLabels = locale === 'zh'
     <noscript><style>.theme-toggle { display: none !important; }</style></noscript>
   </head>
   <body>
+    <a class="skip-link" href="#main">{skipLabel}</a>
     <div class="site-shell">
       <header class="site-header">
-        <a class="brand" href={localePath(locale)} aria-label={ui.siteName}><span class="brand-mark">&gt;_</span> {ui.siteName}</a>
-        <nav aria-label="Main navigation">
-          {nav.map((item) => {
-            const active = isNavActive(item.href, item.exact);
-            return <a href={item.href} class:list={{ active }} aria-current={active ? 'page' : undefined}>{ui.nav[item.key as keyof typeof ui.nav]}</a>;
-          })}
-        </nav>
-        <div class="header-tools">
-          <LanguageSwitcher locale={locale} href={alternatePath} label={ui.language} />
-          <button
-            class="theme-toggle"
-            type="button"
-            aria-pressed="false"
-            aria-label={themeLabels.toLight}
-            title={themeLabels.toLight}
-            data-label-light={themeLabels.toLight}
-            data-label-dark={themeLabels.toDark}
-          >
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          </button>
+        <div class="masthead__inner">
+          <a class="brand" href={localePath(locale)} aria-label={`${ui.siteName} — ${ui.nav.home}`}>
+            <span class="brand__name">FEIFEI RONG<span class="brand__slash">/</span><span lang="zh">戎菲菲</span></span>
+            <span class="brand__sub">{ui.brand.sub}</span>
+          </a>
+          <nav class="primary-nav" aria-label={locale === 'zh' ? '主导航' : 'Main navigation'}>
+            {nav.map((item) => {
+              const active = isNavActive(item.href, item.exact);
+              return <a href={item.href} aria-current={active ? 'page' : undefined}>{ui.nav[item.key as keyof typeof ui.nav]}</a>;
+            })}
+          </nav>
+          <div class="header-tools">
+            <LanguageSwitcher locale={locale} href={alternatePath} label={ui.language} />
+            <button
+              class="theme-toggle"
+              type="button"
+              aria-pressed="false"
+              aria-label={themeLabels.toLight}
+              title={themeLabels.toLight}
+              data-label-light={themeLabels.toLight}
+              data-label-dark={themeLabels.toDark}
+            >
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+            <a class="header-github" href="https://github.com/joanna910225" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
         </div>
       </header>
-      <main><slot /></main>
-      <footer class="site-footer"><span>© {new Date().getFullYear()} {ui.siteName} · <a class="text-link" href="mailto:feifei.rong2@gmail.com">feifei.rong2@gmail.com</a> · <a class="text-link" href="https://github.com/joanna910225" target="_blank" rel="noreferrer">GitHub ↗</a></span><span>{ui.footer.built}</span></footer>
+      <main class="site-main" id="main"><slot /></main>
+      <footer class="site-footer">
+        <div class="site-footer__bar">
+          <div class="site-footer__links">
+            <span>© {year} Feifei Rong</span>
+            <a href="mailto:feifei.rong2@gmail.com">feifei.rong2@gmail.com</a>
+            <a href="https://github.com/joanna910225" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/feifei-rong/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+          <span>{ui.footer.built}</span>
+        </div>
+      </footer>
     </div>
     <script is:inline>
       (function () {

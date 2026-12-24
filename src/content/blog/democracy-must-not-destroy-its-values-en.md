@@ -46,7 +46,7 @@ The practical question is:
 
 > If we succeed by using this method, will we still possess the value we claimed to be defending?
 
-That connects to [Leave When Trust Collapses, Not When People Disagree](/feifeirong.github.io/blog/trust-collapse-not-disagreement-en/) and [Human-Centered Work Is the Point](/feifeirong.github.io/blog/human-centered-is-key-en/). Across all three, the layer that should not be optimized away is the human one: honesty, trust, dignity, and values that remain binding under pressure.
+That connects to [Leave When Trust Collapses, Not When People Disagree](/blog/trust-collapse-not-disagreement-en/) and [Human-Centered Work Is the Point](/blog/human-centered-is-key-en/). Across all three, the layer that should not be optimized away is the human one: honesty, trust, dignity, and values that remain binding under pressure.
 
 ## Sources
 

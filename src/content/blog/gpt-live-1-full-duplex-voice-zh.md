@@ -19,19 +19,55 @@ GPT-Live-1 主要解决这些问题。它把**输入和输出音频放在同一�
 
 常见的语音 Agent 分成三段：
 
-```text
-语音识别 STT → 文本模型 LLM → 语音合成 TTS
-```
+<figure class="editorial-diagram">
+<svg viewBox="0 0 760 148" role="img" aria-label="级联语音 Agent 流程：语音识别接入文本模型，再接入语音合成，两次模块交接都会增加延迟">
+<title>级联语音 Agent 流程</title>
+<defs>
+<marker id="gl1-zh-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L8 4L0 8Z" fill="var(--text-muted)"></path>
+</marker>
+</defs>
+<rect x="32" y="24" width="204" height="72" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="134" y="58" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">语音识别</text>
+<text x="134" y="79" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">STT</text>
+<rect x="278" y="24" width="204" height="72" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="380" y="58" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">文本模型</text>
+<text x="380" y="79" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">LLM</text>
+<rect x="524" y="24" width="204" height="72" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="626" y="58" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">语音合成</text>
+<text x="626" y="79" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">TTS</text>
+<path d="M236 60H274" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#gl1-zh-arrow)"></path>
+<path d="M482 60H520" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#gl1-zh-arrow)"></path>
+<text x="380" y="128" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="13">模块交接增加延迟 · 每次对话两次交接</text>
+</svg>
+<figcaption>级联语音栈在回复之前，要让音频经过两次独立的文本交接。</figcaption>
+</figure>
 
 模块之间的交接会增加延迟。遇到停顿、插话或改口，系统还要判断用户是否已经说完，对话很容易卡住。
 
 GPT-Live-1 把语音处理放在一个模型里：
 
-```text
-GPT-Live-1：实时听 + 实时说 + 管理轮次与中断
-                    ↓
-        后端模型：深度推理 + 工具调用 + 执行动作
-```
+<figure class="editorial-diagram">
+<svg viewBox="0 0 760 248" role="img" aria-label="GPT-Live-1 语音层负责实时听、实时说和管理轮次与中断，并把复杂任务交给后端模型做深度推理和工具调用">
+<title>GPT-Live-1 与后端模型</title>
+<defs>
+<marker id="gl2-zh-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L8 4L0 8Z" fill="var(--text-muted)"></path>
+</marker>
+</defs>
+<rect x="140" y="24" width="480" height="80" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<text x="160" y="46" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13" letter-spacing="0.08em">语音层</text>
+<text x="160" y="70" fill="var(--text)" font-family="var(--font-sans)" font-size="16" font-weight="700">GPT-Live-1</text>
+<text x="160" y="92" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">实时听 · 实时说 · 管理轮次与中断</text>
+<rect x="140" y="144" width="480" height="80" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="160" y="166" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13" letter-spacing="0.08em">后端层</text>
+<text x="160" y="190" fill="var(--text)" font-family="var(--font-sans)" font-size="16" font-weight="700">后端模型</text>
+<text x="160" y="212" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">深度推理 · 工具调用 · 执行动作</text>
+<path d="M380 106V140" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#gl2-zh-arrow)"></path>
+<text x="392" y="130" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">复杂任务</text>
+</svg>
+<figcaption>一个语音模型负责听说、轮次与中断，后端模型负责推理、工具调用和执行动作。</figcaption>
+</figure>
 
 GPT-Live-1 负责听、说、轮次和中断。后端模型负责检索、推理、编码或操作业务系统。复杂任务可以交给 GPT-6 Astra、其他文本模型或第三方模型。
 

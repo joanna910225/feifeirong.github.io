@@ -1,26 +1,142 @@
 ---
 import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import BlogCard from '../components/BlogCard.astro';
+import SystemDiagrams from '../components/SystemDiagrams.astro';
 import en from '../i18n/en.json';
-import { localePath } from '../data/site';
+import { localePath, withBase } from '../data/site';
+import { loadNewsFeed } from '../data/news';
+import portrait from '../assets/portrait.jpg';
+
 const posts = (await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft))
   .sort((a, b) => (b.data.date.valueOf() - a.data.date.valueOf()) || a.data.translationKey.localeCompare(b.data.translationKey))
   .filter((post) => post.data.translationKey !== 'democracy-must-not-destroy-its-values')
   .slice(0, 6);
-const projects = (await getCollection('projects', ({ data }) => data.lang === 'en' && data.featured)).sort((a,b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects', ({ data }) => data.lang === 'en' && data.featured)).sort((a, b) => a.data.order - b.data.order);
+const newsFeed = loadNewsFeed('en');
+const latestBriefings = newsFeed.briefings.filter((item) => item.date && item.headline && !item.legacy).slice(0, 4);
+const resumeHref = withBase('resume/Feifei-Rong-Resume-English.pdf');
 ---
 <BaseLayout locale="en" metaTitle={en.homeTitle}>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">{en.hero.eyebrow}</div>
-      <h1>{en.hero.title.slice(0, -1)}<span style="white-space:nowrap">{en.hero.title.slice(-1)}<span class="cursor">_</span></span></h1>
-      <p>{en.hero.body}</p>
-      <div class="hero-actions"><a class="button primary" href={localePath('en', 'blog')}>{en.hero.blog}</a><a class="button" href={localePath('en', 'projects')}>{en.hero.projects}</a><a class="button news" href={localePath('en', 'news')}>{en.hero.news}</a></div>
-      <div class="hero-contact"><a class="quiet-link" href="mailto:feifei.rong2@gmail.com">feifei.rong2@gmail.com</a><a class="quiet-link" href="https://github.com/joanna910225" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <h1 class="hero__title" id="hero-title">{en.hero.titleLines.map((line) => <><span class="hero__line">{line}</span>{' '}</>)}</h1>
+      <p class="hero__scope">{en.hero.body}</p>
+      <div class="identity">
+        <figure class="identity__portrait">
+          <Picture
+            src={portrait}
+            formats={['avif', 'webp']}
+            alt="Portrait of Feifei Rong"
+            widths={[96, 192, 288]}
+            sizes="96px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
+        <div class="identity__meta">
+          <p class="identity__name">Feifei Rong</p>
+          <p class="identity__role">{en.hero.role}</p>
+          <div class="identity__links">
+            <a class="identity__link" href="mailto:feifei.rong2@gmail.com">feifei.rong2@gmail.com</a>
+            <a class="identity__link" href="https://github.com/joanna910225" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="identity__link" href={resumeHref} download>{en.hero.resume} ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__actions">
+        <a class="button primary" href="#projects">{en.hero.projects}</a>
+        <a class="button" href={localePath('en', 'blog')}>{en.hero.blog}</a>
+      </div>
+    </div>
+    <div class="hero__stage">
+      <SystemDiagrams locale="en" />
     </div>
   </section>
-  <section class="section"><div class="section-heading"><h2>{en.sections.latestPosts}</h2><a href={localePath('en', 'blog')}>{en.sections.allPosts} →</a></div><div class="blog-grid">{posts.map((post) => <BlogCard post={post} locale="en" />)}</div></section>
-  <section class="section"><div class="section-heading"><h2>{en.sections.selectedProjects}</h2><a href={localePath('en', 'projects')}>{en.sections.allProjects} →</a></div><div class="grid project-grid">{projects.map((project) => <ProjectCard project={project} locale="en" />)}</div></section>
+
+  <section class="ledger" id="projects" aria-labelledby="projects-title">
+    <header class="section-head">
+      <div class="section-head__lead">
+        <span class="section-head__num" aria-hidden="true">01</span>
+        <h2 id="projects-title">{en.sections.selectedProjects}</h2>
+      </div>
+      <p class="section-head__desc">{en.sections.selectedProjectsDesc}</p>
+    </header>
+    <div class="ledger__head" aria-hidden="true">
+      <span>{en.projects.ledger.index}</span>
+      <span>{en.projects.ledger.system}</span>
+      <span>{en.projects.ledger.status}</span>
+      <span>{en.projects.ledger.stack}</span>
+      <span>{en.projects.ledger.period}</span>
+      <span></span>
+    </div>
+    <div class="ledger__body project-list">
+      {projects.map((project, i) => <ProjectCard project={project} locale="en" index={i} defaultOpen={i === 0} />)}
+    </div>
+    <div class="ledger__foot">
+      <a class="col-foot-link" href={localePath('en', 'projects')}>{en.sections.allProjects} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <div class="split" id="notes">
+    <section class="split__col notes" aria-labelledby="notes-title">
+      <header class="col-head">
+        <div class="col-head__top">
+          <div class="col-head__title">
+            <span class="col-head__num" aria-hidden="true">02</span>
+            <h2 id="notes-title">{en.sections.latestPosts}</h2>
+          </div>
+          <span class="col-head__meta">{posts.length} notes</span>
+        </div>
+        <p class="col-head__desc">{en.sections.latestPostsDesc}</p>
+      </header>
+      <div class="notes-list">
+        {posts.map((post) => <BlogCard post={post} locale="en" />)}
+      </div>
+      <a class="col-foot-link" href={localePath('en', 'blog')}>{en.sections.allPosts} <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="split__col news" id="news" aria-labelledby="news-title">
+      <header class="col-head">
+        <div class="col-head__top">
+          <div class="col-head__title">
+            <span class="col-head__num" aria-hidden="true">03</span>
+            <h2 id="news-title">{en.sections.newsDesk}</h2>
+          </div>
+          <span class="col-head__meta"><span class="live-mark" aria-hidden="true"></span> Mon / Wed / Fri</span>
+        </div>
+        <p class="col-head__desc">{en.sections.newsDeskDesc}</p>
+      </header>
+      <aside class="wire" aria-label={en.sections.newsDesk}>
+        <div class="wire__head">
+          <span class="wire__brand"><span class="live-mark" aria-hidden="true"></span>{en.news.wireBrand}</span>
+          <span class="wire__issue">No. {newsFeed.totalCount}</span>
+        </div>
+        <div class="wire__meta">
+          <span class="wire__meta-group">
+            <span>{en.news.updated} ·&nbsp;<time datetime={newsFeed.lastUpdated}>{newsFeed.lastUpdated}</time></span>
+          </span>
+          <span class="wire__meta-group">
+            <strong>{newsFeed.totalCount}</strong>
+            <span>{en.news.totalLabel}</span>
+          </span>
+        </div>
+        <ol class="wire__stories">
+          {latestBriefings.map((item) => (
+            <li>
+              <a class="wire__story" href={localePath('en', 'news')}>
+                <span class="wire__story-head">
+                  <span class="wire__story-title">{item.headline}</span>
+                  <time class="wire__story-date" datetime={item.date}>{item.date}</time>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </aside>
+      <a class="col-foot-link" href={localePath('en', 'news')}>{en.sections.openNews} <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
 </BaseLayout>

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { marked } from 'marked';
 
 export type NewsLocale = 'en' | 'zh';
@@ -149,4 +151,65 @@ export const extractHeadline = (summary: string): string => {
   const firstLine = lines.map((line) => line.trim()).find(Boolean) ?? '';
   const cleaned = stripInlineMarkdown(firstLine.replace(/^#+\s*/, ''));
   return truncate(cleaned || 'Untitled briefing');
+};
+
+export interface NewsBriefingSummary {
+  file: string;
+  slug: string;
+  date: string;
+  headline: string;
+  legacy: boolean;
+}
+
+export interface NewsFeedSummary {
+  lastUpdated: string;
+  totalCount: number;
+  briefings: NewsBriefingSummary[];
+}
+
+interface NewsFeedFile {
+  files?: string[];
+  last_updated?: string;
+  total_files?: number;
+}
+
+interface NewsRaw {
+  timestamp?: string;
+  summary?: string;
+  summary_en?: string;
+  summary_zh?: string;
+}
+
+/**
+ * Build-time news desk summary for the homepage. Reads the same archive as
+ * NewsFeed.astro (public/index.json + public/news/*.json) so the count,
+ * updated date and latest headlines always match the real briefings.
+ */
+export const loadNewsFeed = (locale: NewsLocale): NewsFeedSummary => {
+  const publicDir = path.join(process.cwd(), 'public');
+  let feed: NewsFeedFile = {};
+  try {
+    feed = JSON.parse(fs.readFileSync(path.join(publicDir, 'index.json'), 'utf8')) as NewsFeedFile;
+  } catch {}
+  const briefings: NewsBriefingSummary[] = [];
+  for (const file of feed.files ?? []) {
+    try {
+      const data = JSON.parse(fs.readFileSync(path.join(publicDir, 'news', file), 'utf8')) as NewsRaw;
+      const date = data.timestamp?.slice(0, 10) ?? file.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? '';
+      const summary = locale === 'zh'
+        ? (data.summary_zh ?? data.summary ?? data.summary_en ?? '')
+        : (data.summary_en ?? data.summary ?? '');
+      briefings.push({
+        file,
+        slug: file.replace(/\.json$/i, ''),
+        date,
+        headline: extractHeadline(summary),
+        legacy: file.startsWith('grok_news_summary_'),
+      });
+    } catch {}
+  }
+  briefings.sort((a, b) => b.date.localeCompare(a.date));
+  const lastUpdated = feed.last_updated?.slice(0, 10) ?? briefings[0]?.date ?? '';
+  const totalCount = feed.total_files ?? (feed.files?.length ?? briefings.length);
+  return { lastUpdated, totalCount, briefings };
 };

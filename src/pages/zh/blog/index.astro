@@ -9,18 +9,23 @@ const categories = ['all', 'Engineering', 'CS153', 'Insights', 'Life'];
 const labels = zh.blog.categories as Record<string, string>;
 ---
 <BaseLayout locale="zh" path="blog" title={zh.blog.title} description={zh.blog.intro}>
-  <div class="page-header"><div class="eyebrow">~/notes</div><h1>{zh.blog.title}</h1><p>{zh.blog.intro}</p></div>
-  <div class="category-filter" role="group" aria-label={zh.blog.filter}>
-    {categories.map((category) => (
-      <button
-        type="button"
-        class:list={['filter-tab', { active: category === 'all' }]}
-        data-filter={category === 'all' ? 'all' : labels[category]}
-        aria-pressed={category === 'all' ? 'true' : 'false'}
-      >{labels[category]}</button>
-    ))}
+  <div class="page">
+    <div class="page-header">
+      <h1>{zh.blog.title}</h1>
+      <p>{zh.blog.intro}</p>
+    </div>
+    <div class="category-filter" role="group" aria-label={zh.blog.filter}>
+      {categories.map((category) => (
+        <button
+          type="button"
+          class:list={['filter-tab', { active: category === 'all' }]}
+          data-filter={category === 'all' ? 'all' : labels[category]}
+          aria-pressed={category === 'all' ? 'true' : 'false'}
+        >{labels[category]}</button>
+      ))}
+    </div>
+    <div class="blog-list">{posts.map((post) => <BlogCard post={post} locale="zh" />)}</div>
   </div>
-  <div class="blog-list">{posts.map((post) => <BlogCard post={post} locale="zh" />)}</div>
   <script is:inline>
     (function () {
       var bar = document.querySelector('.category-filter');

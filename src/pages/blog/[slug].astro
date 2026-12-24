@@ -17,6 +17,7 @@ const categoryLabel = categories[category] ?? category;
 const readingMinutes = estimateReadingTime(post.body ?? '', 'en');
 ---
 <BaseLayout locale="en" path={counterpart ? `blog/${counterpart.slug}` : 'blog'} title={post.data.title} description={post.data.description}>
+  <div class="page">
   <article class="article">
     <header class="article-header">
       <a class="back-link" href={localePath('en', 'blog')}>← {en.blog.back}</a>
@@ -33,4 +34,5 @@ const readingMinutes = estimateReadingTime(post.body ?? '', 'en');
       </div>
     </nav>
   </article>
+  </div>
 </BaseLayout>

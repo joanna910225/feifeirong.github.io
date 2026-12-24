@@ -2,8 +2,13 @@
 import { render, type CollectionEntry } from 'astro:content';
 import en from '../i18n/en.json';
 import zh from '../i18n/zh.json';
-interface Props { project: CollectionEntry<'projects'>; locale: 'en' | 'zh'; }
-const { project, locale } = Astro.props;
+interface Props {
+  project: CollectionEntry<'projects'>;
+  locale: 'en' | 'zh';
+  index?: number;
+  defaultOpen?: boolean;
+}
+const { project, locale, index, defaultOpen = false } = Astro.props;
 const ui = locale === 'zh' ? zh : en;
 const statusLabel = project.data.status === 'concept'
   ? ui.projects.concept
@@ -14,23 +19,56 @@ const statusLabel = project.data.status === 'concept'
       : project.data.currentEmployer
         ? ui.projects.current
         : ui.projects.personal;
+const statusClass = project.data.status === 'active'
+  ? 'status-tag--active'
+  : project.data.status
+    ? 'status-tag--dev'
+    : project.data.currentEmployer
+      ? 'status-tag--prod'
+      : 'status-tag--active';
+const position = index ?? (project.data.order ? project.data.order - 1 : 0);
+const number = String(position + 1).padStart(2, '0');
 const { Content } = await render(project);
 ---
-<article class="project-card">
-  <div class="card-kicker"><span>{statusLabel}</span><span>{project.data.period}</span></div>
-  <h3>{project.data.title}</h3>
-  <p class="card-meta">{project.data.role}</p>
-  <p>{project.data.summary}</p>
-  {project.body?.trim() && (
-    <details class="project-details">
-      <summary><span>{ui.projects.details}</span><span class="details-chevron" aria-hidden="true">+</span></summary>
-      <div class="project-details-body"><Content /></div>
-    </details>
-  )}
-  <div class="project-footer">
-    <div class="stack">{project.data.stack.map((item) => <span>{item}</span>)}</div>
-    {project.data.url
-      ? <a class="text-link project-link" href={project.data.url} target="_blank" rel="noreferrer">GitHub ↗</a>
-      : <span class="project-link-note" aria-hidden="true">—</span>}
-  </div>
+<article class="project-item">
+  <details class="project-details" open={defaultOpen}>
+    <summary class="project-row">
+      <span class="project-idx">{number}</span>
+      <span class="project-system">
+        <span class="project-name">{project.data.title}</span>
+        <span class="project-role">{project.data.role}</span>
+        <span class="project-summary">{project.data.summary}</span>
+      </span>
+      <span class="project-status"><span class={`status-tag ${statusClass}`}>{statusLabel}</span></span>
+      <span class="project-stack">{project.data.stack.map((item) => <span class="tag">{item}</span>)}</span>
+      <span class="project-period">{project.data.period}</span>
+      <span class="project-toggle" aria-hidden="true">
+        <svg viewBox="0 0 14 14" focusable="false"><path d="M7 1V13M1 7H13"></path></svg>
+      </span>
+    </summary>
+    <div class="project-drawer">
+      <div class="project-drawer__inner">
+        <p class="drawer-label">{ui.projects.implementation}</p>
+        <div class="project-drawer__notes">
+          {project.body?.trim() ? <Content /> : <p>{project.data.summary}</p>}
+        </div>
+        <div class="drawer-aside">
+          <dl class="spec-meta">
+            <div class="spec-meta__row">
+              <dt>{ui.projects.role}</dt>
+              <dd>{project.data.role}</dd>
+            </div>
+            <div class="spec-meta__row">
+              <dt>{ui.projects.repository}</dt>
+              <dd>
+                {project.data.url
+                  ? <a class="repo-link" href={project.data.url} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  : <span class="repo-note">{project.data.currentEmployer ? ui.projects.internal : '—'}</span>}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </details>
 </article>

@@ -196,6 +196,6 @@ No formal reading appears to be assigned in the lecture itself.
 ## Connections
 
 - Part of [CS153: Frontier Systems](https://cs153.stanford.edu/) — Stanford, Spring 2026
-- Builds directly on [Lecture 1 - Introduction to Frontier Systems](/feifeirong.github.io/blog/cs153-lecture-1-introduction-to-frontier-systems-en/) and its themes of context feedback loops, deployment context, and system bottlenecks.
-- Connects forward to [Lecture 3 - Frontier Visual Intelligence Systems](/feifeirong.github.io/blog/cs153-lecture-3-frontier-visual-intelligence-systems-en/) by giving an audio-side version of the same frontier-lab playbook.
+- Builds directly on [Lecture 1 - Introduction to Frontier Systems](/blog/cs153-lecture-1-introduction-to-frontier-systems-en/) and its themes of context feedback loops, deployment context, and system bottlenecks.
+- Connects forward to [Lecture 3 - Frontier Visual Intelligence Systems](/blog/cs153-lecture-3-frontier-visual-intelligence-systems-en/) by giving an audio-side version of the same frontier-lab playbook.
 - Reinforces Lecture 1’s claim that the key bottlenecks are not only compute and capital, but also data, deployment structure, and culture.

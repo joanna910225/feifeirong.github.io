@@ -29,15 +29,41 @@ A Procedural Graph contains nodes and directed edges:
 
 A search agent, for example, might follow this structure:
 
-```text
-Search → Read → Extract Evidence → Check Answer → Output
-```
+<figure class="editorial-diagram">
+<svg viewBox="0 0 760 140" role="img" aria-label="Search path: Search, Read, Extract Evidence, Check Answer and Output, with Check Answer highlighted as the next step surfaced from Extract Evidence">
+<title>Search agent procedural path</title>
+<defs>
+<marker id="pg1-en-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L8 4L0 8Z" fill="var(--text-muted)"></path>
+</marker>
+</defs>
+<rect x="22" y="28" width="124" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="84" y="66" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Search</text>
+<rect x="170" y="28" width="124" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="232" y="66" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Read</text>
+<rect x="318" y="28" width="124" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="380" y="53" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Extract</text>
+<text x="380" y="71" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Evidence</text>
+<rect x="466" y="28" width="124" height="64" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<text x="528" y="53" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Check</text>
+<text x="528" y="71" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Answer</text>
+<rect x="614" y="28" width="124" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="676" y="66" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Output</text>
+<path d="M146 60H166" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg1-en-arrow)"></path>
+<path d="M294 60H314" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg1-en-arrow)"></path>
+<path d="M442 60H462" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg1-en-arrow)"></path>
+<path d="M590 60H610" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg1-en-arrow)"></path>
+<path d="M528 92V102" fill="none" stroke="var(--accent)" stroke-width="1.2"></path>
+<text x="528" y="122" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">conditions + warnings</text>
+</svg>
+<figcaption>A search path where each edge carries condition, guidance and pitfalls; from Extract Evidence, Check Answer is surfaced next.</figcaption>
+</figure>
 
 If the current node is `Extract Evidence`, the system can surface `Check Answer` together with its conditions and warnings, reducing the chance that the agent jumps directly to an answer.
 
 Unlike plain-text memory, the graph already encodes dependencies between steps. The agent does not need to reconstruct the sequence from a collection of past observations on every run.
 
-![Knowledge graphs and Procedural Graphs compared](/feifeirong.github.io/blog/procedural-graphs/figure-1.png)
+![Knowledge graphs and Procedural Graphs compared](/blog/procedural-graphs/figure-1.png)
 
 *Figure 1 from the paper: a knowledge graph organizes what things are, while a Procedural Graph organizes what to do next. Source: Lu et al., [original paper](https://arxiv.org/pdf/2609.09153).*
 
@@ -45,23 +71,42 @@ Unlike plain-text memory, the graph already encodes dependencies between steps. 
 
 The online path in the paper is compact:
 
-```text
-Current task + recent trajectory
-              ↓
-Match the current node
-              ↓
-Retrieve a local subgraph within two hops
-              ↓
-Generate step-specific guidance
-              ↓
-Let the solver choose and execute an action
-```
+<figure class="editorial-diagram">
+<svg viewBox="0 0 760 348" role="img" aria-label="Online Procedural Graph execution: current task and recent trajectory, match the current node, retrieve a local subgraph within two hops, generate step-specific guidance, then let the solver choose and execute an action">
+<title>Online Procedural Graph execution</title>
+<defs>
+<marker id="pg2-en-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L8 4L0 8Z" fill="var(--text-muted)"></path>
+</marker>
+</defs>
+<rect x="140" y="12" width="480" height="48" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="160" y="41" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">01</text>
+<text x="200" y="41" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">Current task + recent trajectory</text>
+<rect x="140" y="84" width="480" height="48" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="160" y="113" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">02</text>
+<text x="200" y="113" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">Match the current node</text>
+<rect x="140" y="156" width="480" height="48" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<text x="160" y="185" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">03</text>
+<text x="200" y="185" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">Retrieve a local subgraph within two hops</text>
+<rect x="140" y="228" width="480" height="48" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="160" y="257" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">04</text>
+<text x="200" y="257" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">Generate step-specific guidance</text>
+<rect x="140" y="300" width="480" height="48" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="160" y="329" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">05</text>
+<text x="200" y="329" fill="var(--text)" font-family="var(--font-sans)" font-size="15" font-weight="600">Let the solver choose and execute an action</text>
+<path d="M380 64V80" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg2-en-arrow)"></path>
+<path d="M380 136V152" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg2-en-arrow)"></path>
+<path d="M380 208V224" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg2-en-arrow)"></path>
+<path d="M380 280V296" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg2-en-arrow)"></path>
+</svg>
+<figcaption>Online execution: match the current node, read a local subgraph within two hops, generate guidance, and let the solver choose the action.</figcaption>
+</figure>
 
 The system matches the current node against the agent's recent actions. By default, it retrieves only the subgraph within two hops and combines it with the last three trajectory steps. It falls back to the full graph only when node matching fails.
 
 The Guidance LLM turns static graph rules into advice for the current situation. The Solver still reasons about and selects the action. A PG is therefore soft guidance, not a permission boundary or deterministic state machine.
 
-![The Procedural Graph framework](/feifeirong.github.io/blog/procedural-graphs/figure-2.png)
+![The Procedural Graph framework](/blog/procedural-graphs/figure-2.png)
 
 *Figure 2 from the paper: the graph is on the left, local online guidance is in the center, and offline refinement, validation, and rollback are on the right. Source: Lu et al., [original paper](https://arxiv.org/pdf/2609.09153).*
 
@@ -86,7 +131,7 @@ EnterpriseArena tests long-horizon business decisions. An agent acts as a CFO in
 
 PG mainly changes when tools are called rather than merely increasing call volume. For example, full-horizon survival rises from 6% to 34% for Gemini 3.1 Pro and from 44% to 58% for Claude Sonnet 4.6 (§5.2).
 
-![Survival rates and cash trajectories for four LLMs in EnterpriseArena](/feifeirong.github.io/blog/procedural-graphs/figure-3.png)
+![Survival rates and cash trajectories for four LLMs in EnterpriseArena](/blog/procedural-graphs/figure-3.png)
 
 *Figure 3 from the paper: survival rates and cash trajectories across three crises for four LLMs. Blue represents Procedural Graph; red is the no-graph baseline. Source: Lu et al., [original paper](https://arxiv.org/pdf/2609.09153).*
 
@@ -97,7 +142,7 @@ The graph-construction experiments add two useful findings:
 
 Validation and rollback are not optional details. An LLM-generated procedure is not necessarily an improvement and should not overwrite the current version automatically.
 
-![Ten rounds of Procedural Graph self-evolution](/feifeirong.github.io/blog/procedural-graphs/figure-4.png)
+![Ten rounds of Procedural Graph self-evolution](/blog/procedural-graphs/figure-4.png)
 
 *Figure 4 from the paper: average survival months and funding amounts across ten self-evolution rounds. Gray shows training results, red validation results, and green dots the test results for accepted versions. Source: Lu et al., [original paper](https://arxiv.org/pdf/2609.09153).*
 
@@ -113,16 +158,45 @@ PGs therefore make the most sense when sequence, conditions, and failure recover
 
 In practice, start by breaking one long-running task into a small set of states and transitions. A compatibility-maintenance agent might use:
 
-```text
-Detect upstream version
-→ Reproduce issue
-→ Locate the cause
-→ Propose a patch
-→ Apply the change
-→ Run regression tests
-→ Request human approval
-→ Release
-```
+<figure class="editorial-diagram">
+<svg viewBox="0 0 760 276" role="img" aria-label="Compatibility-maintenance workflow: detect upstream version, reproduce issue, locate the cause, propose a patch, apply the change, run regression tests, request human approval and release; failed tests loop back to locating the cause">
+<title>Compatibility-maintenance workflow</title>
+<defs>
+<marker id="pg3-en-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0 0L8 4L0 8Z" fill="var(--text-muted)"></path>
+</marker>
+</defs>
+<rect x="22" y="24" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="104" y="51" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Detect upstream</text>
+<text x="104" y="70" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">version</text>
+<rect x="206" y="24" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="288" y="62" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Reproduce issue</text>
+<rect x="390" y="24" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="472" y="62" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Locate the cause</text>
+<rect x="574" y="24" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="656" y="62" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Propose a patch</text>
+<rect x="574" y="190" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="656" y="228" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Apply the change</text>
+<rect x="390" y="190" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="472" y="217" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Run regression</text>
+<text x="472" y="236" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">tests</text>
+<rect x="206" y="190" width="164" height="64" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<text x="288" y="217" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Request human</text>
+<text x="288" y="236" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">approval</text>
+<rect x="22" y="190" width="164" height="64" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+<text x="104" y="228" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="600">Release</text>
+<path d="M186 56H202" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-en-arrow)"></path>
+<path d="M370 56H386" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-en-arrow)"></path>
+<path d="M554 56H570" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-en-arrow)"></path>
+<path d="M656 92V186" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-en-arrow)"></path>
+<path d="M574 222H558" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-en-arrow)"></path>
+<path d="M390 222H374" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-en-arrow)"></path>
+<path d="M206 222H190" fill="none" stroke="var(--text-muted)" stroke-width="1.3" marker-end="url(#pg3-en-arrow)"></path>
+<path d="M472 186V92" fill="none" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#pg3-en-arrow)"></path>
+<text x="486" y="144" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13">failed tests</text>
+</svg>
+<figcaption>A compatibility-maintenance flow: failed regression tests return to diagnosis, and release waits behind human approval.</figcaption>
+</figure>
 
 Edges can say that a patch is allowed only after reproduction, failed tests return the agent to diagnosis, and release requires human approval. These rules guide the Solver, but they do not technically prevent an invalid transition.
 

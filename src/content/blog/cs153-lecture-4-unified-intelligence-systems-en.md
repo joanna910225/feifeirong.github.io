@@ -229,6 +229,6 @@ No formal reading is explicitly assigned in the lecture itself.
 ## Connections
 
 - Part of [CS153: Frontier Systems](https://cs153.stanford.edu/) — Stanford, Spring 2026
-- Builds on [Lecture 1 - Introduction to Frontier Systems](/feifeirong.github.io/blog/cs153-lecture-1-introduction-to-frontier-systems-en/) and its factory model of pretraining, post-training, and deployment loops.
-- Extends [Lecture 3 - Frontier Visual Intelligence Systems](/feifeirong.github.io/blog/cs153-lecture-3-frontier-visual-intelligence-systems-en/) by moving from multimodal visual learning to unified end-to-end work systems.
-- Echoes [Lecture 2 - The Future of Voice Systems](/feifeirong.github.io/blog/cs153-lecture-2-the-future-of-voice-systems-en/) in treating architecture choices as tradeoffs between speed, control, observability, and deployment reliability.
+- Builds on [Lecture 1 - Introduction to Frontier Systems](/blog/cs153-lecture-1-introduction-to-frontier-systems-en/) and its factory model of pretraining, post-training, and deployment loops.
+- Extends [Lecture 3 - Frontier Visual Intelligence Systems](/blog/cs153-lecture-3-frontier-visual-intelligence-systems-en/) by moving from multimodal visual learning to unified end-to-end work systems.
+- Echoes [Lecture 2 - The Future of Voice Systems](/blog/cs153-lecture-2-the-future-of-voice-systems-en/) in treating architecture choices as tradeoffs between speed, control, observability, and deployment reliability.

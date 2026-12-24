@@ -37,7 +37,7 @@ The concession reduces defensiveness and signals that the answer is not an attem
 
 The pattern is: **“That part is true, but it is not sufficient to explain the outcome.”**
 
-See [Leave When Trust Collapses, Not When People Disagree](/feifeirong.github.io/blog/trust-collapse-not-disagreement-en/).
+See [Leave When Trust Collapses, Not When People Disagree](/blog/trust-collapse-not-disagreement-en/).
 
 ---
 
@@ -88,7 +88,7 @@ This is stronger than simply saying “I am not marketing.” It moves the burde
 
 The technique works when it exposes a real symmetry. Used without evidence, it becomes little more than *tu quoque*.
 
-See [Social Media Is Crowding Out Serious Thought](/feifeirong.github.io/blog/social-media-crowds-out-serious-thinking-en/).
+See [Social Media Is Crowding Out Serious Thought](/blog/social-media-crowds-out-serious-thinking-en/).
 
 ---
 

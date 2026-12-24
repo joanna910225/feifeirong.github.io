@@ -17,7 +17,7 @@ draft: false
 - **落点一：物理世界**：信息处理变便宜后，瓶颈转到现实世界——「we need a lot more people to make, build, manufacture things in the physical world.」机器人革命有，但比 AI 慢得多，所以**造实物的人手会更紧缺**。
 - **落点二：人际关系驱动的工作**（这才是「human-centered is the key」的本意）：「people really wanna talk to other humans, particularly over kind of important things.」AI 也许能做更好的客服、甚至比医生更早查出病——**但重要的事上，人就是想和人谈**。所以「human relationship driven jobs」会变重要。
 - **迁移到自己身上**：做职业/产品选择时，别只问「这能不能自动化」，要问「**自动化之后，剩下那块『非得是人』的内核是什么，我有没有在做那部分**」——尤其是**需要人际信任、面对重要决定时有人陪你谈**的那类价值。
-- **和「信任」那条互补**：[信任崩塌才是离开的理由](/feifeirong.github.io/zh/blog/trust-collapse-not-disagreement-zh/) 是同一底层——**最不可外包的是「人对人」那一层**（诚实、动机、信任、重要时刻的陪伴）。技术可替代，这层不行。
+- **和「信任」那条互补**：[信任崩塌才是离开的理由](/zh/blog/trust-collapse-not-disagreement-zh/) 是同一底层——**最不可外包的是「人对人」那一层**（诚实、动机、信任、重要时刻的陪伴）。技术可替代，这层不行。
 
 ## 原话摘录（约 33:46–34:17，逐字 · yt-dlp 字幕）
 

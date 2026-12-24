@@ -35,7 +35,7 @@ Instead of asking only, “Can this task be automated?”, ask:
 
 That may be physical judgment, accountability, taste, reassurance, or a relationship strong enough to carry an important decision. Those are not decorative additions to the work. In many domains, they are the work.
 
-This connects directly to [Leave When Trust Collapses, Not When People Disagree](/feifeirong.github.io/blog/trust-collapse-not-disagreement-en/): honesty, motive, and trust are among the hardest layers to outsource.
+This connects directly to [Leave When Trust Collapses, Not When People Disagree](/blog/trust-collapse-not-disagreement-en/): honesty, motive, and trust are among the hardest layers to outsource.
 
 ## Sources
 

@@ -39,7 +39,7 @@ Before reacting to a difficult claim:
 - avoid treating a dismissive label as if it were evidence
 - protect uninterrupted time for questions that cannot be understood in a feed
 
-This is also the other side of [Human-Centered Work Is the Point](/feifeirong.github.io/blog/human-centered-is-key-en/). The judgment and attention that should become more valuable in an AI-heavy world are exactly what short-form reaction culture keeps eroding.
+This is also the other side of [Human-Centered Work Is the Point](/blog/human-centered-is-key-en/). The judgment and attention that should become more valuable in an AI-heavy world are exactly what short-form reaction culture keeps eroding.
 
 ## Sources
 

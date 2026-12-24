@@ -182,5 +182,5 @@ Mati 并不把它看成路线之争，而是不同优化目标之间的选择：
 ## 关联
 
 - 本文属于 [CS153: Frontier Systems](https://cs153.stanford.edu/) 课程笔记。
-- 上一讲：[CS153 第 1 讲：前沿系统导论](/feifeirong.github.io/zh/blog/cs153-lecture-1-introduction-to-frontier-systems-zh/)
-- 下一讲：[CS153 第 3 讲：前沿视觉智能系统](/feifeirong.github.io/zh/blog/cs153-lecture-3-frontier-visual-intelligence-systems-zh/)
+- 上一讲：[CS153 第 1 讲：前沿系统导论](/zh/blog/cs153-lecture-1-introduction-to-frontier-systems-zh/)
+- 下一讲：[CS153 第 3 讲：前沿视觉智能系统](/zh/blog/cs153-lecture-3-frontier-visual-intelligence-systems-zh/)

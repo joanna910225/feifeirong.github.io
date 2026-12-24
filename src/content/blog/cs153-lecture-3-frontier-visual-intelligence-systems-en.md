@@ -189,6 +189,6 @@ No explicit formal reading is assigned in the lecture itself, but one paper is e
 ## Connections
 
 - Part of [CS153: Frontier Systems](https://cs153.stanford.edu/) — Stanford, Spring 2026
-- Builds on [Lecture 1 - Introduction to Frontier Systems](/feifeirong.github.io/blog/cs153-lecture-1-introduction-to-frontier-systems-en/) by extending the “frontier factory” template to visual systems.
-- Follows [Lecture 2 - The Future of Voice Systems](/feifeirong.github.io/blog/cs153-lecture-2-the-future-of-voice-systems-en/) as the visual counterpart to the audio frontier.
-- Sets up [Lecture 4 - Unified Intelligence Systems](/feifeirong.github.io/blog/cs153-lecture-4-unified-intelligence-systems-en/) by arguing that unimodal generation is not enough; the next phase is unified multimodal reasoning.
+- Builds on [Lecture 1 - Introduction to Frontier Systems](/blog/cs153-lecture-1-introduction-to-frontier-systems-en/) by extending the “frontier factory” template to visual systems.
+- Follows [Lecture 2 - The Future of Voice Systems](/blog/cs153-lecture-2-the-future-of-voice-systems-en/) as the visual counterpart to the audio frontier.
+- Sets up [Lecture 4 - Unified Intelligence Systems](/blog/cs153-lecture-4-unified-intelligence-systems-en/) by arguing that unimodal generation is not enough; the next phase is unified multimodal reasoning.

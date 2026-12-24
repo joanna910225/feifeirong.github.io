@@ -1,0 +1,539 @@
+---
+interface Props { locale: 'en' | 'zh'; }
+const { locale } = Astro.props;
+const zh = locale === 'zh';
+const t = (zhText: string, enText: string) => (zh ? zhText : enText);
+
+const tierLabels = {
+  abundant: t('充足 3.1×', 'Abundant 3.1×'),
+  balanced: t('均衡', 'Balanced'),
+  scarce: t('紧缺', 'Scarce'),
+};
+
+const dagNames = zh
+  ? {
+      script: 'N01 文案',
+      tts: 'N02 TTS 配音',
+      avatar: 'N03 数字人',
+      broll: 'N04 B-Roll 素材',
+      caption: 'N05 字幕对齐',
+      ffmpeg: 'N06 FFmpeg 合成',
+      fc: 'N07 云端 FC 渲染',
+    }
+  : {
+      script: 'N01 Script',
+      tts: 'N02 TTS',
+      avatar: 'N03 Avatar',
+      broll: 'N04 B-Roll',
+      caption: 'N05 Caption Alignment',
+      ffmpeg: 'N06 FFmpeg',
+      fc: 'N07 Cloud FC Render',
+    };
+
+const dagHint = t(
+  '点击或聚焦任一节点，追踪下游依赖。',
+  'Select or focus a node to trace downstream dependencies.',
+);
+const dagTerminal = t(
+  ' 是终端输出节点，没有下游依赖。',
+  ' is a terminal output node with no downstream dependencies.',
+);
+const dagLead = t('的下游：', ' feeds: ');
+const dagEnd = t('。', '.');
+const dagSep = t('、', ', ');
+const quotaTitle = t(
+  '配额路由架构：CLI 探测结果汇总到 probe-fleet.py，再经水位线路由器分发到主 Agent、子 Agent 和审查 Agent。',
+  'Quota Fleet routing: CLI probes feed probe-fleet.py, then the watermark router dispatches to main agent, subagent and reviewer lanes.',
+);
+const dagTitle = t('AI 视频工作流依赖图：从文案出发，经过 TTS、数字人和 B-Roll 素材汇入字幕对齐，再输出到 FFmpeg 合成或云端 FC 渲染。', 'AI video workflow dependency graph: script branches into TTS, avatar and B-roll, converges at caption alignment, then feeds FFmpeg or Cloud FC Render.');
+const runtimeTitle = t(
+  'ComfyUI 多云运行架构：同一套工作流封装为 Docker / Cog 镜像，经平台运行时适配层分发到 RunPod、Replicate、AutoDL、裸机和 AWS 五个运行目标。',
+  'ComfyUI runtime architecture: one workflow packaged as a Docker / Cog image passes through a runtime adapter to RunPod, Replicate, AutoDL, bare metal and AWS targets.',
+);
+---
+<div
+  class="inspector"
+  aria-label={t('交互式系统架构示意', 'Interactive system architecture')}
+  data-dag-hint={dagHint}
+  data-dag-terminal={dagTerminal}
+  data-dag-lead={dagLead}
+  data-dag-end={dagEnd}
+  data-dag-sep={dagSep}
+>
+  <div class="inspector__top">
+    <div class="inspector__status">
+      <span class="live-mark" aria-hidden="true"></span>
+      <span>{t('系统架构', 'System architecture')}</span>
+    </div>
+    <span class="inspector__fig" data-fig-counter>01 / 03</span>
+  </div>
+
+  <div class="insp-tabs" role="tablist" aria-label={t('系统架构', 'System architecture')}>
+    <button class="insp-tab" type="button" role="tab" id="sys-tab-quota" aria-controls="sys-panel-quota" aria-selected="true" tabindex="0" data-fig="01">
+      <span class="insp-tab__code">01</span>
+      <span class="insp-tab__name">Quota Fleet</span>
+    </button>
+    <button class="insp-tab" type="button" role="tab" id="sys-tab-dag" aria-controls="sys-panel-dag" aria-selected="false" tabindex="-1" data-fig="02">
+      <span class="insp-tab__code">02</span>
+      <span class="insp-tab__name">{t('AI 短视频工作流', 'AI Video Workflow')}</span>
+    </button>
+    <button class="insp-tab" type="button" role="tab" id="sys-tab-runtime" aria-controls="sys-panel-runtime" aria-selected="false" tabindex="-1" data-fig="03">
+      <span class="insp-tab__code">03</span>
+      <span class="insp-tab__name">{t('ComfyUI 多云运行', 'ComfyUI Runtime')}</span>
+    </button>
+  </div>
+
+  <div class="inspector__panels">
+
+    <!-- 01 Quota Fleet -->
+    <section class="insp-panel quota-panel" id="sys-panel-quota" role="tabpanel" aria-labelledby="sys-tab-quota" data-tier="balanced">
+      <div class="schematic quota-schematic">
+        <svg class="schematic__wires" viewBox="0 0 660 300" preserveAspectRatio="none" role="img" aria-labelledby="sys-q-title">
+          <title id="sys-q-title">{quotaTitle}</title>
+          <defs>
+            <marker id="sys-q-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+              <path class="wire-arrowhead" d="M0 0L8 4L0 8Z"></path>
+            </marker>
+          </defs>
+          <path class="wire" d="M175 65H193M175 119H193M175 173H193M193 65V173"></path>
+          <path class="wire wire--arrow" d="M193 119H211" marker-end="url(#sys-q-arrow)"></path>
+          <path class="wire wire--arrow" d="M322 148V158" marker-end="url(#sys-q-arrow)"></path>
+          <path class="wire" d="M433 191H445M445 81V201"></path>
+          <path class="wire wire--arrow" d="M445 81H452" marker-end="url(#sys-q-arrow)"></path>
+          <path class="wire wire--arrow" d="M445 141H452" marker-end="url(#sys-q-arrow)"></path>
+          <path class="wire wire--arrow" d="M445 201H452" marker-end="url(#sys-q-arrow)"></path>
+        </svg>
+
+        <p class="q-label q-label--probes">CLI probes <span class="q-label__meta">{t('零 Token', 'zero token')}</span></p>
+
+        <div class="q-probe q-probe--1">
+          <code class="q-probe__cmd">orca account</code>
+          <span class="q-probe__meta">Codex / Orca</span>
+        </div>
+        <div class="q-probe q-probe--2">
+          <code class="q-probe__cmd">agy usage</code>
+          <span class="q-probe__meta">Antigravity / Gemini</span>
+        </div>
+        <div class="q-probe q-probe--3">
+          <code class="q-probe__cmd">cmd /usage</code>
+          <span class="q-probe__meta">OpenCode 2</span>
+        </div>
+
+        <div class="q-node q-engine">
+          <span class="q-node__kicker">{t('引擎', 'Engine')}</span>
+          <span class="q-node__title q-node__title--mono">probe-fleet.py</span>
+          <span class="q-node__meta">{t('本地缓存 · 密钥不落盘', 'local cache · keys never stored')}</span>
+        </div>
+
+        <div class="q-node q-router">
+          <span class="q-node__kicker">{t('水位线路由', 'Watermark router')}</span>
+          <span class="q-node__title q-node__title--tier">
+            <span data-tier-show="abundant">{tierLabels.abundant}</span>
+            <span data-tier-show="balanced">{tierLabels.balanced}</span>
+            <span data-tier-show="scarce">{tierLabels.scarce}</span>
+          </span>
+          <span class="q-node__meta">{t('容量档位 · 动态路由', 'capacity tier · live routing')}</span>
+        </div>
+
+        <div class="q-tiers" role="group" aria-label={t('容量档位', 'Routing mode')}>
+          <button type="button" class="tier-btn" data-tier-btn="abundant" aria-pressed="false">{tierLabels.abundant}</button>
+          <button type="button" class="tier-btn" data-tier-btn="balanced" aria-pressed="true">{tierLabels.balanced}</button>
+          <button type="button" class="tier-btn" data-tier-btn="scarce" aria-pressed="false">{tierLabels.scarce}</button>
+        </div>
+
+        <p class="q-label q-label--dispatch">Dispatch <span class="q-label__meta">{t('多 Agent', 'multi-agent')}</span></p>
+
+        <div class="route-row route-row--main">
+          <span class="route-row__role">{t('主 Agent', 'Main agent')}</span>
+          <span class="route-row__state">
+            <span data-tier-show="abundant">{t('主力窗口', 'Primary window')}</span>
+            <span data-tier-show="balanced">{t('主力窗口', 'Primary window')}</span>
+            <span data-tier-show="scarce">{t('仅交互', 'Interactive only')}</span>
+          </span>
+        </div>
+        <div class="route-row route-row--sub">
+          <span class="route-row__role">{t('子 Agent', 'Subagent')}</span>
+          <span class="route-row__state">
+            <span data-tier-show="abundant">{t('3.1× 并行', '3.1× parallel')}</span>
+            <span data-tier-show="balanced">{t('均衡通道', 'Balanced lane')}</span>
+            <span data-tier-show="scarce">{t('暂停派发', 'Paused')}</span>
+          </span>
+        </div>
+        <div class="route-row route-row--rev">
+          <span class="route-row__role">{t('审查 Agent', 'Reviewer')}</span>
+          <span class="route-row__state">
+            <span data-tier-show="abundant">{t('保底留存', 'Reserve floor')}</span>
+            <span data-tier-show="balanced">{t('保底留存', 'Reserve floor')}</span>
+            <span data-tier-show="scarce">{t('稀缺裁决', 'Scarce review')}</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="panel-caption">
+        <span class="panel-caption__tag">{t('路由', 'Routing')}</span>
+        <p class="panel-caption__text">
+          <span data-tier-show="abundant">{t('临期余量优先消耗：放开并行波次（3.1×），保底留存线保持不动。', 'Expiring headroom goes first: parallel waves run at 3.1× while the reserve floor stays untouched.')}</span>
+          <span data-tier-show="balanced">{t('均衡档位：主力窗口承担交互，边界清晰的任务交给成本匹配的子 Agent。', 'Balanced tier: the main window keeps interaction; bounded tasks go to cost-matched subagents.')}</span>
+          <span data-tier-show="scarce">{t('惜用档位：暂停并行波次，稀缺额度只留给关键裁决与交互对话。', 'Scarce tier: parallel waves pause; scarce quota is reserved for adjudication and live conversation.')}</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 02 AI video workflow -->
+    <section class="insp-panel dag-panel" id="sys-panel-dag" role="tabpanel" aria-labelledby="sys-tab-dag" hidden>
+      <div class="dag-stage">
+        <svg class="dag-svg dag-desktop" viewBox="0 0 660 300" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby="sys-dag-title">
+          <title id="sys-dag-title">{dagTitle}</title>
+          <defs>
+            <marker id="sys-dag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+              <path class="dag-arrowhead" d="M0 0L8 4L0 8Z"></path>
+            </marker>
+          </defs>
+
+          <g aria-hidden="true">
+            <path class="dag-edge" data-from="script" data-to="tts" d="M134 151H162V59H190" marker-end="url(#sys-dag-arrow)"></path>
+            <path class="dag-edge" data-from="script" data-to="avatar" d="M134 151H190" marker-end="url(#sys-dag-arrow)"></path>
+            <path class="dag-edge" data-from="script" data-to="broll" d="M134 151H162V243H190" marker-end="url(#sys-dag-arrow)"></path>
+            <path class="dag-edge" data-from="tts" data-to="caption" d="M306 59H340V140H372" marker-end="url(#sys-dag-arrow)"></path>
+            <path class="dag-edge" data-from="avatar" data-to="caption" d="M306 151H372" marker-end="url(#sys-dag-arrow)"></path>
+            <path class="dag-edge" data-from="broll" data-to="caption" d="M306 243H340V162H372" marker-end="url(#sys-dag-arrow)"></path>
+            <path class="dag-edge" data-from="caption" data-to="ffmpeg" d="M498 151H516V83H534" marker-end="url(#sys-dag-arrow)"></path>
+            <path class="dag-edge" data-from="caption" data-to="fc" d="M498 151H516V221H534" marker-end="url(#sys-dag-arrow)"></path>
+          </g>
+
+          <g class="dag-node" data-dag-node="script" data-name={dagNames.script} role="button" tabindex="0" aria-pressed="false" aria-label={dagNames.script}>
+            <rect class="dag-focus" x="15" y="121" width="124" height="60"></rect>
+            <rect class="dag-rect" x="20" y="126" width="114" height="50"></rect>
+            <text class="dag-code" x="30" y="142">N01</text>
+            <text class="dag-label" x="77" y="160" text-anchor="middle">{t('文案', 'Script')}</text>
+          </g>
+          <g class="dag-node" data-dag-node="tts" data-name={dagNames.tts} role="button" tabindex="0" aria-pressed="false" aria-label={dagNames.tts}>
+            <rect class="dag-focus" x="185" y="29" width="126" height="60"></rect>
+            <rect class="dag-rect" x="190" y="34" width="116" height="50"></rect>
+            <text class="dag-code" x="200" y="50">N02</text>
+            <text class="dag-label" x="248" y="68" text-anchor="middle">{t('TTS 配音', 'TTS')}</text>
+          </g>
+          <g class="dag-node" data-dag-node="avatar" data-name={dagNames.avatar} role="button" tabindex="0" aria-pressed="false" aria-label={dagNames.avatar}>
+            <rect class="dag-focus" x="185" y="121" width="126" height="60"></rect>
+            <rect class="dag-rect" x="190" y="126" width="116" height="50"></rect>
+            <text class="dag-code" x="200" y="142">N03</text>
+            <text class="dag-label" x="248" y="160" text-anchor="middle">{t('数字人', 'Avatar')}</text>
+          </g>
+          <g class="dag-node" data-dag-node="broll" data-name={dagNames.broll} role="button" tabindex="0" aria-pressed="false" aria-label={dagNames.broll}>
+            <rect class="dag-focus" x="185" y="213" width="126" height="60"></rect>
+            <rect class="dag-rect" x="190" y="218" width="116" height="50"></rect>
+            <text class="dag-code" x="200" y="234">N04</text>
+            <text class="dag-label" x="248" y="252" text-anchor="middle">{t('B-Roll 素材', 'B-Roll')}</text>
+          </g>
+          <g class="dag-node" data-dag-node="caption" data-name={dagNames.caption} role="button" tabindex="0" aria-pressed="false" aria-label={dagNames.caption}>
+            <rect class="dag-focus" x="367" y="119" width="136" height="64"></rect>
+            <rect class="dag-rect" x="372" y="124" width="126" height="54"></rect>
+            <text class="dag-code" x="382" y="140">N05</text>
+            <text class="dag-label" x="435" y="159" text-anchor="middle">{t('字幕对齐', 'Caption Alignment')}</text>
+          </g>
+          <g class="dag-node" data-dag-node="ffmpeg" data-name={dagNames.ffmpeg} role="button" tabindex="0" aria-pressed="false" aria-label={dagNames.ffmpeg}>
+            <rect class="dag-focus" x="529" y="53" width="122" height="60"></rect>
+            <rect class="dag-rect" x="534" y="58" width="112" height="50"></rect>
+            <text class="dag-code" x="544" y="74">N06</text>
+            <text class="dag-label" x="590" y="92" text-anchor="middle">{t('FFmpeg 合成', 'FFmpeg')}</text>
+          </g>
+          <g class="dag-node" data-dag-node="fc" data-name={dagNames.fc} role="button" tabindex="0" aria-pressed="false" aria-label={dagNames.fc}>
+            <rect class="dag-focus" x="529" y="191" width="122" height="60"></rect>
+            <rect class="dag-rect" x="534" y="196" width="112" height="50"></rect>
+            <text class="dag-code" x="544" y="212">N07</text>
+            <text class="dag-label" x="590" y="230" text-anchor="middle">{t('云端 FC 渲染', 'Cloud FC Render')}</text>
+          </g>
+        </svg>
+
+        <div class="dag-mobile" aria-label={t('AI 视频工作流节点', 'AI video workflow nodes')}>
+          <div class="dag-mobile__inner">
+            <button type="button" class="m-dag-node" data-dag-node="script" data-name={dagNames.script} aria-pressed="false">
+              <span class="m-dag-code">N01</span><span class="m-dag-label">{t('文案', 'Script')}</span>
+            </button>
+            <div class="m-dag-arrow" aria-hidden="true"></div>
+            <div class="m-dag-row">
+              <button type="button" class="m-dag-node" data-dag-node="tts" data-name={dagNames.tts} aria-pressed="false">
+                <span class="m-dag-code">N02</span><span class="m-dag-label">{t('TTS 配音', 'TTS')}</span>
+              </button>
+              <button type="button" class="m-dag-node" data-dag-node="avatar" data-name={dagNames.avatar} aria-pressed="false">
+                <span class="m-dag-code">N03</span><span class="m-dag-label">{t('数字人', 'Avatar')}</span>
+              </button>
+              <button type="button" class="m-dag-node" data-dag-node="broll" data-name={dagNames.broll} aria-pressed="false">
+                <span class="m-dag-code">N04</span><span class="m-dag-label">{t('B-Roll 素材', 'B-Roll')}</span>
+              </button>
+            </div>
+            <div class="m-dag-arrow" aria-hidden="true"></div>
+            <button type="button" class="m-dag-node" data-dag-node="caption" data-name={dagNames.caption} aria-pressed="false">
+              <span class="m-dag-code">N05</span><span class="m-dag-label">{t('字幕对齐', 'Caption Alignment')}</span>
+            </button>
+            <div class="m-dag-arrow" aria-hidden="true"></div>
+            <div class="m-dag-row m-dag-row--outputs">
+              <button type="button" class="m-dag-node" data-dag-node="ffmpeg" data-name={dagNames.ffmpeg} aria-pressed="false">
+                <span class="m-dag-code">N06</span><span class="m-dag-label">{t('FFmpeg 合成', 'FFmpeg')}</span>
+              </button>
+              <button type="button" class="m-dag-node" data-dag-node="fc" data-name={dagNames.fc} aria-pressed="false">
+                <span class="m-dag-code">N07</span><span class="m-dag-label">{t('云端 FC 渲染', 'Cloud FC Render')}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-caption">
+        <span class="panel-caption__tag">{t('依赖', 'Trace')}</span>
+        <p class="panel-caption__text" id="sys-dag-status" aria-live="polite">{dagHint}</p>
+      </div>
+    </section>
+
+    <!-- 03 ComfyUI runtime -->
+    <section class="insp-panel runtime-panel" id="sys-panel-runtime" role="tabpanel" aria-labelledby="sys-tab-runtime" hidden>
+      <div class="runtime-diagram">
+        <svg class="schematic__wires runtime-wires" viewBox="0 0 660 300" preserveAspectRatio="none" role="img" aria-labelledby="sys-rt-title">
+          <title id="sys-rt-title">{runtimeTitle}</title>
+          <defs>
+            <marker id="sys-rt-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+              <path class="wire-arrowhead" d="M0 0L8 4L0 8Z"></path>
+            </marker>
+          </defs>
+          <path class="wire wire--arrow" d="M226 63H272" marker-end="url(#sys-rt-arrow)"></path>
+          <path class="wire wire--arrow" d="M432 63H478" marker-end="url(#sys-rt-arrow)"></path>
+          <path class="wire" d="M569 106V130M78 130H582"></path>
+          <path class="wire wire--arrow" d="M78 130V158" marker-end="url(#sys-rt-arrow)"></path>
+          <path class="wire wire--arrow" d="M204 130V158" marker-end="url(#sys-rt-arrow)"></path>
+          <path class="wire wire--arrow" d="M330 130V158" marker-end="url(#sys-rt-arrow)"></path>
+          <path class="wire wire--arrow" d="M456 130V158" marker-end="url(#sys-rt-arrow)"></path>
+          <path class="wire wire--arrow" d="M582 130V158" marker-end="url(#sys-rt-arrow)"></path>
+        </svg>
+
+        <div class="rt-node rt-workflow">
+          <span class="rt-kicker">{t('输入', 'Input')}</span>
+          <span class="rt-title">{t('ComfyUI 工作流', 'ComfyUI Workflow')}</span>
+          <span class="rt-meta">{t('Custom Nodes · 模型资产', 'Custom Nodes · model assets')}</span>
+        </div>
+
+        <div class="rt-node rt-image">
+          <span class="rt-kicker">{t('镜像', 'Image')}</span>
+          <span class="rt-title">Docker / Cog</span>
+          <span class="rt-meta">{t('Python / CUDA · 容器启动', 'Python / CUDA · startup')}</span>
+        </div>
+
+        <div class="rt-node rt-adapter">
+          <span class="rt-kicker">{t('适配层', 'Adapter')}</span>
+          <span class="rt-title">{t('平台运行时适配', 'Runtime adapter')}</span>
+          <span class="rt-meta">{t('入口形式 · 运行效率', 'entrypoints · efficiency')}</span>
+        </div>
+
+        <div class="rt-targets">
+          <div class="rt-target rt-target--runpod">
+            <span class="rt-kicker">T01</span>
+            <span class="rt-title">RunPod</span>
+            <span class="rt-meta">{t('云 GPU', 'Cloud GPU')}</span>
+          </div>
+          <div class="rt-target rt-target--replicate">
+            <span class="rt-kicker">T02</span>
+            <span class="rt-title">Replicate</span>
+            <span class="rt-meta">Cog / API</span>
+          </div>
+          <div class="rt-target rt-target--autodl">
+            <span class="rt-kicker">T03</span>
+            <span class="rt-title">AutoDL</span>
+            <span class="rt-meta">{t('云 GPU', 'Cloud GPU')}</span>
+          </div>
+          <div class="rt-target rt-target--baremetal">
+            <span class="rt-kicker">T04</span>
+            <span class="rt-title">{t('裸机', 'Bare Metal')}</span>
+            <span class="rt-meta">{t('直接宿主', 'Direct host')}</span>
+          </div>
+          <div class="rt-target rt-target--aws">
+            <span class="rt-kicker">T05</span>
+            <span class="rt-title">AWS</span>
+            <span class="rt-meta">{t('云运行时', 'Cloud runtime')}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-caption">
+        <span class="panel-caption__tag">{t('运行', 'Runtime')}</span>
+        <p class="panel-caption__text">
+          {t(
+            '同一套 ComfyUI 工作流封装为 Docker / Cog 镜像，逐项处理入口形式、Custom Nodes、模型资产、Python / CUDA 依赖、容器启动与运行效率。',
+            'One ComfyUI workflow packaged as a Docker / Cog image; each target resolves entrypoints, custom nodes, model assets, Python / CUDA dependencies, container startup, and runtime efficiency.',
+          )}
+        </p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('.inspector');
+    if (!(root instanceof HTMLElement)) return;
+    /** @type {HTMLElement} */
+    var inspector = root;
+
+    /* ----- Tabs ----- */
+    /** @type {HTMLElement[]} */
+    var tabs = Array.prototype.slice.call(inspector.querySelectorAll('.insp-tab'));
+    /** @type {HTMLElement | null} */
+    var figCounter = inspector.querySelector('[data-fig-counter]');
+
+    /**
+     * @param {HTMLElement} tab
+     * @param {boolean} moveFocus
+     */
+    function selectTab(tab, moveFocus) {
+      tabs.forEach(function (item) {
+        var active = item === tab;
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+        item.tabIndex = active ? 0 : -1;
+        var id = item.getAttribute('aria-controls');
+        var panel = id ? inspector.querySelector('#' + id) : null;
+        if (panel instanceof HTMLElement) panel.hidden = !active;
+      });
+      if (figCounter) figCounter.textContent = (tab.getAttribute('data-fig') || '01') + ' / 03';
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { selectTab(tab, false); });
+      tab.addEventListener('keydown', function (/** @type {KeyboardEvent} */ event) {
+        /** @type {HTMLElement | null} */
+        var next = null;
+        if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+        else if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+        else if (event.key === 'Home') next = tabs[0];
+        else if (event.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          event.preventDefault();
+          selectTab(next, true);
+        }
+      });
+    });
+
+    /* ----- Quota Fleet routing mode ----- */
+    var quotaPanel = inspector.querySelector('#sys-panel-quota');
+    if (quotaPanel instanceof HTMLElement) {
+      /** @type {HTMLElement} */
+      var quotaEl = quotaPanel;
+      /** @type {HTMLElement[]} */
+      var tierButtons = Array.prototype.slice.call(quotaEl.querySelectorAll('[data-tier-btn]'));
+      tierButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tier = btn.getAttribute('data-tier-btn');
+          if (tier) quotaEl.setAttribute('data-tier', tier);
+          tierButtons.forEach(function (item) {
+            item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
+          });
+        });
+      });
+    }
+
+    /* ----- AI video workflow DAG inspection ----- */
+    /** @type {Record<string, string[]>} */
+    var DAG = {
+      script: ['tts', 'avatar', 'broll', 'caption', 'ffmpeg', 'fc'],
+      tts: ['caption', 'ffmpeg', 'fc'],
+      avatar: ['caption', 'ffmpeg', 'fc'],
+      broll: ['caption', 'ffmpeg', 'fc'],
+      caption: ['ffmpeg', 'fc'],
+      ffmpeg: [],
+      fc: [],
+    };
+    /** @type {Record<string, string>} */
+    var names = {};
+    /** @type {HTMLElement[]} */
+    var dagNodes = Array.prototype.slice.call(inspector.querySelectorAll('[data-dag-node]'));
+    dagNodes.forEach(function (node) {
+      var key = node.getAttribute('data-dag-node');
+      if (key) names[key] = node.getAttribute('data-name') || '';
+    });
+    /** @type {HTMLElement[]} */
+    var dagEdges = Array.prototype.slice.call(inspector.querySelectorAll('.dag-edge'));
+    /** @type {HTMLElement | null} */
+    var dagStatus = inspector.querySelector('#sys-dag-status');
+    /** @type {string | null} */
+    var activeId = null;
+    /** @type {string | null} */
+    var hoverId = null;
+
+    /** @param {string | null} nodeId */
+    function renderDag(nodeId) {
+      /** @type {string[]} */
+      var active = nodeId && DAG[nodeId] ? [nodeId].concat(DAG[nodeId]) : [];
+      /** @type {Record<string, boolean>} */
+      var activeSet = {};
+      active.forEach(function (id) { activeSet[id] = true; });
+
+      dagNodes.forEach(function (node) {
+        var id = node.getAttribute('data-dag-node') || '';
+        var selected = !!nodeId && id === nodeId;
+        var downstream = !selected && !!activeSet[id];
+        var dim = !!nodeId && !activeSet[id];
+        node.classList.toggle('is-selected', selected);
+        node.classList.toggle('is-downstream', downstream);
+        node.classList.toggle('is-dim', dim);
+        node.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+
+      dagEdges.forEach(function (edge) {
+        var from = edge.getAttribute('data-from') || '';
+        var to = edge.getAttribute('data-to') || '';
+        var on = !!nodeId && !!activeSet[from] && !!activeSet[to];
+        var dim = !!nodeId && !on;
+        edge.classList.toggle('is-active', on);
+        edge.classList.toggle('is-dim', dim);
+      });
+
+      if (!(dagStatus instanceof HTMLElement)) return;
+      if (!nodeId) {
+        dagStatus.textContent = inspector.dataset.dagHint || '';
+        return;
+      }
+      /** @type {string[]} */
+      var downstreamIds = DAG[nodeId] || [];
+      if (!downstreamIds.length) {
+        dagStatus.textContent = (names[nodeId] || '') + (inspector.dataset.dagTerminal || '');
+        return;
+      }
+      var list = downstreamIds.map(function (id) { return names[id] || id; }).join(inspector.dataset.dagSep || ', ');
+      dagStatus.textContent = (names[nodeId] || '') + (inspector.dataset.dagLead || '') + list + (inspector.dataset.dagEnd || '');
+    }
+
+    function refreshDag() { renderDag(hoverId || activeId); }
+
+    /** @param {string} id */
+    function toggleDagNode(id) {
+      activeId = activeId === id ? null : id;
+      hoverId = null;
+      renderDag(activeId);
+    }
+
+    dagNodes.forEach(function (node) {
+      var id = node.getAttribute('data-dag-node') || '';
+      var isSvg = node.tagName.toLowerCase() === 'g';
+      node.addEventListener('mouseenter', function () {
+        if (isSvg) { hoverId = id; refreshDag(); }
+      });
+      node.addEventListener('mouseleave', function () {
+        if (isSvg && hoverId === id) { hoverId = null; refreshDag(); }
+      });
+      node.addEventListener('focus', function () { hoverId = id; refreshDag(); });
+      node.addEventListener('blur', function () {
+        if (hoverId === id) { hoverId = null; refreshDag(); }
+      });
+      node.addEventListener('click', function () { toggleDagNode(id); });
+      if (isSvg) {
+        node.addEventListener('keydown', function (/** @type {KeyboardEvent} */ event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleDagNode(id);
+          }
+        });
+      }
+    });
+
+    renderDag(null);
+  })();
+</script>

@@ -174,5 +174,5 @@ Andy 把视觉 AI 公司视为基础设施提供者。要成为可信标准，�
 ## 关联
 
 - 本文属于 [CS153: Frontier Systems](https://cs153.stanford.edu/) 课程笔记。
-- 上一讲：[CS153 第 2 讲：语音系统的未来](/feifeirong.github.io/zh/blog/cs153-lecture-2-the-future-of-voice-systems-zh/)
-- 下一讲：[CS153 第 4 讲：统一智能系统](/feifeirong.github.io/zh/blog/cs153-lecture-4-unified-intelligence-systems-zh/)
+- 上一讲：[CS153 第 2 讲：语音系统的未来](/zh/blog/cs153-lecture-2-the-future-of-voice-systems-zh/)
+- 下一讲：[CS153 第 4 讲：统一智能系统](/zh/blog/cs153-lecture-4-unified-intelligence-systems-zh/)

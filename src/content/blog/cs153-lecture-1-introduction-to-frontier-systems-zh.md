@@ -202,4 +202,4 @@ Anthropic 的收入增长与算力建设高度相关：随着电力容量从接�
 
 - 本文属于 [CS153: Frontier Systems](https://cs153.stanford.edu/) 课程笔记。
 - 课程项目是 **The One-Person Frontier Lab**：在十周内使用前沿 AI 工具创造真实价值。
-- 下一讲：[CS153 第 2 讲：语音系统的未来](/feifeirong.github.io/zh/blog/cs153-lecture-2-the-future-of-voice-systems-zh/)
+- 下一讲：[CS153 第 2 讲：语音系统的未来](/zh/blog/cs153-lecture-2-the-future-of-voice-systems-zh/)

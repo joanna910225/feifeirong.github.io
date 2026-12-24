@@ -2,22 +2,19 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const base = '/feifeirong.github.io';
-
 export default defineConfig({
-  site: 'https://joanna910225.github.io',
-  base,
+  site: 'https://feifeirong.com',
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'zh'],
     routing: { prefixDefaultLocale: false },
   },
   redirects: {
-    '/en': `${base}/`,
-    '/en/about': `${base}/about/`,
-    '/en/blog': `${base}/blog/`,
-    '/en/news': `${base}/news/`,
-    '/en/projects': `${base}/projects/`,
+    '/en': '/',
+    '/en/about': '/about/',
+    '/en/blog': '/blog/',
+    '/en/news': '/news/',
+    '/en/projects': '/projects/',
   },
   markdown: {
     shikiConfig: {
@@ -27,7 +24,10 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/feifeirong.github.io/en/') && !page.includes('/news-fragments/'),
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return pathname !== '/en' && !pathname.startsWith('/en/') && !pathname.startsWith('/news-fragments/');
+      },
     }),
   ],
 });
