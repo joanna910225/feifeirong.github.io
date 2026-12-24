@@ -10,6 +10,7 @@
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: calc(100svh - var(--masthead-h));
   border-bottom: 1px solid var(--line-strong);
 }
 
@@ -128,9 +129,9 @@
 
 .hero__stage {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   min-width: 0;
-  padding: 24px;
+  padding: 32px;
   background: var(--surface);
   border-left: 1px solid var(--line);
 }
@@ -1138,10 +1139,10 @@ a.wire__story:focus-visible { outline-offset: -3px; }
 }
 .resume-contact a:hover { color: var(--accent-strong); }
 .resume-aside .button { width: 100%; margin-top: 16px; }
-.resume-section { border-top: 1px solid var(--line-strong); padding: 20px 0 6px; }
-.resume-section + .resume-section { margin-top: 28px; }
+.resume-section { border-top: 1px solid var(--line-strong); padding: 22px 0 8px; }
+.resume-section + .resume-section { margin-top: 36px; }
 .resume-section h2 {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   color: var(--text);
   font-size: var(--text-17);
   font-weight: 700;
@@ -1152,13 +1153,178 @@ a.wire__story:focus-visible { outline-offset: -3px; }
 .resume-section li { font-size: var(--text-14); line-height: 1.7; color: var(--prose-text); }
 .resume-section p + p { margin-top: 12px; }
 .resume-section strong { color: var(--text); font-weight: 600; }
-.resume-job { padding: 0 0 18px; }
-.resume-job + .resume-job { border-top: 1px solid var(--line); padding-top: 18px; }
-.resume-job h3 { font-size: var(--text-15); font-weight: 600; line-height: 1.4; }
-.resume-section .resume-period { margin-top: 4px; color: var(--text-muted); font-family: var(--font-mono); font-size: var(--text-12); }
-.resume-job ul, .resume-section > ul { margin: 10px 0 0; padding-left: 18px; }
-.resume-job li { margin: 6px 0; }
-.resume-job li::marker { color: var(--accent); }
+
+/* Narrative self-intro + 3-column Swiss focus strip */
+.about-lead {
+  max-width: 66ch;
+  font-size: var(--text-15);
+  line-height: 1.78;
+  color: var(--prose-text);
+}
+.focus-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+}
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 18px 18px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.focus-card__idx {
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.focus-card__title {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-14);
+  font-weight: 700;
+  line-height: 1.38;
+}
+.focus-card .focus-card__body {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  line-height: 1.62;
+}
+
+/* Career roadmap vertical timeline */
+.career-roadmap {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.roadmap-item {
+  display: grid;
+  grid-template-columns: 88px 24px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  padding-bottom: 28px;
+}
+.roadmap-item:last-child { padding-bottom: 0; }
+.roadmap-when {
+  padding-top: 1px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  line-height: 1.45;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.roadmap-when > span { display: block; }
+.roadmap-to { margin-top: 3px; color: var(--text-faint); }
+.roadmap-item--current .roadmap-from { color: var(--text); font-weight: 600; }
+.roadmap-item--current .roadmap-to { color: var(--accent-strong); font-weight: 600; }
+
+.roadmap-rail {
+  position: relative;
+  align-self: stretch;
+}
+.roadmap-rail::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: -28px;
+  left: 11px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.roadmap-item:last-child .roadmap-rail::before {
+  bottom: 4px;
+  background: var(--line);
+}
+.roadmap-rail::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  width: 9px;
+  height: 9px;
+  background: var(--bg);
+  border: 1.5px solid var(--accent);
+}
+.roadmap-item--current .roadmap-rail::after {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.roadmap-body { min-width: 0; }
+.roadmap-body .roadmap-place {
+  margin: 0;
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.roadmap-org {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: var(--text-16);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.roadmap-body .roadmap-role {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-12);
+  line-height: 1.45;
+}
+.roadmap-body .roadmap-summary {
+  margin: 10px 0 0;
+  max-width: 64ch;
+  color: var(--prose-text);
+  font-size: var(--text-14);
+  line-height: 1.68;
+}
+.roadmap-bullets {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  max-width: 66ch;
+  list-style-type: square;
+}
+.roadmap-bullets li { margin: 6px 0; }
+.roadmap-bullets li::marker { color: var(--accent); }
+
+/* 2-column Swiss ruled skills matrix */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+}
+.skill-cell {
+  min-width: 0;
+  padding: 14px 18px 16px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.skill-cell__title {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: var(--text-14);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.skill-cell .skill-cell__detail {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-13);
+  line-height: 1.62;
+}
 .inline-link { overflow-wrap: anywhere; }
 
 /* ==========================================================================
@@ -1181,7 +1347,8 @@ a.wire__story:focus-visible { outline-offset: -3px; }
 @media (max-width: 1180px) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero__copy { padding: 40px; gap: 24px; }
-  .hero__stage { padding: 24px 40px 32px; border-left: 0; border-top: 1px solid var(--line); }
+  .hero__stage { align-items: stretch; padding: 24px 40px 32px; border-left: 0; border-top: 1px solid var(--line); }
+  .focus-strip { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ==========================================================================
@@ -1355,6 +1522,28 @@ a.wire__story:focus-visible { outline-offset: -3px; }
   .resume-grid { gap: 24px; }
   .resume-aside { padding: 16px; }
   .resume-section h2 { font-size: var(--text-16); }
+  .skills-grid { grid-template-columns: minmax(0, 1fr); }
+  .roadmap-item {
+    grid-template-columns: 20px minmax(0, 1fr);
+    column-gap: 12px;
+    padding-bottom: 24px;
+  }
+  .roadmap-when {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-align: left;
+    margin-bottom: 2px;
+  }
+  .roadmap-when > span { display: inline; }
+  .roadmap-to { margin-top: 0; }
+  .roadmap-to::before { content: '— '; }
+  .roadmap-rail { grid-column: 1; grid-row: 1 / span 2; }
+  .roadmap-rail::before { left: 9px; bottom: -24px; }
+  .roadmap-rail::after { left: 5px; }
+  .roadmap-body { grid-column: 2; grid-row: 2; }
 }
 
 /* ==========================================================================
