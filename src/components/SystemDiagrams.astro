@@ -4,12 +4,6 @@ const { locale } = Astro.props;
 const zh = locale === 'zh';
 const t = (zhText: string, enText: string) => (zh ? zhText : enText);
 
-const tierLabels = {
-  abundant: t('充足 3.1×', 'Abundant 3.1×'),
-  balanced: t('均衡', 'Balanced'),
-  scarce: t('紧缺', 'Scarce'),
-};
-
 const dagNames = zh
   ? {
       script: 'N01 文案',
@@ -42,8 +36,12 @@ const dagLead = t('的下游：', ' feeds: ');
 const dagEnd = t('。', '.');
 const dagSep = t('、', ', ');
 const quotaTitle = t(
-  '配额路由架构：CLI 探测结果汇总到 probe-fleet.py，再经水位线路由器分发到主 Agent、子 Agent 和审查 Agent。',
-  'Quota Fleet routing: CLI probes feed probe-fleet.py, then the watermark router dispatches to main agent, subagent and reviewer lanes.',
+  'Quota Fleet 折叠优先路由架构：零 Token 本地探测 Codex、Antigravity 与 OpenCode 2 的配额与流速，汇入 probe-fleet.py 与 fleet-state.json 单一事实源，经 Tier × Pace 折叠门控分流到单循环折叠、主力池卸载与 3P 避险 / 终审。',
+  'Quota Fleet fold-first routing architecture: zero-token probes for Codex, Antigravity and OpenCode 2 feed probe-fleet.py and fleet-state.json as the single source of truth, then pass through the Tier × Pace fold gate to single-loop fold, Hammer offload, or 3P / Judge lanes.',
+);
+const quotaDesc = t(
+  '三列闭环示意：左列为 3 路零 Token 本地探测，中列为 Orca 状态栏胶囊与 ⌘⇧Y 极简面板、fleet-state.json 双向同步档位与实时状态，右列为 4 类黄金路由场景共享的折叠门控与三条执行去向。',
+  'Three-column closed loop: three zero-token local probes on the left feed the Orca status pill and ⌘⇧Y panel plus fleet-state.json in the center, which route through one fold gate into three execution lanes for four golden routing scenarios.',
 );
 const dagTitle = t('AI 视频工作流依赖图：从文案出发，经过 TTS、数字人和 B-Roll 素材汇入字幕对齐，再输出到 FFmpeg 合成或云端 FC 渲染。', 'AI video workflow dependency graph: script branches into TTS, avatar and B-roll, converges at caption alignment, then feeds FFmpeg or Cloud FC Render.');
 const runtimeTitle = t(
@@ -86,95 +84,174 @@ const runtimeTitle = t(
   <div class="inspector__panels">
 
     <!-- 01 Quota Fleet -->
-    <section class="insp-panel quota-panel" id="sys-panel-quota" role="tabpanel" aria-labelledby="sys-tab-quota" data-tier="balanced">
-      <div class="schematic quota-schematic">
-        <svg class="schematic__wires" viewBox="0 0 660 300" preserveAspectRatio="none" role="img" aria-labelledby="sys-q-title">
+    <section class="insp-panel quota-panel" id="sys-panel-quota" role="tabpanel" aria-labelledby="sys-tab-quota" data-scenario="fold">
+      <div class="quota-stage">
+        <svg class="quota-svg" viewBox="0 0 680 244" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="sys-q-title sys-q-desc">
           <title id="sys-q-title">{quotaTitle}</title>
+          <desc id="sys-q-desc">{quotaDesc}</desc>
           <defs>
             <marker id="sys-q-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
               <path class="wire-arrowhead" d="M0 0L8 4L0 8Z"></path>
             </marker>
+            <marker id="sys-q-arrow-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+              <path class="q-arrowhead-accent" d="M0 0L8 4L0 8Z"></path>
+            </marker>
           </defs>
-          <path class="wire" d="M175 65H193M175 119H193M175 173H193M193 65V173"></path>
-          <path class="wire wire--arrow" d="M193 119H211" marker-end="url(#sys-q-arrow)"></path>
-          <path class="wire wire--arrow" d="M322 148V158" marker-end="url(#sys-q-arrow)"></path>
-          <path class="wire" d="M433 191H445M445 81V201"></path>
-          <path class="wire wire--arrow" d="M445 81H452" marker-end="url(#sys-q-arrow)"></path>
-          <path class="wire wire--arrow" d="M445 141H452" marker-end="url(#sys-q-arrow)"></path>
-          <path class="wire wire--arrow" d="M445 201H452" marker-end="url(#sys-q-arrow)"></path>
+
+          <g aria-hidden="true">
+            <text class="q-eyebrow" x="4" y="16" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--text-muted)">{t('01 · 零 Token 探针', '01 · 0-Token Probes')}</text>
+            <text class="q-eyebrow" x="222" y="16" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--text-muted)">{t('02 · 单一事实源', '02 · Single Source of Truth')}</text>
+            <text class="q-eyebrow" x="462" y="16" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--text-muted)">{t('03 · 折叠门控与路由', '03 · Fold-First Routing')}</text>
+
+            <path class="q-wire" data-q-wire="codex-in" d="M188 57H202Q208 57 208 63V160Q208 166 214 166H222" marker-end="url(#sys-q-arrow)"></path>
+            <path class="q-wire" data-q-wire="agy-in" d="M188 127H194Q200 127 200 133V175Q200 181 206 181H222" marker-end="url(#sys-q-arrow)"></path>
+            <path class="q-wire" data-q-wire="oc2-in" d="M188 197H222" marker-end="url(#sys-q-arrow)"></path>
+            <path class="q-wire" data-q-wire="policy" d="M284 106V136" marker-end="url(#sys-q-arrow)"></path>
+            <path class="q-wire q-wire--state" data-q-wire="state" d="M364 136V106" marker-end="url(#sys-q-arrow)"></path>
+            <path class="q-wire" data-q-wire="trunk" d="M426 181H438Q444 181 444 175V62Q444 56 450 56H462" marker-end="url(#sys-q-arrow)"></path>
+            <path class="q-wire" data-q-wire="gate-fold" d="M482 84V115Q482 121 488 121H492" marker-end="url(#sys-q-arrow-accent)"></path>
+            <path class="q-wire" data-q-wire="gate-offload" d="M474 84V158Q474 164 480 164H492" marker-end="url(#sys-q-arrow-accent)"></path>
+            <path class="q-wire" data-q-wire="gate-guard" d="M466 84V201Q466 207 472 207H492" marker-end="url(#sys-q-arrow-accent)"></path>
+
+            <text class="q-wire-label" x="276" y="125" text-anchor="end" font-family="var(--font-mono)" font-size="12" fill="var(--text-faint)">policy</text>
+            <text class="q-wire-label" x="372" y="125" font-family="var(--font-mono)" font-size="12" fill="var(--text-faint)">state</text>
+
+            <g data-q-node="codex">
+              <rect class="q-rect" x="4" y="28" width="184" height="58"></rect>
+              <text class="q-title" x="16" y="52" font-size="13" font-weight="700" fill="var(--text)">GPT · Codex</text>
+              <text class="q-tag" x="176" y="52" text-anchor="end" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">{t('[惜用]', '[SCARCE]')}</text>
+              <text class="q-meta" x="16" y="72" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">5h · Wk · models_cache</text>
+            </g>
+
+            <g data-q-node="agy">
+              <rect class="q-rect" x="4" y="98" width="184" height="58"></rect>
+              <text class="q-title" x="16" y="122" font-size="13" font-weight="700" fill="var(--text)">Antigravity</text>
+              <text class="q-tag" x="176" y="122" text-anchor="end" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">{t('[标准]', '[STD]')}</text>
+              <text class="q-meta" x="16" y="142" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">{t('Gem + 3P 双池 · agy', 'Gem + 3P pools · agy')}</text>
+            </g>
+
+            <g data-q-node="oc2">
+              <rect class="q-rect" x="4" y="168" width="184" height="58"></rect>
+              <text class="q-title" x="16" y="192" font-size="13" font-weight="700" fill="var(--text)">OpenCode 2</text>
+              <text class="q-tag" x="176" y="192" text-anchor="end" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">{t('[主力]', '[ABUND]')}</text>
+              <text class="q-meta" x="16" y="212" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">{t('5h/Wk/Mo · GOAT 目录', '5h/Wk/Mo · GOAT catalog')}</text>
+            </g>
+
+            <g data-q-node="ui">
+              <rect class="q-rect" x="222" y="28" width="204" height="78"></rect>
+              <text class="q-kicker" x="228" y="50" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">ORCA PLUGIN · ⌘⇧Y</text>
+              <text class="q-title" x="228" y="71" font-size="13" font-weight="700" fill="var(--text)">{t('状态栏胶囊 & 极简面板', 'Status Pill & ⌘⇧Y Panel')}</text>
+              <text class="q-meta" x="228" y="92" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">{t('档位切换 · 单模型 efforts', 'tier toggle · model efforts')}</text>
+            </g>
+
+            <g data-q-node="engine">
+              <rect class="q-rect" x="222" y="136" width="204" height="90"></rect>
+              <text class="q-kicker" x="228" y="160" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">probe-fleet.py + pace.ts</text>
+              <text class="q-title" x="228" y="181" font-size="13" font-weight="700" fill="var(--text)">fleet-state.json</text>
+              <text class="q-meta" x="228" y="202" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">{t('Watermark × Pace 流速比', 'Watermark × Pace ratio')}</text>
+            </g>
+
+            <g data-q-node="gate">
+              <rect class="q-rect q-gate-rect" x="462" y="28" width="214" height="56"></rect>
+              <text class="q-gate-kicker" x="474" y="48" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--accent-strong)">{'FOLD & TIER×PACE GATE'}</text>
+              <text class="q-title" x="474" y="70" font-size="13" font-weight="700" fill="var(--text)">{t('单循环折叠 vs 4 类例外', 'Single-loop fold vs 4 exceptions')}</text>
+            </g>
+
+            <g data-q-node="out-fold">
+              <rect class="q-rect q-out-rect" x="492" y="102" width="184" height="38"></rect>
+              <text class="q-title" x="504" y="118" font-size="13" font-weight="700" fill="var(--text)">{t('单循环折叠', 'Fold single loop')}</text>
+              <text class="q-meta" x="504" y="133" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">{t('原地调 effort', 'step effort')}</text>
+            </g>
+
+            <g data-q-node="out-offload">
+              <rect class="q-rect q-out-rect" x="492" y="145" width="184" height="38"></rect>
+              <text class="q-title" x="504" y="161" font-size="13" font-weight="700" fill="var(--text)">{t('主力池卸载', 'Hammer offload')}</text>
+              <text class="q-meta" x="504" y="176" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">{t('并行 / 脏日志', 'parallel / logs')}</text>
+            </g>
+
+            <g data-q-node="out-guard">
+              <rect class="q-rect q-out-rect" x="492" y="188" width="184" height="38"></rect>
+              <text class="q-title" x="504" y="204" font-size="13" font-weight="700" fill="var(--text)">{t('3P 避险 / 终审', '3P / Judge ≤2r')}</text>
+              <text class="q-meta" x="504" y="219" font-family="var(--font-mono)" font-size="12" fill="var(--text-muted)">{t('保底 / ≤30m', 'floor / ≤30m')}</text>
+            </g>
+          </g>
         </svg>
 
-        <p class="q-label q-label--probes">CLI probes <span class="q-label__meta">{t('零 Token', 'zero token')}</span></p>
+        <div class="quota-mobile">
+          <div class="qm-channels">
+            <div class="qm-card qm-probe" data-q-node="codex">
+              <div class="qm-probe__head">
+                <span class="qm-title">GPT · Codex</span>
+                <span class="qm-tag">{t('[惜用]', '[SCARCE]')}</span>
+              </div>
+              <span class="qm-meta">5h · Wk · models_cache</span>
+            </div>
+            <div class="qm-card qm-probe" data-q-node="agy">
+              <div class="qm-probe__head">
+                <span class="qm-title">Antigravity</span>
+                <span class="qm-tag">{t('[标准]', '[STD]')}</span>
+              </div>
+              <span class="qm-meta">{t('Gem + 3P 双池 · agy', 'Gem + 3P pools · agy')}</span>
+            </div>
+            <div class="qm-card qm-probe" data-q-node="oc2">
+              <div class="qm-probe__head">
+                <span class="qm-title">OpenCode 2</span>
+                <span class="qm-tag">{t('[主力]', '[ABUND]')}</span>
+              </div>
+              <span class="qm-meta">{t('5h/Wk/Mo · GOAT 目录', '5h/Wk/Mo · GOAT catalog')}</span>
+            </div>
+          </div>
 
-        <div class="q-probe q-probe--1">
-          <code class="q-probe__cmd">orca account</code>
-          <span class="q-probe__meta">Codex / Orca</span>
-        </div>
-        <div class="q-probe q-probe--2">
-          <code class="q-probe__cmd">agy usage</code>
-          <span class="q-probe__meta">Antigravity / Gemini</span>
-        </div>
-        <div class="q-probe q-probe--3">
-          <code class="q-probe__cmd">cmd /usage</code>
-          <span class="q-probe__meta">OpenCode 2</span>
+          <div class="qm-loop">
+            <div class="qm-card" data-q-node="ui">
+              <span class="qm-kicker">ORCA PLUGIN · ⌘⇧Y</span>
+              <span class="qm-title">{t('状态栏胶囊 & 极简面板', 'Status Pill & ⌘⇧Y Panel')}</span>
+              <span class="qm-meta">{t('档位切换 · 单模型 efforts', 'tier toggle · model efforts')}</span>
+            </div>
+            <div class="qm-link" aria-hidden="true">⇄</div>
+            <div class="qm-card" data-q-node="engine">
+              <span class="qm-kicker">probe-fleet.py + pace.ts</span>
+              <span class="qm-title">fleet-state.json</span>
+              <span class="qm-meta">{t('Watermark × Pace 流速比', 'Watermark × Pace ratio')}</span>
+            </div>
+          </div>
+
+          <div class="qm-card qm-gate" data-q-node="gate">
+            <span class="qm-kicker qm-kicker--accent">{'FOLD & TIER×PACE GATE'}</span>
+            <span class="qm-title">{t('单循环折叠 vs 4 类例外', 'Single-loop fold vs 4 exceptions')}</span>
+          </div>
+
+          <div class="qm-outcomes">
+            <div class="qm-card qm-outcome" data-q-node="out-fold">
+              <span class="qm-title">{t('单循环折叠', 'Fold single loop')}</span>
+              <span class="qm-meta">{t('原地调 effort', 'step effort')}</span>
+            </div>
+            <div class="qm-card qm-outcome" data-q-node="out-offload">
+              <span class="qm-title">{t('主力池卸载', 'Hammer offload')}</span>
+              <span class="qm-meta">{t('并行 / 脏日志', 'parallel / logs')}</span>
+            </div>
+            <div class="qm-card qm-outcome" data-q-node="out-guard">
+              <span class="qm-title">{t('3P 避险 / 终审', '3P / Judge ≤2r')}</span>
+              <span class="qm-meta">{t('保底 / ≤30m', 'floor / ≤30m')}</span>
+            </div>
+          </div>
         </div>
 
-        <div class="q-node q-engine">
-          <span class="q-node__kicker">{t('引擎', 'Engine')}</span>
-          <span class="q-node__title q-node__title--mono">probe-fleet.py</span>
-          <span class="q-node__meta">{t('本地缓存 · 密钥不落盘', 'local cache · keys never stored')}</span>
-        </div>
-
-        <div class="q-node q-router">
-          <span class="q-node__kicker">{t('水位线路由', 'Watermark router')}</span>
-          <span class="q-node__title q-node__title--tier">
-            <span data-tier-show="abundant">{tierLabels.abundant}</span>
-            <span data-tier-show="balanced">{tierLabels.balanced}</span>
-            <span data-tier-show="scarce">{tierLabels.scarce}</span>
-          </span>
-          <span class="q-node__meta">{t('容量档位 · 动态路由', 'capacity tier · live routing')}</span>
-        </div>
-
-        <div class="q-tiers" role="group" aria-label={t('容量档位', 'Routing mode')}>
-          <button type="button" class="tier-btn" data-tier-btn="abundant" aria-pressed="false">{tierLabels.abundant}</button>
-          <button type="button" class="tier-btn" data-tier-btn="balanced" aria-pressed="true">{tierLabels.balanced}</button>
-          <button type="button" class="tier-btn" data-tier-btn="scarce" aria-pressed="false">{tierLabels.scarce}</button>
-        </div>
-
-        <p class="q-label q-label--dispatch">Dispatch <span class="q-label__meta">{t('多 Agent', 'multi-agent')}</span></p>
-
-        <div class="route-row route-row--main">
-          <span class="route-row__role">{t('主 Agent', 'Main agent')}</span>
-          <span class="route-row__state">
-            <span data-tier-show="abundant">{t('主力窗口', 'Primary window')}</span>
-            <span data-tier-show="balanced">{t('主力窗口', 'Primary window')}</span>
-            <span data-tier-show="scarce">{t('仅交互', 'Interactive only')}</span>
-          </span>
-        </div>
-        <div class="route-row route-row--sub">
-          <span class="route-row__role">{t('子 Agent', 'Subagent')}</span>
-          <span class="route-row__state">
-            <span data-tier-show="abundant">{t('3.1× 并行', '3.1× parallel')}</span>
-            <span data-tier-show="balanced">{t('均衡通道', 'Balanced lane')}</span>
-            <span data-tier-show="scarce">{t('暂停派发', 'Paused')}</span>
-          </span>
-        </div>
-        <div class="route-row route-row--rev">
-          <span class="route-row__role">{t('审查 Agent', 'Reviewer')}</span>
-          <span class="route-row__state">
-            <span data-tier-show="abundant">{t('保底留存', 'Reserve floor')}</span>
-            <span data-tier-show="balanced">{t('保底留存', 'Reserve floor')}</span>
-            <span data-tier-show="scarce">{t('稀缺裁决', 'Scarce review')}</span>
-          </span>
+        <div class="q-scenarios" role="group" aria-label={t('黄金路由评测场景', 'Golden routing scenarios')}>
+          <button type="button" class="q-scenario-btn" data-scenario-btn="fold" aria-pressed="true">{t('01 热上下文折叠', '01 Hot-Context Fold')}</button>
+          <button type="button" class="q-scenario-btn" data-scenario-btn="offload" aria-pressed="false">{t('02 3.1× 猛用卸载', '02 3.1× Hammer Offload')}</button>
+          <button type="button" class="q-scenario-btn" data-scenario-btn="subpool" aria-pressed="false">{t('03 双子池避险', '03 Dual-Pool Switch')}</button>
+          <button type="button" class="q-scenario-btn" data-scenario-btn="harvest" aria-pressed="false">{t('04 惜用与 ≤30m 抢收', '04 Scarce & ≤30m Harvest')}</button>
         </div>
       </div>
 
       <div class="panel-caption">
         <span class="panel-caption__tag">{t('路由', 'Routing')}</span>
         <p class="panel-caption__text">
-          <span data-tier-show="abundant">{t('临期余量优先消耗：放开并行波次（3.1×），保底留存线保持不动。', 'Expiring headroom goes first: parallel waves run at 3.1× while the reserve floor stays untouched.')}</span>
-          <span data-tier-show="balanced">{t('均衡档位：主力窗口承担交互，边界清晰的任务交给成本匹配的子 Agent。', 'Balanced tier: the main window keeps interaction; bounded tasks go to cost-matched subagents.')}</span>
-          <span data-tier-show="scarce">{t('惜用档位：暂停并行波次，稀缺额度只留给关键裁决与交互对话。', 'Scarce tier: parallel waves pause; scarce quota is reserved for adjudication and live conversation.')}</span>
+          <span data-scenario-show="fold">{t('单循环优先折叠：共享热上下文保留在当前主循环；若 5h 窗口出现 <0.85× 省用（CONSERVE）早期流速刹车，直接原地降一档 effort，免去子 Agent 交接损耗。', 'Fold-first default: shared hot context stays in one main loop; if a 5h window hits <0.85× CONSERVE burn pace, step down effort in-place without subagent handoff overhead.')}</span>
+          <span data-scenario-show="offload">{t('跨池卸载（Cross-Pool Offload）：主会话位于 AGY Pro [标准] 时，将独立批量编码、并行与日志扫描卸载至临期余量充裕的 OpenCode 2 [主力 · 3.1× 猛用]，并自动升档 #max 推理强度。', 'Cross-pool offload: while the main session runs on AGY Pro [Standard], self-contained bulk coding, parallel tasks, and noisy log scans offload to OpenCode 2 [Abundant · 3.1× HAMMER] at #max effort.')}</span>
+          <span data-scenario-show="subpool">{t('双独立子池感知：Antigravity 的 Gemini 子池触及 20% 保底线（AMBER）时，不整条熔断渠道，自动改道同渠道 100% 健康的 Claude/3P 子池执行有界任务与跨族审查。', "Dual sub-pool awareness: when Antigravity's Gemini sub-pool hits the 20% reserve floor (AMBER), Quota Fleet avoids tripping the whole channel and switches bounded work to the healthy 100% Claude/3P sub-pool.")}</span>
+          <span data-scenario-show="harvest">{t('惜用保底与临期抢收：GPT · Codex [惜用] 平时严守 20% 保底线，仅用于 ≤2 轮高风险终审；一旦进入距重置 ≤30m 的 HARVEST_SOON 窗口，自动解锁高推理强度抢收即将过期的额度。', 'Scarce reserve & near-reset harvest: GPT · Codex [Scarce] normally holds a 20% reserve floor for ≤2-round tie-breaker reviews, but unlocks high-effort harvesting during ≤30m HARVEST_SOON reset windows.')}</span>
         </p>
       </div>
     </section>
@@ -412,18 +489,18 @@ const runtimeTitle = t(
       });
     });
 
-    /* ----- Quota Fleet routing mode ----- */
+    /* ----- Quota Fleet golden scenarios ----- */
     var quotaPanel = inspector.querySelector('#sys-panel-quota');
     if (quotaPanel instanceof HTMLElement) {
       /** @type {HTMLElement} */
       var quotaEl = quotaPanel;
       /** @type {HTMLElement[]} */
-      var tierButtons = Array.prototype.slice.call(quotaEl.querySelectorAll('[data-tier-btn]'));
-      tierButtons.forEach(function (btn) {
+      var scenarioButtons = Array.prototype.slice.call(quotaEl.querySelectorAll('[data-scenario-btn]'));
+      scenarioButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var tier = btn.getAttribute('data-tier-btn');
-          if (tier) quotaEl.setAttribute('data-tier', tier);
-          tierButtons.forEach(function (item) {
+          var scenario = btn.getAttribute('data-scenario-btn');
+          if (scenario) quotaEl.setAttribute('data-scenario', scenario);
+          scenarioButtons.forEach(function (item) {
             item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
           });
         });

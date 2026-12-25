@@ -243,7 +243,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  min-height: 56px;
+  min-height: 69px;
   margin: 0;
   padding-top: 12px;
   border-top: 1px solid var(--line);
@@ -281,127 +281,166 @@
 
 /* Tab 1 — Quota Fleet */
 
-.q-label {
-  position: absolute;
-  top: 16px;
-  margin: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: var(--text-12);
-  font-weight: 600;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-.q-label__meta { color: var(--text-muted); font-weight: 400; }
-.q-label--probes { left: 0; width: 26.5%; }
-.q-label--dispatch { left: 68.5%; width: 31.5%; }
-
-.q-probe, .q-node, .route-row {
-  position: absolute;
+.quota-stage {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 8px;
+  height: var(--panel-h);
+  min-width: 0;
+}
+.quota-svg {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+.q-rect {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke var(--dur-fast) var(--ease-out), fill var(--dur-fast) var(--ease-out);
+}
+.q-gate-rect {
+  fill: var(--pill-bg);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.quota-panel [data-q-node] {
+  opacity: 0.32;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.quota-panel [data-q-node^='out-'] .q-rect {
+  stroke: var(--text-muted);
+  stroke-dasharray: 4 3;
+}
+.q-wire {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.28;
+  transition: opacity var(--dur-fast) var(--ease-out), stroke var(--dur-fast) var(--ease-out);
+}
+.q-wire--state { stroke-dasharray: 4 3; }
+.q-wire[data-q-wire='trunk'] { opacity: 1; stroke: var(--text); }
+.q-arrowhead-accent { fill: var(--accent); }
+
+.quota-panel[data-scenario='fold'] [data-q-node='agy'],
+.quota-panel[data-scenario='fold'] [data-q-node='engine'],
+.quota-panel[data-scenario='fold'] [data-q-node='gate'],
+.quota-panel[data-scenario='fold'] [data-q-node='out-fold'],
+.quota-panel[data-scenario='offload'] [data-q-node='oc2'],
+.quota-panel[data-scenario='offload'] [data-q-node='engine'],
+.quota-panel[data-scenario='offload'] [data-q-node='gate'],
+.quota-panel[data-scenario='offload'] [data-q-node='out-offload'],
+.quota-panel[data-scenario='subpool'] [data-q-node='agy'],
+.quota-panel[data-scenario='subpool'] [data-q-node='ui'],
+.quota-panel[data-scenario='subpool'] [data-q-node='engine'],
+.quota-panel[data-scenario='subpool'] [data-q-node='gate'],
+.quota-panel[data-scenario='subpool'] [data-q-node='out-guard'],
+.quota-panel[data-scenario='harvest'] [data-q-node='codex'],
+.quota-panel[data-scenario='harvest'] [data-q-node='ui'],
+.quota-panel[data-scenario='harvest'] [data-q-node='engine'],
+.quota-panel[data-scenario='harvest'] [data-q-node='gate'],
+.quota-panel[data-scenario='harvest'] [data-q-node='out-guard'] {
+  opacity: 1;
+}
+
+.quota-panel[data-scenario='fold'] [data-q-node='out-fold'] .q-rect,
+.quota-panel[data-scenario='offload'] [data-q-node='out-offload'] .q-rect,
+.quota-panel[data-scenario='subpool'] [data-q-node='out-guard'] .q-rect,
+.quota-panel[data-scenario='harvest'] [data-q-node='out-guard'] .q-rect {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: none;
+}
+
+.quota-panel[data-scenario='fold'] .q-wire[data-q-wire='agy-in'],
+.quota-panel[data-scenario='subpool'] .q-wire[data-q-wire='agy-in'],
+.quota-panel[data-scenario='harvest'] .q-wire[data-q-wire='codex-in'],
+.quota-panel[data-scenario='offload'] .q-wire[data-q-wire='oc2-in'],
+.quota-panel[data-scenario='subpool'] .q-wire[data-q-wire='policy'],
+.quota-panel[data-scenario='harvest'] .q-wire[data-q-wire='policy'],
+.quota-panel[data-scenario='subpool'] .q-wire[data-q-wire='state'],
+.quota-panel[data-scenario='harvest'] .q-wire[data-q-wire='state'] {
+  opacity: 1;
+  stroke: var(--text);
+}
+
+.quota-panel[data-scenario='fold'] .q-wire[data-q-wire='gate-fold'],
+.quota-panel[data-scenario='offload'] .q-wire[data-q-wire='gate-offload'],
+.quota-panel[data-scenario='subpool'] .q-wire[data-q-wire='gate-guard'],
+.quota-panel[data-scenario='harvest'] .q-wire[data-q-wire='gate-guard'] {
+  opacity: 1;
+  stroke: var(--accent);
+}
+
+.quota-mobile { display: none; }
+.qm-channels, .qm-loop, .qm-outcomes { display: flex; flex-direction: column; gap: 8px; }
+.qm-card {
+  display: flex;
+  flex-direction: column;
   gap: 2px;
   min-width: 0;
-  padding: 6px 10px;
+  padding: 8px 10px;
   background: var(--surface);
   border: 1px solid var(--text);
+  transition: opacity var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
-.q-probe { left: 0; width: 26.5%; height: 46px; padding-top: 4px; padding-bottom: 4px; }
-.q-probe--1 { top: 42px; }
-.q-probe--2 { top: 96px; }
-.q-probe--3 { top: 150px; }
-.q-probe__cmd {
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: var(--text-12);
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
+.qm-probe__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.qm-title { color: var(--text); font-size: var(--text-13); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.qm-kicker { color: var(--text-muted); font-family: var(--font-mono); font-size: var(--text-12); line-height: 1.3; }
+.qm-kicker--accent { color: var(--accent-strong); font-weight: 600; }
+.qm-meta, .qm-tag { color: var(--text-muted); font-family: var(--font-mono); font-size: var(--text-12); line-height: 1.35; overflow-wrap: anywhere; }
+.qm-link { display: flex; justify-content: center; color: var(--text-faint); font-family: var(--font-mono); font-size: var(--text-12); line-height: 1; }
+.qm-gate { background: var(--pill-bg); border-color: var(--accent); }
+.qm-outcome { border-style: dashed; border-color: var(--text-muted); }
+.quota-panel[data-scenario='fold'] .qm-outcome[data-q-node='out-fold'],
+.quota-panel[data-scenario='offload'] .qm-outcome[data-q-node='out-offload'],
+.quota-panel[data-scenario='subpool'] .qm-outcome[data-q-node='out-guard'],
+.quota-panel[data-scenario='harvest'] .qm-outcome[data-q-node='out-guard'] {
+  border-style: solid;
+  border-color: var(--accent);
 }
-.q-probe__meta { color: var(--text-muted); font-size: var(--text-12); line-height: 1.2; white-space: nowrap; }
 
-.q-engine { left: 32%; width: 33.6%; top: 90px; height: 58px; }
-.q-router { left: 32%; width: 33.6%; top: 158px; height: 66px; }
-.q-node__kicker {
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-12);
-  line-height: 1.15;
-}
-.q-node__title {
-  color: var(--text);
-  font-size: var(--text-14);
-  font-weight: 700;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-.q-node__title--mono { font-family: var(--font-mono); font-size: var(--text-12); }
-.q-node__title--tier { font-size: var(--text-16); letter-spacing: -0.01em; }
-.q-node__meta { color: var(--text-muted); font-size: var(--text-12); line-height: 1.15; white-space: nowrap; }
-
-.q-tiers {
-  position: absolute;
-  left: 27.2%;
-  top: 230px;
-  width: 43%;
-  height: 46px;
+.q-scenarios {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 0.85fr;
+  grid-template-columns: 0.95fr 1.2fr 0.95fr 1.25fr;
+  flex: 0 0 auto;
   background: var(--surface);
   border: 1px solid var(--text);
 }
-.tier-btn {
+.q-scenario-btn {
+  display: flex;
+  align-items: center;
   min-width: 0;
-  min-height: 44px;
-  padding: 0 4px;
+  min-height: 38px;
+  padding: 4px 8px;
   background: var(--surface);
   border-right: 1px solid var(--text);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: var(--text-12);
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-}
-.tier-btn:last-child { border-right: 0; }
-.tier-btn:hover { background: var(--surface-soft); }
-.tier-btn[aria-pressed='true'] { background: var(--text); color: var(--bg); }
-.tier-btn[aria-pressed='true']:hover { background: var(--text); color: var(--bg); }
-.tier-btn:focus-visible { outline-offset: -3px; }
-
-.route-row {
-  left: 68.5%;
-  width: 31.5%;
-  height: 46px;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-}
-.route-row--main { top: 58px; }
-.route-row--sub { top: 118px; }
-.route-row--rev { top: 178px; }
-.route-row__role { color: var(--text); font-size: var(--text-13); font-weight: 600; line-height: 1.15; }
-.route-row__state {
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-12);
-  line-height: 1.15;
-  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  overflow-wrap: anywhere;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
+.q-scenario-btn:last-child { border-right: 0; }
+.q-scenario-btn:hover { background: var(--surface-soft); color: var(--text); }
+.q-scenario-btn[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+.q-scenario-btn[aria-pressed='true']:hover { background: var(--text); color: var(--bg); }
+.q-scenario-btn:focus-visible { outline-offset: -3px; }
 
-.quota-panel [data-tier-show] { display: none; }
-.quota-panel[data-tier='abundant'] [data-tier-show='abundant'],
-.quota-panel[data-tier='balanced'] [data-tier-show='balanced'],
-.quota-panel[data-tier='scarce'] [data-tier-show='scarce'] { display: inline; }
-.quota-panel[data-tier='scarce'] .route-row--sub {
-  background: var(--surface-soft);
-  border-style: dashed;
-}
+.quota-panel [data-scenario-show] { display: none; }
+.quota-panel[data-scenario='fold'] [data-scenario-show='fold'],
+.quota-panel[data-scenario='offload'] [data-scenario-show='offload'],
+.quota-panel[data-scenario='subpool'] [data-scenario-show='subpool'],
+.quota-panel[data-scenario='harvest'] [data-scenario-show='harvest'] { display: inline; }
 
 /* Tab 2 — AI video workflow DAG */
 
@@ -1536,35 +1575,17 @@ a.wire__story:focus-visible { outline-offset: -3px; }
   .inspector__panels { min-height: 0; padding-top: 12px; }
   .insp-tab { padding: 8px 10px; }
   .insp-tab__name { white-space: normal; font-size: var(--text-12); }
-  .panel-caption { padding-top: 10px; }
+  .panel-caption { padding-top: 10px; min-height: 56px; }
 
   /* Quota Fleet */
-  .quota-schematic {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .quota-schematic .schematic__wires { display: none; }
-  .quota-schematic .q-label {
-    position: static;
-    width: auto;
-    margin-top: 8px;
-    white-space: normal;
-  }
-  .quota-schematic .q-label:first-child { margin-top: 0; }
-  .quota-schematic .q-probe,
-  .quota-schematic .q-node,
-  .quota-schematic .route-row,
-  .quota-schematic .q-tiers {
-    position: static;
-    width: 100%;
-    height: auto;
-  }
-  .quota-schematic .q-probe { min-height: 48px; }
-  .quota-schematic .q-node { min-height: 58px; }
-  .quota-schematic .q-tiers { min-height: 46px; }
-  .quota-schematic .route-row { min-height: 48px; }
+  .quota-stage { height: auto; gap: 10px; }
+  .quota-svg { display: none; }
+  .quota-mobile { display: flex; flex-direction: column; gap: 8px; }
+  .q-scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .q-scenario-btn { min-height: 42px; padding: 8px 10px; }
+  .q-scenario-btn:nth-child(2) { border-right: 0; }
+  .q-scenario-btn:nth-child(1),
+  .q-scenario-btn:nth-child(2) { border-bottom: 1px solid var(--text); }
 
   /* AI video workflow */
   .dag-desktop { display: none; }
