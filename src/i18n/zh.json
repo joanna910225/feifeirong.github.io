@@ -20,7 +20,7 @@
     "latestPosts": "最新文章",
     "selectedProjects": "代表项目",
     "newsDesk": "AI 新闻台",
-    "selectedProjectsDesc": "近期主导与维护的生产系统及开源工具，点击任意一行可展开具体实现、技术栈与代码仓库。",
+    "selectedProjectsDesc": "近期主导与维护的生产系统及开源工具。",
     "latestPostsDesc": "工程记录、AI 工具与工作台上的想法，每篇都有中英双语版本。",
     "newsDeskDesc": "由模型辅助整理的 AI、研究、工具与生态简报，自动生成、双语归档。",
     "allProjects": "查看全部项目",
@@ -35,8 +35,7 @@
     "updated": "最近更新",
     "empty": "暂时没有新闻文件。",
     "readMore": "打开简报",
-    "totalLabel": "期双语归档",
-    "wireBrand": "AI 新闻简报"
+    "totalLabel": "期双语归档"
   },
   "blog": {
     "title": "工作札记",
@@ -51,8 +50,8 @@
   },
   "projects": {
     "title": "项目",
-    "intro": "参与交付的生产系统、开源工作流工具与早期实验。点击任意一行可展开具体实现记录与代码仓库。",
-    "countHint": "个项目 · 点击行展开详情",
+    "intro": "参与交付的生产系统、开源工作流工具与早期产品实验。",
+    "countHint": "个项目",
     "current": "当前工作",
     "personal": "个人项目",
     "concept": "概念 / 设计",

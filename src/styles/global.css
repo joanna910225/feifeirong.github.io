@@ -459,16 +459,12 @@ h1, h2, h3 { margin: 0; color: var(--text); font-weight: 700; line-height: 1.2; 
 }
 .back-link:hover { color: var(--accent-strong); }
 
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 7px;
-  background: var(--chip-bg);
-  color: var(--chip-text);
+.article-tags {
+  margin: 10px 0 0;
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-12);
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .article-body { font-size: var(--text-16); line-height: 1.78; }
@@ -487,12 +483,15 @@ h1, h2, h3 { margin: 0; color: var(--text); font-weight: 700; line-height: 1.2; 
 .article-body :is(ul, ol) { margin: 0 0 20px; padding-left: 22px; }
 .article-body li + li { margin-top: 7px; }
 .article-body hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
-.article-body blockquote {
-  margin: 28px 0;
-  border-left: 2px solid var(--accent);
-  background: var(--surface);
-  padding: 12px 20px;
+.article-body blockquote,
+.news-content blockquote {
+  margin: 24px 0;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  padding: 14px 20px;
 }
+.article-body blockquote p:last-child,
+.news-content blockquote p:last-child { margin-bottom: 0; }
 .article-body a,
 .resume-section a,
 .about-chapter a {

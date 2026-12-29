@@ -43,7 +43,7 @@ const { Content } = await render(project);
         <span class="project-summary">{project.data.summary}</span>
       </span>
       <span class="project-status"><span class={`status-tag ${statusClass}`}>{statusLabel}</span></span>
-      <span class="project-stack">{project.data.stack.map((item) => <span class="tag">{item}</span>)}</span>
+      <span class="project-stack">{project.data.stack.join(' · ')}</span>
       <span class="project-period">{project.data.period}</span>
       <span class="project-toggle" aria-hidden="true">
         <svg viewBox="0 0 14 14" focusable="false"><path d="M7 1V13M1 7H13"></path></svg>
@@ -67,10 +67,6 @@ const { Content } = await render(project);
                   ? <a class="repo-link" href={project.data.url} target="_blank" rel="noopener noreferrer">{repoSlug ?? 'GitHub'} ↗</a>
                   : <span class="repo-note">{project.data.currentEmployer ? ui.projects.internal : ui.projects.privateDraft}</span>}
               </dd>
-            </div>
-            <div class="spec-meta__row">
-              <dt>{ui.projects.ledger.period}</dt>
-              <dd class="spec-meta__mono">{project.data.period}</dd>
             </div>
           </dl>
         </div>

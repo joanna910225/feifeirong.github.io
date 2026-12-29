@@ -63,7 +63,7 @@ If the current node is `Extract Evidence`, the system can surface `Check Answer`
 
 Unlike plain-text memory, the graph already encodes dependencies between steps. The agent does not need to reconstruct the sequence from a collection of past observations on every run.
 
-![Knowledge graphs and Procedural Graphs compared](/blog/procedural-graphs/figure-1.png)
+<img src="/blog/procedural-graphs/figure-1.png" alt="Knowledge graphs and Procedural Graphs compared" width="1195" height="540" loading="lazy" decoding="async">
 
 *Figure 1 from the paper: a knowledge graph organizes what things are, while a Procedural Graph organizes what to do next. Source: Lu et al., [original paper](https://arxiv.org/pdf/2609.09153).*
 
@@ -106,7 +106,7 @@ The system matches the current node against the agent's recent actions. By defau
 
 The Guidance LLM turns static graph rules into advice for the current situation. The Solver still reasons about and selects the action. A PG is therefore soft guidance, not a permission boundary or deterministic state machine.
 
-![The Procedural Graph framework](/blog/procedural-graphs/figure-2.png)
+<img src="/blog/procedural-graphs/figure-2.png" alt="The Procedural Graph framework" width="1215" height="595" loading="lazy" decoding="async">
 
 *Figure 2 from the paper: the graph is on the left, local online guidance is in the center, and offline refinement, validation, and rollback are on the right. Source: Lu et al., [original paper](https://arxiv.org/pdf/2609.09153).*
 
@@ -131,7 +131,7 @@ EnterpriseArena tests long-horizon business decisions. An agent acts as a CFO in
 
 PG mainly changes when tools are called rather than merely increasing call volume. For example, full-horizon survival rises from 6% to 34% for Gemini 3.1 Pro and from 44% to 58% for Claude Sonnet 4.6 (§5.2).
 
-![Survival rates and cash trajectories for four LLMs in EnterpriseArena](/blog/procedural-graphs/figure-3.png)
+<img src="/blog/procedural-graphs/figure-3.png" alt="Survival rates and cash trajectories for four LLMs in EnterpriseArena" width="1215" height="745" loading="lazy" decoding="async">
 
 *Figure 3 from the paper: survival rates and cash trajectories across three crises for four LLMs. Blue represents Procedural Graph; red is the no-graph baseline. Source: Lu et al., [original paper](https://arxiv.org/pdf/2609.09153).*
 
@@ -142,7 +142,7 @@ The graph-construction experiments add two useful findings:
 
 Validation and rollback are not optional details. An LLM-generated procedure is not necessarily an improvement and should not overwrite the current version automatically.
 
-![Ten rounds of Procedural Graph self-evolution](/blog/procedural-graphs/figure-4.png)
+<img src="/blog/procedural-graphs/figure-4.png" alt="Ten rounds of Procedural Graph self-evolution" width="1205" height="305" loading="lazy" decoding="async">
 
 *Figure 4 from the paper: average survival months and funding amounts across ten self-evolution rounds. Gray shows training results, red validation results, and green dots the test results for accepted versions. Source: Lu et al., [original paper](https://arxiv.org/pdf/2609.09153).*
 

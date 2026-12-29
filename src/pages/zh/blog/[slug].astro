@@ -23,11 +23,10 @@ const readingMinutes = estimateReadingTime(post.body ?? '', 'zh');
       <a class="back-link" href={localePath('zh', 'blog')}>← {zh.blog.back}</a>
       <h1>{post.data.title}</h1>
       <div class="article-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, 'zh')}</time><span>{categoryLabel}</span><span>{readingMinutes} {zh.blog.min}</span></div>
-      <div class="tags">{post.data.tags.map((tag) => <span class="tag">#{tag}</span>)}</div>
+      {post.data.tags.length > 0 && <p class="article-tags">{post.data.tags.join(' · ')}</p>}
     </header>
     <div class="article-body"><Content /></div>
     <nav class="article-nav" aria-label="Post navigation">
-      <a class="back-link" href={localePath('zh', 'blog')}>← {zh.blog.back}</a>
       <div class="article-nav-links">
         {newer && <a class="article-nav-link" href={localePath('zh', `blog/${newer.slug}`)}><span class="article-nav-label">{zh.blog.newer}</span><span>{newer.data.title}</span></a>}
         {older && <a class="article-nav-link" href={localePath('zh', `blog/${older.slug}`)}><span class="article-nav-label">{zh.blog.older}</span><span>{older.data.title}</span></a>}

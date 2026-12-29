@@ -105,18 +105,15 @@ const resumeHref = withBase('resume/戎菲菲-个人简历-中文.pdf');
             <span class="col-head__num" aria-hidden="true">03</span>
             <h2 id="news-title">{zh.sections.newsDesk}</h2>
           </div>
-          <span class="col-head__meta"><span class="live-mark" aria-hidden="true"></span> 每周一 / 三 / 五</span>
+          <span class="col-head__meta">每周一 / 三 / 五</span>
         </div>
         <p class="col-head__desc">{zh.sections.newsDeskDesc}</p>
       </header>
       <aside class="wire" aria-label={zh.sections.newsDesk}>
-        <div class="wire__head">
-          <span class="wire__brand"><span class="live-mark" aria-hidden="true"></span>{zh.news.wireBrand}</span>
-          <span class="wire__issue">No. {newsFeed.totalCount}</span>
-        </div>
         <div class="wire__meta">
           <span class="wire__meta-group">
-            <span>{zh.news.updated} ·&nbsp;<time datetime={newsFeed.lastUpdated}>{newsFeed.lastUpdated}</time></span>
+            <span class="live-mark" aria-hidden="true"></span>
+            <span>{zh.news.updated} · <time datetime={newsFeed.lastUpdated}>{newsFeed.lastUpdated}</time></span>
           </span>
           <span class="wire__meta-group">
             <strong>{newsFeed.totalCount}</strong>
@@ -126,7 +123,7 @@ const resumeHref = withBase('resume/戎菲菲-个人简历-中文.pdf');
         <ol class="wire__stories">
           {latestBriefings.map((item) => (
             <li>
-              <a class="wire__story" href={localePath('zh', 'news')}>
+              <a class="wire__story" href={`${localePath('zh', 'news')}#${item.slug}`}>
                 <span class="wire__story-head">
                   <span class="wire__story-title">{item.headline}</span>
                   <time class="wire__story-date" datetime={item.date}>{item.date}</time>

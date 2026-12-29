@@ -20,7 +20,7 @@
     "latestPosts": "Latest notes",
     "selectedProjects": "Selected projects",
     "newsDesk": "AI news desk",
-    "selectedProjectsDesc": "Production systems and open-source tools I build and maintain. Open any row for implementation notes, stack, and repository links.",
+    "selectedProjectsDesc": "Production systems and open-source workflow tools I build and maintain.",
     "latestPostsDesc": "Engineering records, AI tools, and notes from the workbench; every entry is published in both Chinese and English.",
     "newsDeskDesc": "A model-assisted digest of AI, research, and tools, generated automatically and archived in both languages.",
     "allProjects": "View all projects",
@@ -35,8 +35,7 @@
     "updated": "last updated",
     "empty": "No news files found.",
     "readMore": "open briefing",
-    "totalLabel": "bilingual issues",
-    "wireBrand": "AI news wire"
+    "totalLabel": "bilingual issues"
   },
   "blog": {
     "title": "Field notes",
@@ -51,8 +50,8 @@
   },
   "projects": {
     "title": "Projects",
-    "intro": "Production systems, open-source workflow tools, and early product experiments. Click any row for implementation notes and repository links.",
-    "countHint": "projects · click any row to expand",
+    "intro": "Production systems, open-source workflow tools, and early product experiments.",
+    "countHint": "projects",
     "current": "Current work",
     "personal": "Personal project",
     "concept": "Concept / design",

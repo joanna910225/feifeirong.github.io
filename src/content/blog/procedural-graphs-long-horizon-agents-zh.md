@@ -61,7 +61,7 @@ Procedural Graph 由节点和有向边组成：
 
 这和普通文本记忆的区别在于：步骤之间的依赖关系已经写进图里，Agent 不必每次从一堆历史经验中重新拼出顺序。
 
-![知识图谱与 Procedural Graph 的对比](/blog/procedural-graphs/figure-1.png)
+<img src="/blog/procedural-graphs/figure-1.png" alt="知识图谱与 Procedural Graph 的对比" width="1195" height="540" loading="lazy" decoding="async">
 
 *论文 Figure 1：知识图谱组织“是什么”，Procedural Graph 组织“下一步做什么”。来源：Lu 等，[论文原文](https://arxiv.org/pdf/2609.09153)。*
 
@@ -104,7 +104,7 @@ Procedural Graph 由节点和有向边组成：
 
 指导模型（Guidance LLM）只负责把图中的静态规则改写成当前情境下的提示。执行模型（Solver）仍然可以自行推理和选择动作，所以 PG 是软指导，不是权限控制或确定性状态机。
 
-![Procedural Graph 系统架构](/blog/procedural-graphs/figure-2.png)
+<img src="/blog/procedural-graphs/figure-2.png" alt="Procedural Graph 系统架构" width="1215" height="595" loading="lazy" decoding="async">
 
 *论文 Figure 2：左边是流程图，中间是在线局部指导，右边是离线修改、验证和回滚。来源：Lu 等，[论文原文](https://arxiv.org/pdf/2609.09153)。*
 
@@ -129,7 +129,7 @@ EnterpriseArena 测试的是长周期经营决策：Agent 在企业财务模拟�
 
 PG 主要改变的是工具调用的时机，而不是单纯增加调用次数。例如 Gemini 3.1 Pro 的完整周期生存率从 6% 提升到 34%，Claude Sonnet 4.6 从 44% 提升到 58%（§5.2）。
 
-![四种 LLM 在 EnterpriseArena 中的生存率和现金变化](/blog/procedural-graphs/figure-3.png)
+<img src="/blog/procedural-graphs/figure-3.png" alt="四种 LLM 在 EnterpriseArena 中的生存率和现金变化" width="1215" height="745" loading="lazy" decoding="async">
 
 *论文 Figure 3：四种 LLM 在三次危机中的生存率和现金变化。蓝线是 Procedural Graph，红线是无图 baseline。来源：Lu 等，[论文原文](https://arxiv.org/pdf/2609.09153)。*
 
@@ -140,7 +140,7 @@ PG 主要改变的是工具调用的时机，而不是单纯增加调用次数�
 
 验证门和回滚不能省。LLM 生成的新流程不一定更好，不能直接覆盖当前版本。
 
-![十轮 Procedural Graph 自我演化结果](/blog/procedural-graphs/figure-4.png)
+<img src="/blog/procedural-graphs/figure-4.png" alt="十轮 Procedural Graph 自我演化结果" width="1205" height="305" loading="lazy" decoding="async">
 
 *论文 Figure 4：十轮自我演化中的平均生存月份和融资额。灰线是训练结果，红线是验证结果，绿点是被接受版本的测试结果。来源：Lu 等，[论文原文](https://arxiv.org/pdf/2609.09153)。*
 

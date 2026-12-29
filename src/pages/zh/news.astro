@@ -4,11 +4,9 @@ import NewsFeed from '../../components/NewsFeed.astro';
 import zh from '../../i18n/zh.json';
 ---
 <BaseLayout locale="zh" path="news" title={zh.news.title} description={zh.news.intro}>
-  <div class="page">
-    <div class="page-header">
-      <h1>{zh.news.title}</h1>
-      <p>{zh.news.intro}</p>
-    </div>
-    <NewsFeed locale="zh" />
-  </div>
+  <header class="about-banner news-banner">
+    <h1>{zh.news.title}</h1>
+    <p>{zh.news.intro}</p>
+  </header>
+  <NewsFeed locale="zh" />
 </BaseLayout>

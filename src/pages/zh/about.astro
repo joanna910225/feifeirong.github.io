@@ -32,20 +32,20 @@ const data = resume.zh;
           <p class="about-role-line">{data.roleLine}</p>
           <p class="about-tags-line">{data.headline}</p>
         </div>
-        <dl class="about-contact" aria-label={zh.about.contact}>
-          <div class="about-contact__row">
-            <dt>{zh.about.email}</dt>
-            <dd><a href={`mailto:${data.contact}`}>{data.contact}</a></dd>
-          </div>
-          <div class="about-contact__row">
-            <dt>GitHub</dt>
-            <dd><a href={data.github} target="_blank" rel="noopener noreferrer">joanna910225 ↗</a></dd>
-          </div>
-          <div class="about-contact__row">
-            <dt>LinkedIn</dt>
-            <dd><a href={data.linkedin} target="_blank" rel="noopener noreferrer">feifei-rong ↗</a></dd>
-          </div>
-        </dl>
+        <nav class="about-contact" aria-label={zh.about.contact}>
+          <a class="about-contact__link" href={`mailto:${data.contact}`}>
+            <span class="about-contact__label">{zh.about.email}</span>
+            <span class="about-contact__val">{data.contact}</span>
+          </a>
+          <a class="about-contact__link" href={data.github} target="_blank" rel="noopener noreferrer">
+            <span class="about-contact__label">GitHub</span>
+            <span class="about-contact__val">joanna910225 ↗</span>
+          </a>
+          <a class="about-contact__link" href={data.linkedin} target="_blank" rel="noopener noreferrer">
+            <span class="about-contact__label">LinkedIn</span>
+            <span class="about-contact__val">feifei-rong ↗</span>
+          </a>
+        </nav>
         <a class="button primary about-download" href={withBase('resume/戎菲菲-个人简历-中文.pdf')} download>{zh.about.download} <span aria-hidden="true">↗</span></a>
       </div>
     </aside>

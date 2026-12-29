@@ -9,11 +9,12 @@ const categories = ['all', 'Engineering', 'CS153', 'Insights', 'Life'];
 const labels = zh.blog.categories as Record<string, string>;
 ---
 <BaseLayout locale="zh" path="blog" title={zh.blog.title} description={zh.blog.intro}>
-  <div class="page">
-    <div class="page-header">
+  <header class="about-banner notes-banner">
+    <div class="projects-banner__top">
       <h1>{zh.blog.title}</h1>
-      <p>{zh.blog.intro}</p>
+      <span class="projects-banner__count">{posts.length} 篇札记</span>
     </div>
+    <p>{zh.blog.intro}</p>
     <div class="category-filter" role="group" aria-label={zh.blog.filter}>
       {categories.map((category) => (
         <button
@@ -24,8 +25,10 @@ const labels = zh.blog.categories as Record<string, string>;
         >{labels[category]}</button>
       ))}
     </div>
+  </header>
+  <section class="notes-ledger" aria-label={zh.blog.title}>
     <div class="blog-list">{posts.map((post) => <BlogCard post={post} locale="zh" />)}</div>
-  </div>
+  </section>
   <script is:inline>
     (function () {
       var bar = document.querySelector('.category-filter');
